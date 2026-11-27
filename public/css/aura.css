@@ -20,15 +20,16 @@
 .ready {
   background-color: #010f49;
   color: #fff;
-  width: 100%;
-  /* Set a width for the div */
+  width: 100% !important;
+  max-width: 100vw !important;
+  overflow: hidden !important;
+  position: relative !important;
   margin: 0 auto;
-  /* This will center the div horizontally */
   place-items: center;
   background-color: var(--bg);
   font-family: "Inter", "DM Sans", Arial, sans-serif;
+  box-sizing: border-box;
 }
-
 
 *,
 *::before,
@@ -39,6 +40,11 @@
 
 .content {
   text-align: center;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  position: relative !important;
+  box-sizing: border-box;
 }
 
 .title {
@@ -46,17 +52,21 @@
   font-weight: 800;
   letter-spacing: var(--ls);
   position: relative;
-  overflow: hidden;
+  overflow: hidden !important;
   background: var(--bg);
   margin: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .aurora {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
   z-index: 2;
   mix-blend-mode: darken;
   pointer-events: none;

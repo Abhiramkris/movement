@@ -4,360 +4,1041 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Faq and pricing</title>
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/aura.css">
-  <link rel="stylesheet" href="css/nav.css">
-  <link rel="stylesheet" href="css/footer.css">
+  <title>Pricing & FAQs | Private Home Physiotherapy | Movement Science</title>
+  <meta name="description" content="Transparent pricing and frequently asked questions for private home-visit physiotherapy across Maidenhead, Windsor & Reading. Single sessions and discounted treatment packs available.">
 
+  <!-- Core CSS & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/nav.css">
+  <link rel="stylesheet" href="/css/aura.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/index-sections.css">
 
-
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
   <style>
-    /* Variables */
+    /* ==========================================================================
+       MODERN, MINIMALISTIC & POPPING PRICING & FAQ DESIGN
+       Tested across all viewports (Mobile 320px-420px, Tablet, Desktop)
+       ========================================================================== */
     :root {
-      --main-font: 'Poppins', sans-serif;
-      --primary-color: #1a73e8;
-      --primary-gradient: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
-      --light-gray: #f8f8f8;
-      --main-font-color: #5f6368;
-      --main-font-weight: 300;
-    }
-    h5 {
-        margin-top: 8px;
-        font-weight: 800;
-        color:  #023974;
-        font-family: 'Poppins', sans-serif;
-      }
-    /* Basic */
-    body {
-      background-color: var(--light-gray);
-      font-family: var(--main-font);
-      font-weight: var(--main-font-weight);
-      color: var(--main-font-color);
+      --ms-navy: #011d3b;
+      --ms-dark: #010f49;
+      --ms-blue-primary: #2563eb;
+      --ms-blue-dark: #1d4ed8;
+      --ms-cyan-accent: #0284c7;
+      --ms-slate-50: #f8fafc;
+      --ms-slate-100: #f1f5f9;
+      --ms-slate-200: #e2e8f0;
+      --ms-slate-500: #64748b;
+      --ms-slate-600: #475569;
+      --ms-slate-900: #0f172a;
+      --ms-radius-sm: 10px;
+      --ms-radius-md: 16px;
+      --ms-radius-lg: 24px;
+      --ms-radius-pill: 9999px;
     }
 
-    .container {
-      margin-top: 20px;
+    html, body {
+      width: 100% !important;
+      max-width: 100vw !important;
+      overflow-x: hidden !important;
+      position: relative !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background-color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      color: var(--ms-slate-900);
+      -webkit-font-smoothing: antialiased;
     }
 
-    h2 {
-      color: #202124;
-      font-weight: 600;
+    *, *::before, *::after {
+      box-sizing: border-box !important;
+    }
+
+    /* Page Hero Banner */
+    .faq-hero {
+      position: relative;
+      background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
+      padding: 55px 20px 40px;
       text-align: center;
-      margin-bottom: 40px;
+      border-bottom: 1px solid var(--ms-slate-100);
     }
 
-    /* Accordion */
-    .accordion {
-      background-color: var(--light-gray);
-      border-radius: 8px;
-      padding: 0;
-      width: 100%;
-      margin-bottom: 40px;
-    }
-
-    .accordion-item {
-      border-bottom: 1px solid #dddddd;
-    }
-
-    .accordion-item:last-child {
-      border-bottom: none;
-    }
-
-    .accordion button {
-      display: flex;
+    .hero-pill-badge {
+      display: inline-flex;
       align-items: center;
-      width: 100%;
-      border: none;
-      background: none;
-      color: var(--main-font-color);
-      cursor: pointer;
-      padding: 1rem;
-      outline: none;
-      transition: all 0.25s;
-      font-size: 1rem;
-    }
-
-    .accordion button .accordion-title {
-      flex: 1;
-      text-align: left;
-    }
-
-    .accordion button .icon {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 1.25rem;
-      height: 1.25rem;
-      border-radius: 50%;
-      font-size: 0.75rem;
-      background-color: var(--primary-color);
-      color: #fff;
-      transition: all 0.25s;
-    }
-
-    .accordion button .icon::before {
-      content: '+';
-    }
-
-    .accordion button[aria-expanded='true'] .icon::before {
-      content: '-';
-    }
-
-    .accordion button:hover,
-    .accordion button:focus {
-      background-color: #e0e0e0;
-    }
-
-    .accordion button:hover .icon,
-    .accordion button:focus .icon {
-      background-color: #1358b6;
-    }
-
-    .accordion .accordion-content {
-      display: none;
-      padding: 1rem;
-      animation: fadeIn 0.35s ease-in-out;
-      font-size: 0.9rem;
-    }
-
-    .accordion [aria-expanded='true']+.accordion-content {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      0% {
-        opacity: 0;
-      }
-
-      100% {
-        opacity: 1;
-      }
-    }
-
-    /* Pricing Cards */
-    .card {
-      margin-bottom: 20px;
-      border: 1px solid #e0e0e0;
-      border-radius: 8px;
-      box-shadow: none;
-      transition: all 0.3s ease-in-out;
-      padding: 2rem;
-      background-color: #fff;
-    }
-
-    .card:hover {
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      transform: translateY(-5px);
-    }
-
-    .card-title {
-      color: #202124;
-      font-size: 1.3rem;
-      font-weight: 500;
-      padding: 0.75rem 0;
-    }
-
-    .btn-light-blue {
-      color: #fff;
-      background: linear-gradient(45deg, #1d1acb, #008CBA);
-      border: none;
-      border-radius: 4px;
-      padding: 0.65rem 1.5rem;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      border-radius: var(--ms-radius-pill);
+      color: var(--ms-blue-dark);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 18px;
       text-transform: uppercase;
-      transition: background 0.3s ease-in-out, transform 0.3s ease-in-out;
     }
 
-    .btn-light-blue:hover {
-      background: linear-gradient(135deg, #4285f4 0%, #1a73e8 100%);
+    .faq-hero h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      color: var(--ms-dark);
+      line-height: 1.25;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .faq-hero h1 .text-highlight {
+      background: linear-gradient(135deg, var(--ms-blue-primary) 0%, var(--ms-cyan-accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .faq-hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+      color: var(--ms-slate-600);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       PRICING SECTION (Clean, Minimalist & High-Impact "Pop")
+       ========================================================================== */
+    .pricing-section {
+      padding: 60px 0 80px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .section-header-block {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 50px;
+      padding: 0 16px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--ms-blue-primary);
+      margin-bottom: 10px;
+    }
+
+    .section-header-block h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+      font-weight: 800;
+      color: var(--ms-dark);
+      margin-bottom: 12px;
+    }
+
+    .section-header-block p {
+      font-size: 15px;
+      color: var(--ms-slate-600);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Modern Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: stretch;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Individual Pricing Card */
+    .pricing-card {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--ms-slate-200);
+      border-radius: var(--ms-radius-lg);
+      padding: 38px 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+      border-color: #cbd5e1;
+    }
+
+    /* "Pop" Accent Card (Most Popular / 5-Session Pack) */
+    .pricing-card.card-popular {
+      border: 2px solid var(--ms-blue-primary);
+      box-shadow: 0 22px 50px -10px rgba(37, 99, 235, 0.22), 0 0 0 1px rgba(37, 99, 235, 0.15);
+      background: #ffffff;
+      transform: scale(1.02);
+      z-index: 2;
+    }
+
+    .pricing-card.card-popular:hover {
+      transform: scale(1.02) translateY(-6px);
+      box-shadow: 0 28px 60px -10px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Floating Ribbon Badge */
+    .popular-ribbon {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 5px 18px;
+      border-radius: var(--ms-radius-pill);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+      white-space: nowrap;
+    }
+
+    .plan-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .plan-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--ms-slate-500);
+    }
+
+    .plan-savings-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #059669;
+      background: #ecfdf5;
+      padding: 3px 10px;
+      border-radius: var(--ms-radius-pill);
+      border: 1px solid #a7f3d0;
+    }
+
+    .plan-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ms-dark);
+      margin: 0 0 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .plan-description {
+      font-size: 13.5px;
+      color: var(--ms-slate-600);
+      line-height: 1.5;
+      min-height: 42px;
+      margin-bottom: 22px;
+    }
+
+    /* Price Presentation */
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .price-currency {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--ms-dark);
+      line-height: 1;
+    }
+
+    .price-amount {
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: var(--ms-dark);
+      line-height: 1;
+      letter-spacing: -1.5px;
+    }
+
+    .price-period {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ms-slate-500);
+      margin-left: 4px;
+    }
+
+    .price-subtext {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ms-blue-dark);
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+
+    .plan-divider {
+      height: 1px;
+      background: var(--ms-slate-200);
+      margin-bottom: 24px;
+    }
+
+    /* Feature Checklist */
+    .plan-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .plan-features li i {
+      color: var(--ms-blue-primary);
+      font-size: 15px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .plan-features li strong {
+      color: var(--ms-slate-900);
+      font-weight: 600;
+    }
+
+    /* High-Converting CTA Buttons */
+    .btn-plan {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: var(--ms-radius-pill);
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-plan-secondary {
+      background: var(--ms-navy);
+      color: #ffffff !important;
+      border: 1px solid transparent;
+      box-shadow: 0 4px 12px rgba(1, 29, 59, 0.12);
+    }
+
+    .btn-plan-secondary:hover {
+      background: var(--ms-blue-primary);
       transform: translateY(-2px);
-    }
-    h5 {
-    margin-top: 8px;
-    font-weight: 800;
-    color: rgb(1, 19, 67);
-    font-family: 'Poppins', sans-serif;
-  }
-    /* Highlight Middle Card */
-    .card-highlight {
-      box-shadow: 0 0 10px rgba(26, 115, 232, 0.6);
-      /* Adjust shadow color and opacity */
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+      color: #ffffff !important;
     }
 
-    .card-highlight .card-body {
-      background-color: #f0faff;
-      /* Adjust highlight background color */
+    .btn-plan-primary {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #ffffff !important;
+      border: none;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
     }
 
-    /* Media query for larger screens */
-    @media (min-width: 768px) {
-      .row {
+    .btn-plan-primary:hover {
+      background: linear-gradient(135deg, #1e40af 0%, #0369a1 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.45);
+      color: #ffffff !important;
+    }
+
+    .plan-footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--ms-slate-500);
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+
+    /* Reassurance & Guarantee Strip */
+    .pricing-trust-strip {
+      max-width: 1100px;
+      margin: 48px auto 0;
+      padding: 24px;
+      background: var(--ms-slate-50);
+      border: 1px solid var(--ms-slate-200);
+      border-radius: var(--ms-radius-md);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .trust-pill-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-pill-item i {
+      font-size: 20px;
+      color: var(--ms-blue-primary);
+      margin-bottom: 2px;
+    }
+
+    .trust-pill-item strong {
+      font-size: 13.5px;
+      color: var(--ms-dark);
+      font-weight: 700;
+    }
+
+    .trust-pill-item span {
+      font-size: 12px;
+      color: var(--ms-slate-600);
+      line-height: 1.4;
+    }
+
+    .consultation-help-callout {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 14.5px;
+      color: var(--ms-slate-600);
+    }
+
+    .consultation-help-callout a {
+      color: var(--ms-blue-primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
+    }
+
+    .consultation-help-callout a:hover {
+      color: var(--ms-blue-dark);
+    }
+
+    /* ==========================================================================
+       MODERN FAQ ACCORDION (Clean Minimalist Aesthetics)
+       ========================================================================== */
+    .faq-section {
+      padding: 70px 0 80px;
+      background: var(--ms-slate-50);
+      border-top: 1px solid var(--ms-slate-200);
+    }
+
+    .faq-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .modern-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .accordion-card {
+      background: #ffffff;
+      border: 1px solid var(--ms-slate-200);
+      border-radius: var(--ms-radius-md);
+      overflow: hidden;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .accordion-card:hover {
+      border-color: #cbd5e1;
+    }
+
+    .accordion-card.active {
+      border-color: var(--ms-blue-primary);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+    }
+
+    .accordion-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 20px 24px;
+      background: transparent;
+      border: none;
+      outline: none !important;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ms-dark);
+      font-size: 16px;
+      font-weight: 700;
+      transition: color 0.2s ease;
+      gap: 16px;
+    }
+
+    .accordion-card.active .accordion-trigger {
+      color: var(--ms-blue-primary);
+    }
+
+    .accordion-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--ms-slate-100);
+      color: var(--ms-slate-600);
+      font-size: 13px;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s ease, color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .accordion-card.active .accordion-icon {
+      transform: rotate(180deg);
+      background: #eff6ff;
+      color: var(--ms-blue-primary);
+    }
+
+    .accordion-body-wrap {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .accordion-body-content {
+      padding: 0 24px 22px;
+      color: var(--ms-slate-600);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .accordion-body-content p {
+      margin: 0;
+    }
+
+    .accordion-body-content p + p {
+      margin-top: 10px;
+    }
+
+    /* Responsive Adaptations */
+    @media (max-width: 991px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        width: 100%;
+        padding: 0 12px;
+        gap: 32px;
+      }
+
+      .pricing-card.card-popular {
+        transform: none;
+      }
+
+      .pricing-card.card-popular:hover {
+        transform: translateY(-4px);
+      }
+
+      .pricing-trust-strip {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        text-align: left;
+      }
+
+      .trust-pill-item {
         flex-direction: row;
-        justify-content: center;
+        align-items: flex-start;
+        text-align: left;
+        gap: 14px;
       }
 
-      .card {
-        margin-bottom: 0;
+      .trust-pill-item i {
+        font-size: 22px;
+        margin-top: 2px;
       }
-
     }
-    .row11 {
-      padding: 80px 30px;
-      background-color: #e5e5f7;
-      opacity: 0.8;
-      background-image: radial-gradient(#444cf7 0.5px, #e5e5f7 0.5px);
-      max-width: 100vw;
+
+    @media (max-width: 600px) {
+      .faq-hero {
+        padding: 40px 16px 30px;
+      }
+
+      .pricing-section {
+        padding: 45px 0 60px;
+      }
+
+      .pricing-section .container {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .pricing-grid {
+        padding: 0;
+        max-width: 100%;
+        gap: 28px;
+      }
+
+      .pricing-card {
+        padding: 32px 18px 24px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .price-amount {
+        font-size: 2.8rem;
+      }
+
+      .accordion-trigger {
+        padding: 16px 16px;
+        font-size: 15px;
+      }
+
+      .accordion-body-content {
+        padding: 0 16px 18px;
+        font-size: 14px;
+      }
+    }
+
+      .price-amount {
+        font-size: 2.8rem;
+      }
+
+      .accordion-trigger {
+        padding: 18px 18px;
+        font-size: 15px;
+      }
+
+      .accordion-body-content {
+        padding: 0 18px 18px;
+        font-size: 14px;
+      }
     }
   </style>
 </head>
 
 <body>
 
+  <!-- Site Navigation Header -->
   <%- include('header') %>
-  <br><br>
-  <!-- <div class="herohero">
-    <div class="header">We offer support and solutions for numerous problems</div> <br>
-    <div class="subhead">Do you need specialist advice?</div>
-    <div class="subhead">Our highly-skilled and professional team design personalised treatment plans to help you to manage your condition, achieve your goals, and live a pain-free life. Please call our specialist case managers to discuss your needs.</div> <br><br>
-  </div>
-  <style>
-    @media (max-width: 700px) {
-      .herohero {
-        margin-left: 20px;
-        width: 90%;
-      }
-    }
 
-    .herohero {
-      margin-left: 100px;
-      margin-top: 40px;
-      width: 60%;
-    }
-  </style> -->
-  <br> <br><br>
-  <div class="container">
-    <h2>Frequently Asked Questions</h2>
-    <div class="accordion">
-      <div class="accordion-item">
-        <button id="accordion-button-1" aria-expanded="false">
-          <span class="accordion-title">What are our fees?</span>
-          <span class="icon" aria-hidden="true"></span>
-        </button>
-        <div class="accordion-content">
-          <p>Please see our fees and packages below.</p>
-        </div>
+  <!-- Hero Banner -->
+  <header class="faq-hero">
+    <div class="container">
+      <div class="hero-pill-badge">
+        <i class="fas fa-certificate"></i> HCPC & MCSP Certified Care
       </div>
-      <div class="accordion-item">
-        <button id="accordion-button-2" aria-expanded="false">
-          <span class="accordion-title">How long is my appointment?</span>
-          <span class="icon" aria-hidden="true"></span>
-        </button>
-        <div class="accordion-content">
-          <p>Your initial consultation can take up to 60 minutes and includes treatment. Based on this session, you can decide with your physiotherapist if you would benefit from future appointments lasting either 45 or 60 minutes.</p>
-        </div>
-      </div>
-      <div class="accordion-item">
-        <button id="accordion-button-3" aria-expanded="false">
-          <span class="accordion-title">What appointment times do you offer and what areas do you cover?</span>
-          <span class="icon" aria-hidden="true"></span>
-        </button>
-        <div class="accordion-content">
-          <p>MOvement Science offers appointments between 7am-9pm, seven days a week. We currently operate across the UK.</p>
-        </div>
-      </div>
-      <div class="accordion-item">
-        <button id="accordion-button-4" aria-expanded="false">
-          <span class="accordion-title">Do I need to be referred by my doctor?</span>
-          <span class="icon" aria-hidden="true"></span>
-        </button>
-        <div class="accordion-content">
-          <p>If you're paying for the treatment yourself, there's no need to go through your GP first. You can simply phone us directly to book an appointment.</p>
-        </div>
-      </div>
-      <div class="accordion-item">
-        <button id="accordion-button-5" aria-expanded="false">
-          <span class="accordion-title">How do I know if a physiotherapist is fully qualified?</span>
-          <span class="icon" aria-hidden="true"></span>
-        </button>
-        <div class="accordion-content">
-          <p>Our physiotherapists are all registered with the Chartered Society of Physiotherapists (CSP) and the Health & Care Professions Council (HCPC). If required, we can supply their registration number and you can check their details on the HCPC website.</p>
-        </div>
-      </div>
+      <h1>Fair, Transparent <span class="text-highlight">Pricing</span> & FAQs</h1>
+      <p>
+        Professional private physiotherapy delivered directly in your living room across Maidenhead, Windsor & Reading. No clinic waiting times, no travel stress, and zero hidden fees.
+      </p>
     </div>
-  </div>
+  </header>
 
-  <h2>Pricing</h2>
-  <div class="row11">
-    <div class="row">
-      <div class="col-lg-4 col-md-6 mb-4">
-        <div class="card">
-          <div class="card-body">
-            <h5 class="card-title">Basic Plan</h5>
-            <p class="card-text">49 Pounds For <b>One</b> Session</p>
-            <p class="card-text">Free intial consultation</p>
-            <p class="card-text">Asses your conditions</p>
-            <p class="card-text">Treatment Sessions</p>
-            <a href="/checkslot" class="btn btn-light-blue">Sign Up</a>
+  <!-- Pricing Section (Modern, Responsive & Minimalistic) -->
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      
+      <div class="section-header-block">
+        <span class="section-badge"><i class="fas fa-tag mr-1"></i> Transparent Home Care Fees</span>
+        <h2>Choose the Recovery Plan That Fits Your Goals</h2>
+        <p>Every session includes full one-on-one attention from a Chartered Physiotherapist, comprehensive physical examination, hands-on treatment, and a tailored recovery plan.</p>
+      </div>
+
+      <div class="pricing-grid">
+        
+        <!-- CARD 1: Single Session -->
+        <div class="pricing-card">
+          <div>
+            <div class="plan-meta">
+              <span class="plan-tag">Pay As You Go</span>
+              <span class="badge badge-light border text-muted" style="font-size: 11px;">Single Visit</span>
+            </div>
+            <h3 class="plan-title">Initial Session</h3>
+            <p class="plan-description">Complete initial diagnostic evaluation, symptom relief, and bespoke treatment plan.</p>
+            
+            <div class="price-box">
+              <span class="price-currency">£</span>
+              <span class="price-amount">49</span>
+              <span class="price-period">/ session</span>
+            </div>
+            <div class="price-subtext">
+              <i class="fas fa-clock mr-1"></i> Full 60-min initial appointment
+            </div>
+
+            <div class="plan-divider"></div>
+
+            <ul class="plan-features">
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>60-Min In-Depth Evaluation:</strong> Full medical history & physical examination.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>Immediate Hands-On Treatment:</strong> Joint mobilisation, soft tissue release & pain relief.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>Tailored Exercise Prescription:</strong> Step-by-step home exercise programme.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>100% Home Visit:</strong> We travel to you anywhere in Maidenhead, Windsor & Reading.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>HCPC & MCSP Standard:</strong> Led by Chartered Physiotherapists.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <a href="/checkslot" class="btn-plan btn-plan-secondary">
+              <span>Book Single Session</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <p class="plan-footer-note"><i class="fas fa-shield-alt mr-1"></i> No GP referral required • Free reschedule</p>
+          </div>
+        </div>
+
+        <!-- CARD 2: 5-Session Pack (POP / HERO CARD) -->
+        <div class="pricing-card card-popular">
+          <div class="popular-ribbon">
+            <i class="fas fa-star mr-1"></i> MOST POPULAR · RECOMMENDED
+          </div>
+
+          <div>
+            <div class="plan-meta" style="margin-top: 6px;">
+              <span class="plan-tag" style="color: var(--ms-blue-primary);">Rehab & Recovery</span>
+              <span class="plan-savings-pill">Save £6</span>
+            </div>
+            <h3 class="plan-title">5-Session Pack</h3>
+            <p class="plan-description">Our most chosen plan for lasting recovery, post-surgery rehab, and structured mobility.</p>
+            
+            <div class="price-box">
+              <span class="price-currency">£</span>
+              <span class="price-amount">239</span>
+              <span class="price-period">package</span>
+            </div>
+            <div class="price-subtext" style="background: #e0f2fe; color: #0369a1;">
+              <i class="fas fa-coins mr-1"></i> Just <strong>£47.80</strong> per home visit
+            </div>
+
+            <div class="plan-divider"></div>
+
+            <ul class="plan-features">
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>5 Full Clinical Home Visits:</strong> Consistent progressive recovery at home.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>Everything in Initial Session:</strong> Assessment, therapy & exercise plans.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>Progressive Mobility Tracking:</strong> Measured strength & range-of-motion milestones.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>Priority Scheduling:</strong> Flexible weekday, evening & weekend slots.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>Direct Clinician Access:</strong> Ongoing WhatsApp & telephone support with your specialist.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>Carer / Family Guidance:</strong> Practical handling & safe mobility guidance.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <a href="/checkslot" class="btn-plan btn-plan-primary">
+              <span>Choose 5-Session Pack</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <p class="plan-footer-note"><i class="fas fa-check-double mr-1"></i> Dedicated continuity of care with one specialist</p>
+          </div>
+        </div>
+
+        <!-- CARD 3: 10-Session Comprehensive Pack -->
+        <div class="pricing-card">
+          <div>
+            <div class="plan-meta">
+              <span class="plan-tag">Maximum Care</span>
+              <span class="plan-savings-pill" style="background: #ecfdf5; color: #047857; border-color: #6ee7b7;">Best Value · Save £31</span>
+            </div>
+            <h3 class="plan-title">10-Session Pack</h3>
+            <p class="plan-description">Comprehensive program for neurological rehab, joint replacement, or long-term mobility.</p>
+            
+            <div class="price-box">
+              <span class="price-currency">£</span>
+              <span class="price-amount">459</span>
+              <span class="price-period">package</span>
+            </div>
+            <div class="price-subtext">
+              <i class="fas fa-coins mr-1"></i> Only <strong>£45.90</strong> per home visit
+            </div>
+
+            <div class="plan-divider"></div>
+
+            <ul class="plan-features">
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>10 Comprehensive Home Visits:</strong> Complete end-to-end rehabilitation.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>Everything in 5-Session Pack:</strong> Full assessment, therapy & exercises.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>Mid-Term Re-Evaluation:</strong> Formal progress report and goal recalibration.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>Home Safety & Falls Audit:</strong> Environmental audit to prevent future injury.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>Maximum Flexibility:</strong> Zero expiration date on sessions.</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                <span><strong>Highest Priority Booking:</strong> Guaranteed preference for weekly time slots.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <a href="/checkslot" class="btn-plan btn-plan-secondary">
+              <span>Choose 10-Session Pack</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <p class="plan-footer-note"><i class="fas fa-award mr-1"></i> Maximum value for long-term recovery goals</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Trust & Transparency Strip -->
+      <div class="pricing-trust-strip">
+        <div class="trust-pill-item">
+          <i class="fas fa-shield-alt"></i>
+          <div>
+            <strong>100% Transparent Fees</strong>
+            <span>All travel costs within Maidenhead, Windsor & Reading are fully included.</span>
+          </div>
+        </div>
+        <div class="trust-pill-item">
+          <i class="fas fa-calendar-check"></i>
+          <div>
+            <strong>Flexible Rescheduling</strong>
+            <span>Life happens. Reschedule any appointment online with zero cancellation fee.</span>
+          </div>
+        </div>
+        <div class="trust-pill-item">
+          <i class="fas fa-user-md"></i>
+          <div>
+            <strong>Chartered Specialist</strong>
+            <span>Treated exclusively by HCPC & MCSP registered Chartered Physiotherapists.</span>
           </div>
         </div>
       </div>
-      <div class="col-lg-4 col-md-6 mb-4">
-        <div class="card card-highlight">
-          <!-- Added card-highlight class for middle card -->
-          <div class="card-body">
-            <h5 class="card-title">Premium Plan</h5>
-            <p class="card-text">239 Pounds For <b>Five</b> Session</p>
-            <p class="card-text">Free intial consultation</p>
-            <p class="card-text">Asses your conditions</p>
-            <p class="card-text">Treatment Sessions</p>
-            <a href="/checkslot" class="btn btn-light-blue">Sign Up</a>
-          </div>
-        </div>
+
+      <!-- Free Consultation Help Link -->
+      <div class="consultation-help-callout">
+        Unsure which package is right for your symptoms?
+        <a href="/freecall">Schedule a Free 15-Minute Online Call</a> or speak directly at <a href="tel:+4407930167674">+44 07930167674</a>.
       </div>
-      <div class="col-lg-4 col-md-6 mb-4">
-        <div class="card">
-          <div class="card-body">
-            <h5 class="card-title">Ultimate Plan</h5>
-            <p class="card-text">459 Pounds For <b>Ten</b> Session</p>
-            <p class="card-text">Free intial consultation</p>
-            <p class="card-text">Asses your conditions</p>
-            <p class="card-text">Treatment Sessions</p>
-            <a href="/checkslot" class="btn btn-light-blue">Sign Up</a>
-          </div>
-        </div>
-      </div>
+
     </div>
-  </div>
+  </section>
+
+  <!-- Modern Interactive FAQ Accordion -->
+  <section class="faq-section" id="faq">
+    <div class="faq-container">
+      
+      <div class="section-header-block" style="margin-bottom: 40px;">
+        <span class="section-badge"><i class="fas fa-question-circle mr-1"></i> Patient Support</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Everything you need to know about our home visit service, booking process, and clinical qualifications.</p>
+      </div>
+
+      <div class="modern-accordion">
+        
+        <!-- FAQ Item 1 -->
+        <div class="accordion-card">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>What are your treatment fees and packages?</span>
+            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+          </button>
+          <div class="accordion-body-wrap">
+            <div class="accordion-body-content">
+              <p>Our single initial home consultation is <strong>£49</strong> for a full 60-minute session. We also offer discounted packages: a <strong>5-Session Pack for £239</strong> (£47.80/session) and a <strong>10-Session Comprehensive Pack for £459</strong> (£45.90/session). All fees include specialist travel to your home in Maidenhead, Windsor, Reading, Slough, and surrounding Berkshire areas with no hidden charges.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="accordion-card">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>How long does an appointment last?</span>
+            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+          </button>
+          <div class="accordion-body-wrap">
+            <div class="accordion-body-content">
+              <p>Your initial consultation lasts up to <strong>60 minutes</strong>. This includes a comprehensive physical evaluation, medical history review, diagnostic tests, immediate hands-on treatment, and setting up your bespoke exercise plan. Subsequent follow-up sessions are typically 45 to 60 minutes based on your specific treatment plan and recovery speed.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="accordion-card">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>What areas do you cover and what times are available?</span>
+            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+          </button>
+          <div class="accordion-body-wrap">
+            <div class="accordion-body-content">
+              <p>Movement Science provides private home physiotherapy visits across <strong>Maidenhead, Windsor, Reading, Slough, Ascot, Bracknell, Marlow, Taplow, Bray</strong> and surrounding Berkshire communities. We operate <strong>7 days a week from 7:00 AM to 9:00 PM</strong>, offering morning, evening, and weekend appointments to accommodate your schedule without waiting lists.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="accordion-card">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Do I need a doctor's referral to book?</span>
+            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+          </button>
+          <div class="accordion-body-wrap">
+            <div class="accordion-body-content">
+              <p><strong>No GP referral is needed.</strong> In the UK, you can self-refer directly for private physiotherapy. Simply select an available slot online via our <a href="/checkslot" style="color: var(--ms-blue-primary); font-weight: 600;">booking page</a> or call us directly at <a href="tel:+4407930167674" style="color: var(--ms-blue-primary); font-weight: 600;">+44 07930167674</a>. If you have medical reports, scan results, or hospital discharge summaries, please have them ready for your clinician to review during the initial visit.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 5 -->
+        <div class="accordion-card">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>How do I know the physiotherapist is fully qualified?</span>
+            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+          </button>
+          <div class="accordion-body-wrap">
+            <div class="accordion-body-content">
+              <p>Our Lead Specialist is fully registered with the <strong>Health and Care Professions Council (HCPC)</strong> and is an active member of the <strong>Chartered Society of Physiotherapy (MCSP)</strong>. You can verify registration details at any time on the official HCPC register. We adhere to the highest clinical governance, hospital-standard hygiene protocols, and evidence-based practice.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 6 -->
+        <div class="accordion-card">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>What should I prepare for a home physiotherapy visit?</span>
+            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+          </button>
+          <div class="accordion-body-wrap">
+            <div class="accordion-body-content">
+              <p>Wear comfortable, loose clothing that allows movement and easy examination of the affected area (e.g. shorts for knees/hips, a vest or t-shirt for shoulders/neck). We bring all necessary clinical equipment, massage mediums, resistance bands, and assessment tools. You just need a standard living room or bedroom space with good lighting.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 7 -->
+        <div class="accordion-card">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>What happens if I need to reschedule?</span>
+            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+          </button>
+          <div class="accordion-body-wrap">
+            <div class="accordion-body-content">
+              <p>You can easily reschedule your appointment through our automated <a href="/reschedule" style="color: var(--ms-blue-primary); font-weight: 600;">Reschedule Portal</a> using your phone number, or by contacting your clinician directly. We ask for at least 24 hours' notice when possible, and there are no penalties or fees to pick a new date that suits you.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Accordion Script -->
   <script>
-    document.querySelectorAll('.accordion button').forEach(button => {
-      button.addEventListener('click', () => {
-        const accordionContent = button.nextElementSibling;
+    document.addEventListener('DOMContentLoaded', function () {
+      const accordionCards = document.querySelectorAll('.accordion-card');
 
-        button.classList.toggle('active');
+      accordionCards.forEach(card => {
+        const trigger = card.querySelector('.accordion-trigger');
+        const bodyWrap = card.querySelector('.accordion-body-wrap');
 
-        if (button.classList.contains('active')) {
-          button.setAttribute('aria-expanded', 'true');
-        } else {
-          button.setAttribute('aria-expanded', 'false');
-        }
+        trigger.addEventListener('click', function () {
+          const isActive = card.classList.contains('active');
 
-        accordionContent.style.maxHeight = accordionContent.style.maxHeight ? null : `${accordionContent.scrollHeight}px`;
+          // Close all other open accordion items
+          accordionCards.forEach(otherCard => {
+            if (otherCard !== card && otherCard.classList.contains('active')) {
+              otherCard.classList.remove('active');
+              otherCard.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
+              otherCard.querySelector('.accordion-body-wrap').style.maxHeight = null;
+            }
+          });
+
+          // Toggle current item
+          if (!isActive) {
+            card.classList.add('active');
+            trigger.setAttribute('aria-expanded', 'true');
+            bodyWrap.style.maxHeight = bodyWrap.scrollHeight + 'px';
+          } else {
+            card.classList.remove('active');
+            trigger.setAttribute('aria-expanded', 'false');
+            bodyWrap.style.maxHeight = null;
+          }
+        });
+      });
+
+      // Recalculate max-height on window resize if any accordion card is open
+      window.addEventListener('resize', () => {
+        document.querySelectorAll('.accordion-card.active .accordion-body-wrap').forEach(bodyWrap => {
+          bodyWrap.style.maxHeight = bodyWrap.scrollHeight + 'px';
+        });
       });
     });
   </script>
 
+  <!-- Site Footer -->
   <%- include('footer') %>
-</body>
-<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-<!-- Popper.js -->
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
-<!-- Bootstrap JS -->
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
+  <!-- Bootstrap & jQuery -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
 </html>

@@ -1,11 +1,161 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/css/nav.css">
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.473.0/dist/umd/lucide.min.js"></script>
 <style>
-  /* Ensure the navbar has its original active state styling */
-  .nav-link.active {
-    color: #1d1acb !important;
-    font-weight: 700;
+  .ms-site-header {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 2000 !important;
+    font-family: 'Poppins', sans-serif !important;
+    background: #ffffff !important;
   }
+  /* Top Local Authority & NAP Bar */
+  .ms-topbar {
+    background: #011d3b;
+    color: #e2e8f0;
+    font-size: 13px;
+    padding: 6px 0;
+    font-family: 'Poppins', sans-serif;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .ms-topbar a {
+    color: #93c5fd;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .ms-topbar a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  /* Universal Navbar Styling (Immune to Tailwind / Bootstrap Version differences) */
+  .ms-site-header .navbar {
+    width: 100% !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04) !important;
+    padding: 10px 0 !important;
+    margin: 0 !important;
+    position: relative !important;
+  }
+
+  .ms-site-header .container-fluid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    max-width: 1300px !important;
+    margin: 0 auto !important;
+  }
+
+  .ms-site-header .navbar-brand-container {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  .ms-site-header .navbar-brand {
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .ms-site-header .navbar-brand img {
+    height: 48px !important;
+    width: auto !important;
+    display: block !important;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+  }
+  .ms-site-header .navbar-brand:hover img {
+    transform: scale(1.06);
+    filter: drop-shadow(0 4px 8px rgba(37, 99, 235, 0.25));
+  }
+
+  .ms-site-header .brand-text h5 {
+    margin: 0 !important;
+    font-weight: 800 !important;
+    color: rgb(1, 19, 67) !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 1.18rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.5px !important;
+  }
+
+  .ms-site-header .navbar-toggler {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 8px 10px !important;
+    font-size: 1.2rem !important;
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+    margin-left: auto !important;
+  }
+
+  .ms-site-header .navbar-toggler:focus {
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25) !important;
+    border-color: #3b82f6 !important;
+  }
+
+  .ms-site-header .navbar-toggler-icon {
+    display: block !important;
+    width: 22px !important;
+    height: 22px !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 100% 100% !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%281, 19, 67, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.4' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+  }
+
+  @media (min-width: 992px) {
+    .ms-site-header .navbar-toggler {
+      display: none !important;
+    }
+  }
+
+  /* Ensure the navbar has its original active state styling */
+  .ms-site-header .nav-link {
+    color: rgb(1, 19, 67) !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    padding: 8px 16px !important;
+    transition: all 0.25s ease !important;
+  }
+
+  .ms-site-header .nav-link:hover,
+  .ms-site-header .nav-link.active {
+    color: #1d1acb !important;
+    font-weight: 700 !important;
+  }
+
+  .ms-site-header .free-consultation .nav-link {
+    background: #011d3b !important;
+    color: #ffffff !important;
+    border-radius: 100px !important;
+    padding: 9px 22px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(1, 29, 59, 0.15) !important;
+    margin-left: 12px !important;
+  }
+
+  .ms-site-header .free-consultation .nav-link:hover {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+  }
+
   /* Override Tailwind CDN collapse utility conflict with Bootstrap navbar collapse */
   @media (max-width: 991.98px) {
     .navbar-collapse.collapse:not(.show) {
@@ -15,6 +165,20 @@
     .navbar-collapse.collapse.show {
       display: block !important;
       visibility: visible !important;
+      background: #ffffff !important;
+      margin-top: 14px !important;
+      padding: 18px !important;
+      border-radius: 14px !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 12px 30px rgba(1, 15, 73, 0.08) !important;
+      width: 100% !important;
+    }
+    .ms-site-header .free-consultation .nav-link {
+      margin-left: 0 !important;
+      margin-top: 10px !important;
+      display: block !important;
+      text-align: center !important;
+      width: 100% !important;
     }
   }
   @media (min-width: 992px) {
@@ -24,6 +188,24 @@
     }
   }
 </style>
+
+<header class="ms-site-header">
+<!-- Local SEO Authority Top Bar -->
+<div class="ms-topbar d-none d-md-block">
+  <div class="container-fluid d-flex justify-content-between align-items-center px-4">
+    <div class="d-flex align-items-center" style="gap: 10px; white-space: nowrap;">
+      <span><i class="fas fa-map-marker-alt text-primary mr-1"></i> Home Visits Across: <strong>Maidenhead, Windsor & Reading</strong></span>
+      <span class="d-none d-xl-inline mx-1">|</span>
+      <span class="d-none d-xl-inline"><i class="fas fa-certificate text-warning mr-1"></i> HCPC & MCSP Certified</span>
+    </div>
+    <div class="d-flex align-items-center" style="gap: 12px; white-space: nowrap;">
+      <span><i class="fas fa-phone-alt text-success mr-1"></i> Specialist: <a href="tel:+4407930167674">+44 07930167674</a></span>
+      <span class="d-none d-lg-inline mx-1">|</span>
+      <span class="d-none d-lg-inline"><i class="fas fa-clock text-info mr-1"></i> 7 Days/Week Home Care</span>
+    </div>
+  </div>
+</div>
+
 <nav class="navbar navbar-expand-lg navbar-light shadow-sm">
   <div class="container-fluid">
     <div class="navbar-brand-container d-flex align-items-center">
@@ -65,6 +247,7 @@
     </div>
   </div>
 </nav>
+</header>
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
@@ -83,15 +266,16 @@
       }
     });
 
-    // Debugging logs for navbar toggle
+    // Universal Mobile Navbar Toggle Handler (works seamlessly across Bootstrap 4, 5, and vanilla JS)
     const toggler = document.querySelector('.navbar-toggler');
     const collapseElem = document.querySelector('#navbarNav');
     if (toggler && collapseElem) {
-      toggler.addEventListener('click', function() {
-        console.log('[Navbar Debug] Toggler clicked. Current classes on #navbarNav:', collapseElem.className);
+      toggler.addEventListener('click', function(e) {
         setTimeout(() => {
-          console.log('[Navbar Debug] Classes after toggle attempt (350ms later):', collapseElem.className);
-        }, 350);
+          if (!collapseElem.classList.contains('show') && !collapseElem.classList.contains('collapsing')) {
+            collapseElem.classList.toggle('show');
+          }
+        }, 15);
       });
     }
   });

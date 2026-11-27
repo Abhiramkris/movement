@@ -63,45 +63,8 @@
         </button>
     </div>
 
-    <!-- Sidebar -->
-    <aside id="sidebar"
-        class="bg-[#011d3b] text-white w-64 flex-shrink-0 fixed md:static inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition duration-200 ease-in-out z-50 flex flex-col shadow-2xl md:shadow-none">
-        <div class="p-5 border-b border-white/10 hidden md:block">
-            <h1 class="text-xl font-bold tracking-tight">Movement Science</h1>
-            <p class="text-xs text-gray-400 mt-1">Admin Panel</p>
-        </div>
-        <div class="md:hidden flex justify-end p-4 border-b border-white/10">
-            <button id="close-sidebar-btn" class="p-2 text-gray-300 hover:text-white transition">
-                <i class="fas fa-times text-xl"></i>
-            </button>
-        </div>
-
-        <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
-            <a href="/admin/dashboard"
-                class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white font-medium transition">
-                <i class="fas fa-calendar-day w-5 text-center"></i> Dashboard
-            </a>
-            <a href="/admin/call"
-                class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white font-medium transition">
-                <i class="fas fa-phone-alt w-5 text-center"></i> Call Requests
-            </a>
-            <a href="/admin/patients"
-                class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-medium transition shadow-sm">
-                <i class="fas fa-user-injured w-5 text-center"></i> Patient Center
-            </a>
-            <a href="/admin/notifications"
-                class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white font-medium transition">
-                <i class="fas fa-bell w-5 text-center"></i> Notification Center
-            </a>
-        </nav>
-
-        <div class="p-4 border-t border-white/10">
-            <a href="/admin/logout"
-                class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white rounded-xl font-medium transition duration-200">
-                <i class="fas fa-sign-out-alt"></i> Logout
-            </a>
-        </div>
-    </aside>
+    <!-- Constant Unified Sidebar Navigation -->
+    <%- include('partials/sidebar', { activePage: 'patients', isDashboard: false }) %>
 
     <!-- Main Content -->
     <main class="flex-1 flex flex-col h-screen overflow-hidden bg-gray-50 relative z-0">
@@ -232,9 +195,14 @@
         <div
             class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col modal-fade overflow-hidden">
             <div class="p-5 border-b border-gray-100 flex items-center justify-between shrink-0">
-                <div>
-                    <h3 class="text-lg font-bold text-gray-800" id="modal-name">Patient</h3>
-                    <p class="text-sm text-gray-400" id="modal-phone">v2.1</p>
+                <div class="flex items-center gap-3">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800" id="modal-name">Patient</h3>
+                        <p class="text-sm text-gray-400" id="modal-phone">v2.1</p>
+                    </div>
+                    <button onclick="openPatientEditFromDetail()" class="ml-2 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold rounded-xl border border-blue-200 transition flex items-center gap-1.5">
+                        <i class="fas fa-user-edit"></i> Edit Details
+                    </button>
                 </div>
                 <button onclick="closeDetailModal()"
                     class="text-gray-400 hover:bg-gray-200 hover:text-gray-600 p-2 rounded-full transition">
@@ -246,6 +214,64 @@
                     <div class="animate-spin rounded-full h-8 w-8 border-2 border-blue-500 border-t-transparent"></div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Edit Patient Modal -->
+    <div id="patient-edit-modal" class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm z-[110] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden modal-fade">
+            <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">
+                        <i class="fas fa-user-edit"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900">Edit Patient Details</h3>
+                        <p class="text-xs text-gray-500">Update patient clinical profile & contact details</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closePatientEditModal()" class="text-gray-400 hover:text-gray-600 p-2 rounded-full">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="patient-edit-form" onsubmit="submitPatientEdit(event)" class="p-6 space-y-4">
+                <input type="hidden" id="edit-patient-identifier">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Full Name *</label>
+                    <input type="text" id="edit-patient-name" required
+                        class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Phone Number *</label>
+                        <input type="text" id="edit-patient-phone" required
+                            class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Email</label>
+                        <input type="email" id="edit-patient-email"
+                            class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Home Visit Address</label>
+                    <input type="text" id="edit-patient-address"
+                        class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">City / Region</label>
+                    <input type="text" id="edit-patient-city"
+                        class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none">
+                </div>
+                <div class="pt-4 border-t border-gray-100 flex justify-end gap-3">
+                    <button type="button" onclick="closePatientEditModal()"
+                        class="px-5 py-2.5 rounded-xl border border-gray-200 text-gray-600 font-medium hover:bg-gray-50 transition text-sm">Cancel</button>
+                    <button type="submit" id="save-patient-edit-btn"
+                        class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 transition shadow-lg shadow-blue-200 text-sm flex items-center gap-2">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -352,6 +378,16 @@
                     }, 400);
                 });
 
+                function escapeHtml(str) {
+                    if (!str) return '';
+                    return String(str)
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;')
+                        .replace(/'/g, '&#39;');
+                }
+
                 function renderPatients(patients) {
                     if (!patients.length) {
                         grid.innerHTML = `<div class="col-span-full text-center py-16">
@@ -360,29 +396,51 @@
         </div>`;
                         return;
                     }
-                    grid.innerHTML = patients.map(p => `
-        <div class="patient-card bg-white rounded-2xl border border-gray-100 p-5 cursor-pointer" onclick="showPatientDetail('${p.phone}')">
+                    grid.innerHTML = patients.map(p => {
+                        const safeName = escapeHtml(p.name || 'Unknown');
+                        const safePhone = escapeHtml(p.phone || '');
+                        const safeEmail = escapeHtml(p.email || '');
+                        const safeCity = escapeHtml(p.city || '');
+                        const safeInitial = escapeHtml((p.name || '?').charAt(0).toUpperCase());
+                        const encodedPhone = encodeURIComponent(p.phone || '');
+
+                        const patientObjJson = escapeHtml(JSON.stringify({
+                            name: p.name || '',
+                            phone: p.phone || '',
+                            email: p.email || '',
+                            city: p.city || '',
+                            address: ''
+                        }));
+
+                        return `
+        <div class="patient-card bg-white rounded-2xl border border-gray-100 p-5 cursor-pointer relative group" onclick="showPatientDetail(decodeURIComponent('${encodedPhone}'))">
           <div class="flex items-start justify-between mb-3">
             <div class="flex items-center gap-3">
               <div class="w-11 h-11 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
-                ${(p.name || '?').charAt(0).toUpperCase()}
+                ${safeInitial}
               </div>
               <div>
-                <h3 class="font-semibold text-gray-800 text-sm">${p.name || 'Unknown'}</h3>
-                <p class="text-xs text-gray-400">${p.phone}</p>
+                <h3 class="font-semibold text-gray-800 text-sm">${safeName}</h3>
+                <p class="text-xs text-gray-400">${safePhone}</p>
               </div>
             </div>
-            <span class="bg-blue-50 text-blue-600 px-2 py-0.5 rounded-md text-xs font-semibold">
-              ${p.total_visits || 0} visit${p.total_visits > 1 ? 's' : ''}
-            </span>
+            <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+              <button onclick='openPatientEditModal(${patientObjJson})' class="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition" title="Edit Patient Details">
+                <i class="fas fa-user-edit text-xs"></i>
+              </button>
+              <span class="bg-blue-50 text-blue-600 px-2 py-0.5 rounded-md text-xs font-semibold">
+                ${parseInt(p.total_visits, 10) || 0} visit${(p.total_visits > 1) ? 's' : ''}
+              </span>
+            </div>
           </div>
           <div class="space-y-1.5 text-xs text-gray-500">
-            ${p.email ? `<div class="flex items-center gap-2"><i class="fas fa-envelope w-4 text-gray-400"></i> ${p.email}</div>` : ''}
-            ${p.city ? `<div class="flex items-center gap-2"><i class="fas fa-map-marker-alt w-4 text-gray-400"></i> ${p.city}</div>` : ''}
+            ${safeEmail ? `<div class="flex items-center gap-2"><i class="fas fa-envelope w-4 text-gray-400"></i> ${safeEmail}</div>` : ''}
+            ${safeCity ? `<div class="flex items-center gap-2"><i class="fas fa-map-marker-alt w-4 text-gray-400"></i> ${safeCity}</div>` : ''}
             ${p.last_visit ? `<div class="flex items-center gap-2"><i class="fas fa-calendar w-4 text-gray-400"></i> Last: ${new Date(p.last_visit).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</div>` : ''}
           </div>
         </div>
-      `).join('');
+      `;
+                    }).join('');
                 }
 
                 // Patient Detail Modal
@@ -402,6 +460,18 @@
                         const calls = data.calls || [];
 
                         const name = appointments[0]?.name || pending[0]?.name || calls[0]?.name || 'Patient';
+                        const email = appointments[0]?.email || pending[0]?.email || calls[0]?.email || '';
+                        const address = appointments[0]?.address || pending[0]?.address || '';
+                        const city = appointments[0]?.city || pending[0]?.city || '';
+
+                        currentDetailPatient = {
+                            name,
+                            phone,
+                            email,
+                            address,
+                            city
+                        };
+
                         document.getElementById('modal-name').textContent = name;
                         document.getElementById('modal-phone').textContent = phone + ' | v2.1';
 
@@ -446,6 +516,8 @@
 
                                 const statusColor = a.status === 'completed' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700';
 
+                                const rawDate = a.date ? (typeof a.date === 'string' ? a.date.split('T')[0] : new Date(a.date).toISOString().split('T')[0]) : '';
+
                                 html += `
                                     <div class="relative pl-12 pb-8">
                                         <div class="absolute left-3 top-1.5 w-4 h-4 rounded-full border-4 border-white ${isLatest ? 'bg-blue-600 shadow-lg shadow-blue-200 size-5 -left-[2px]' : 'bg-gray-300'} z-10 transition-all"></div>
@@ -456,7 +528,12 @@
                                                     <div class="font-bold text-gray-900">${d}</div>
                                                     <div class="text-xs text-gray-400 font-medium">${a.slot || ''}</div>
                                                 </div>
-                                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tighter ${statusColor}">${a.status || 'Scheduled'}</span>
+                                                <div class="flex items-center gap-2">
+                                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tighter ${statusColor}">${a.status || 'Scheduled'}</span>
+                                                    <button onclick='handleRescheduleVisit("${a.id}", "${rawDate}", "${escapeHtml(a.slot || '')}")' class="px-2 py-0.5 text-xs bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-md font-medium transition flex items-center gap-1 shadow-sm" title="Reschedule Session">
+                                                        <i class="fas fa-calendar-alt text-[10px]"></i> Reschedule
+                                                    </button>
+                                                </div>
                                             </div>
 
                                             ${notesObj ? `
@@ -523,7 +600,6 @@
                         }
 
                         // Bottom Actions
-                        const email = appointments[0]?.email || pending[0]?.email || calls[0]?.email;
                         html += `
                         <div class="sticky bottom-0 bg-white pt-4 pb-2 border-t border-gray-100 mt-8 flex gap-3 flex-wrap">
                           <a href="tel:${phone}" class="flex-1 min-w-[120px] inline-flex items-center justify-center gap-2 px-4 py-3 bg-gray-900 text-white rounded-xl text-sm font-bold hover:bg-black transition shadow-lg shadow-gray-200">
@@ -581,6 +657,152 @@
                         Swal.fire({ icon: 'error', title: 'Error', text: 'Failed to save settings' });
                         btn.innerHTML = '<i class="fas fa-save"></i> Save Rules';
                         btn.disabled = false;
+                    }
+                }
+
+                // --- Patient Edit & Reschedule Handlers ---
+                let currentDetailPatient = null;
+
+                function openPatientEditFromDetail() {
+                    if (currentDetailPatient) {
+                        openPatientEditModal(currentDetailPatient);
+                    }
+                }
+
+                function openPatientEditModal(p) {
+                    if (!p) return;
+                    document.getElementById('edit-patient-identifier').value = p.phone || p.email || '';
+                    document.getElementById('edit-patient-name').value = p.name || '';
+                    document.getElementById('edit-patient-phone').value = p.phone || '';
+                    document.getElementById('edit-patient-email').value = p.email || '';
+                    document.getElementById('edit-patient-address').value = p.address || '';
+                    document.getElementById('edit-patient-city').value = p.city || '';
+
+                    const modal = document.getElementById('patient-edit-modal');
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                }
+
+                function closePatientEditModal() {
+                    const modal = document.getElementById('patient-edit-modal');
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+
+                async function submitPatientEdit(event) {
+                    event.preventDefault();
+                    const identifier = document.getElementById('edit-patient-identifier').value.trim();
+                    const name = document.getElementById('edit-patient-name').value.trim();
+                    const phone = document.getElementById('edit-patient-phone').value.trim();
+                    const email = document.getElementById('edit-patient-email').value.trim();
+                    const address = document.getElementById('edit-patient-address').value.trim();
+                    const city = document.getElementById('edit-patient-city').value.trim();
+
+                    if (!name || !phone) {
+                        Swal.fire('Validation Error', 'Name and Phone are required.', 'warning');
+                        return;
+                    }
+
+                    const saveBtn = document.getElementById('save-patient-edit-btn');
+                    const orig = saveBtn.innerHTML;
+                    saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+                    saveBtn.disabled = true;
+
+                    try {
+                        const targetId = identifier || phone;
+                        const res = await fetch(`/admin/api/patients/${encodeURIComponent(targetId)}/edit`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ name, phone, email, address, city })
+                        });
+                        const data = await res.json();
+                        if (!res.ok) throw new Error(data.error || 'Failed to update patient');
+
+                        closePatientEditModal();
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Patient Updated!',
+                            text: 'Profile updated across all records.',
+                            timer: 1500,
+                            showConfirmButton: false
+                        });
+
+                        // Refresh detail view if open
+                        if (currentDetailPatient) {
+                            showPatientDetail(phone);
+                        }
+                        setTimeout(() => location.reload(), 1500);
+                    } catch (err) {
+                        Swal.fire('Error', err.message || 'Failed to update patient details', 'error');
+                    } finally {
+                        saveBtn.innerHTML = orig;
+                        saveBtn.disabled = false;
+                    }
+                }
+
+                async function handleRescheduleVisit(id, currentDate, currentSlot) {
+                    const today = new Date().toISOString().split('T')[0];
+                    const { value: formValues } = await Swal.fire({
+                        title: 'Reschedule Visit',
+                        html: `
+                            <div class="text-left space-y-4 py-2">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 mb-1">Select New Date</label>
+                                    <input id="swal-date" type="date" min="${today}" class="w-full px-4 py-2 border rounded-xl" value="${currentDate || today}">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 mb-1">Select New Time Slot</label>
+                                    <select id="swal-slot" class="w-full px-4 py-2 border rounded-xl">
+                                        <option value="10:00 AM - 11:00 AM" ${currentSlot === '10:00 AM - 11:00 AM' || currentSlot === 'slot1' ? 'selected' : ''}>10:00 AM - 11:00 AM (10:00 AM)</option>
+                                        <option value="11:00 AM - 12:00 PM" ${currentSlot === '11:00 AM - 12:00 PM' || currentSlot === 'slot2' ? 'selected' : ''}>11:00 AM - 12:00 PM (11:00 AM)</option>
+                                        <option value="12:00 PM - 01:00 PM" ${currentSlot === '12:00 PM - 01:00 PM' || currentSlot === 'slot3' ? 'selected' : ''}>12:00 PM - 01:00 PM (12:00 PM)</option>
+                                        <option value="04:30 PM - 05:30 PM" ${currentSlot === '04:30 PM - 05:30 PM' || currentSlot === 'slot4' ? 'selected' : ''}>04:30 PM - 05:30 PM (04:30 PM)</option>
+                                        <option value="05:00 PM - 06:00 PM" ${currentSlot === '05:00 PM - 06:00 PM' || currentSlot === 'slot5' ? 'selected' : ''}>05:00 PM - 06:00 PM (05:00 PM)</option>
+                                        <option value="06:15 PM - 07:15 PM" ${currentSlot === '06:15 PM - 07:15 PM' || currentSlot === 'slot6' ? 'selected' : ''}>06:15 PM - 07:15 PM (06:15 PM)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        `,
+                        focusConfirm: false,
+                        showCancelButton: true,
+                        confirmButtonText: 'Reschedule Visit',
+                        confirmButtonColor: '#2563eb',
+                        preConfirm: () => {
+                            const date = document.getElementById('swal-date').value;
+                            const slot = document.getElementById('swal-slot').value;
+                            if (!date || !slot) {
+                                Swal.showValidationMessage('Please select both a date and time slot.');
+                                return false;
+                            }
+                            return { date, slot };
+                        }
+                    });
+
+                    if (formValues) {
+                        try {
+                            const cleanId = String(id).replace(/^(app_|req_)/, '');
+                            const res = await fetch(`/admin/api/appointments/${cleanId}/reschedule`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ newDate: formValues.date, newSlot: formValues.slot })
+                            });
+                            const data = await res.json();
+                            if (!res.ok) throw new Error(data.error || 'Failed to reschedule');
+
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Visit Rescheduled!',
+                                text: `Visit updated to ${formValues.date} (${formValues.slot}). Patient notified.`,
+                                timer: 2000,
+                                showConfirmButton: false
+                            });
+
+                            if (currentDetailPatient?.phone) {
+                                showPatientDetail(currentDetailPatient.phone);
+                            }
+                        } catch (err) {
+                            Swal.fire('Reschedule Failed', err.message || 'Error rescheduling visit', 'error');
+                        }
                     }
                 }
             </script>

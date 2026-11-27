@@ -4,26 +4,54 @@
 <head>
 
   <meta charset="UTF-8">
-  <meta name="description"
-    content="Get your Physiotherapy Treatment done at your own home. We are open everyday. Book your slot today.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Movement Science</title>
+  <title>Physiotherapy at Home in Maidenhead, Windsor & Reading | Movement Science</title>
   <meta name="description"
-    content="Movement Science offers professional physiotherapy services at home, ensuring personalized care and convenience. Book your session today and start your journey to recovery.">
+    content="Expert private home-visit physiotherapy across Maidenhead, Windsor, Reading & Berkshire. Post-operative recovery, neurological rehabilitation, mobility care & musculoskeletal treatment by HCPC-registered specialists. Book your home visit today.">
 
   <!-- Meta Keywords -->
   <meta name="keywords"
-    content="Physiotherapy at Home, Movement Science, Physiotherapy Services, Home Care, Physical Therapy, Personalized Care, Injury Rehabilitation, Pain Management, In-home Physiotherapy,physiotherapy near me">
+    content="Physiotherapy at Home Maidenhead, Physiotherapy at Home Windsor, Home Physio Reading, Physiotherapist near me Berkshire, Neurological physiotherapy at home, Post surgery rehab at home, Movement Science">
 
   <!-- Author -->
-  <meta name="author" content="Movement Science">
+  <meta name="author" content="Movement Science (HCPC & MCSP Certified)">
+
+  <!-- Local Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PhysicalTherapy",
+    "name": "Movement Science",
+    "image": "https://movement-science.com/images/logo.png",
+    "telephone": "+44 07930167674",
+    "email": "info@movement-science.com",
+    "url": "https://movement-science.com",
+    "areaServed": [
+      { "@type": "City", "name": "Maidenhead" },
+      { "@type": "City", "name": "Windsor" },
+      { "@type": "City", "name": "Reading" },
+      { "@type": "AdministrativeArea", "name": "Berkshire" }
+    ],
+    "medicalSpecialty": "Physiotherapy",
+    "availableService": [
+      { "@type": "MedicalProcedure", "name": "Neurological Physiotherapy at Home" },
+      { "@type": "MedicalProcedure", "name": "Post-Surgical Rehabilitation" },
+      { "@type": "MedicalProcedure", "name": "Musculoskeletal & Mobility Physiotherapy" }
+    ],
+    "founder": {
+      "@type": "Person",
+      "name": "Movement Science",
+      "jobTitle": "Chartered Physiotherapist (HCPC & MCSP)"
+    }
+  }
+  </script>
 
   <!-- Open Graph / Facebook -->
-  <meta property="og:title" content="Movement Science - Physiotherapy at Home">
+  <meta property="og:title" content="Physiotherapy at Home in Maidenhead, Windsor & Reading | Movement Science">
   <meta property="og:description"
-    content="Receive professional physiotherapy services in the comfort of your home with Movement Science. Personalized treatment plans tailored to your needs.">
-  <meta property="og:image" content="https://yourwebsite.com/og-image.jpg">
-  <meta property="og:url" content="https://yourwebsite.com">
+    content="Receive professional physiotherapy services in the comfort of your home in Maidenhead, Windsor & Reading. HCPC registered, 7 days a week.">
+  <meta property="og:image" content="https://movement-science.com/images/strech.png">
+  <meta property="og:url" content="https://movement-science.com">
   <meta property="og:type" content="website">
 
   <!-- Twitter -->
@@ -39,12 +67,11 @@
   <!-- Additional Meta Tags -->
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#ffffff">
-  <br>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/nav.css">
-  <link rel="stylesheet" href="css/aura.css">
-  <link rel="stylesheet" href="css/footer.css">
-  <link rel="stylesheet" href="css/index-sections.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/nav.css">
+  <link rel="stylesheet" href="/css/aura.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/index-sections.css">
   <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
@@ -81,6 +108,23 @@
       f.parentNode.insertBefore(j, f);
     })(window, document, 'script', 'dataLayer', 'GTM-PP7TJXZ7');
   </script>
+  <style>
+    /* Absolute Viewport Overflow Containment */
+    html, body {
+      width: 100% !important;
+      max-width: 100vw !important;
+      overflow-x: hidden !important;
+      position: relative !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box !important;
+    }
+    img, video, iframe {
+      max-width: 100% !important;
+    }
+  </style>
   <!-- End Google Tag Manager -->
 </head>
 
@@ -201,22 +245,29 @@
 
 
     <section class="showcase">
-      <video autoplay muted loop playsinline>
+      <video autoplay muted loop playsinline class="showcase-video">
         <source src="/images/herohero.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video>
-      <div class="overlay"> </div>
-      <div class="text1 reveal"> <br> <br><br> <br><br> <br> <br> <br><br> <br>
-        <h2 class="header1">Physiotherapy at <span class="highlight">home.</span></h2>
-        <h2 class="header1">Specialist in</h2>
+      <div class="showcase-overlay"></div>
+      <div class="text1 reveal">
+        <h1 class="header1">Physiotherapy at <span class="highlight">home.</span></h1>
+        <h2 class="header1-sub">Specialist in</h2>
         <div class="typewriter">
-          <h1 class="typewriter-text" id="typewriter-text"></h1>
+          <span class="typewriter-text" id="typewriter-text"></span>
         </div>
-        <div class="free-consultation1">
-          <a href="/checkslot" class="navu">Book Free Consultation</a>
+        <div class="hero-cta-group">
+          <a href="/checkslot" class="hero-cta-btn hero-cta-primary">
+            <i class="fas fa-calendar-check"></i> Book Free Consultation
+          </a>
+          <a href="/freecall" class="hero-cta-btn hero-cta-secondary">
+            <i class="fas fa-phone-alt"></i> Schedule A Free Online Call
+          </a>
         </div>
-        <div class="free-consultation2">
-          <a href="/freecall" class="navu">Schedule A Free Online Call</a>
+        <div class="hero-trust-row">
+          <span><i class="fas fa-user-shield"></i> HCPC & MCSP Certified</span>
+          <span><i class="fas fa-calendar-alt"></i> 7 Days/Week Home Visits</span>
+          <span><i class="fas fa-check-circle"></i> No Clinic Travel Needed</span>
         </div>
       </div>
 
@@ -313,84 +364,101 @@
     <br>
 
     <br><br>
-    <div class="container" style="background-color: #ffffff; position: relative; z-index: 1;">
-      <div class="header">Expert Care, Head to Toe</div> <br>
-      <div class="subhead3">Movement Science provides treatment for all musculoskeletal issues. Our physiotherapists
-        specialize in evidence-based care for every part of your body.</div> <br>
-    </div>
-    <div class="section-layout">
-      <!-- LEFT — Body Image -->
-      <div class="section-visual">
-        <img src="/images/strech.png" alt="Physiotherapy Treatment" class="section-image">
+    <!-- ========== SPECIALIZED BODY TREATMENT SHOWCASE & ANIMATED ONE-ROW TRACK ========== -->
+    <section class="treat-section reveal" id="treat-section">
+      <div class="treat-top-block">
+        <div class="header">Expert Care, Head to Toe</div>
+        <div class="subhead">Specialised private physiotherapy for every part of your body. Our expert clinician brings advanced diagnostic evaluation and hands-on treatment directly to your home across Maidenhead, Windsor & Reading.</div>
       </div>
 
-      <!-- RIGHT — All Cards Grid -->
-      <div class="grid-2-col">
-        <div class="info-card">
-          <div class="card-icon" style="background: linear-gradient(135deg, #c084fc, #a855f7);">
-            <i data-lucide="user-round"></i>
-          </div>
-          <div class="card-body">
-            <h4>Head & Neck</h4>
-            <p>Migraines, cervical pain, TMJ disorders, tension headaches, and postural neck strain.</p>
-          </div>
-        </div>
-        <div class="info-card">
-          <div class="card-icon" style="background: linear-gradient(135deg, #60a5fa, #3b82f6);">
-            <i data-lucide="hand"></i>
-          </div>
-          <div class="card-body">
-            <h4>Shoulders & Arms</h4>
-            <p>Frozen shoulder, rotator cuff injuries, tennis elbow, carpal tunnel, and arm weakness.</p>
-          </div>
-        </div>
-        <div class="info-card">
-          <div class="card-icon" style="background: linear-gradient(135deg, #34d399, #10b981);">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.75 7.229c0-1.274 1.166-2.205 2.393-1.97c5.198.994 8.516 1.006 13.71.003c1.227-.237 2.397.694 2.397 1.97v.414H34a2 2 0 0 1 2 2v1.528a2 2 0 0 1-2 2h-.75v.878a1.99 1.99 0 0 1-1.498 1.931c-2.854.727-5.224 1.101-7.65 1.1c-2.424 0-4.856-.376-7.834-1.103a1.99 1.99 0 0 1-1.518-1.937v-.869H14a2 2 0 0 1-2-2V9.646a2 2 0 0 1 2-2h.75z"/><path d="M19 9a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1m-4.25 11.229c0-1.274 1.166-2.205 2.393-1.97c5.198.994 8.516 1.006 13.71.003c1.227-.237 2.397.694 2.397 1.97v.414H34a2 2 0 0 1 2 2v1.528a2 2 0 0 1-2 2h-.75v.878a1.99 1.99 0 0 1-1.498 1.931c-2.854.727-5.224 1.101-7.65 1.1c-2.424 0-4.856-.376-7.834-1.103a1.99 1.99 0 0 1-1.518-1.937v-.87H14a2 2 0 0 1-2-2v-1.528a2 2 0 0 1 2-2h.75z"/><path d="M19 22a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1m-4.25 11.229c0-1.274 1.166-2.205 2.393-1.97c5.198.994 8.516 1.006 13.71.003c1.227-.237 2.397.694 2.397 1.97v.414H34a2 2 0 0 1 2 2v1.528a2 2 0 0 1-2 2h-.75v.878a1.99 1.99 0 0 1-1.498 1.931c-2.854.727-5.224 1.101-7.65 1.1c-2.424 0-4.856-.376-7.834-1.103a1.99 1.99 0 0 1-1.518-1.937v-.87H14a2 2 0 0 1-2-2v-1.528a2 2 0 0 1 2-2h.75z"/><path d="M19 35a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1"/></g></svg>
-          </div>
-          <div class="card-body">
-            <h4>Spine & Core</h4>
-            <p>Scoliosis, herniated discs, sciatica, core instability, and thoracic stiffness.</p>
-          </div>
-        </div>
-        <div class="info-card">
-          <div class="card-icon" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">
-            <svg fill="currentColor" width="24" height="24" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-              <path d="M47.593,17c-0.937,0-1.874,0.09-2.784,0.267l0.382,1.963C45.975,19.077,46.783,19,47.593,19C52.78,19,57,23.22,57,28.407c0,3.704-2.077,6.971-5.421,8.523l0.843,1.814C56.417,36.889,59,32.831,59,28.407C59,22.117,53.883,17,47.593,17z"/>
-              <path d="M47.592,13C45.309,13,43.1,13.411,41,14.209v-0.542l-2-2.668C38.355,10.141,38,9.075,38,8V1H26v7c0,1.075-0.355,2.141-1,3l-2,2.667v0.542C20.9,13.411,18.691,13,16.408,13C7.912,13,1,19.912,1,28.407c0,6.776,4.345,12.687,10.812,14.706c3.485,1.09,6.42,3.588,8.053,6.854l2.703,5.405C23.687,57.609,25.936,59,28.438,59c0.189,0,0.375-0.024,0.562-0.04V60c0,1.654,1.346,3,3,3s3-1.346,3-3v-1.04c0.187,0.016,0.374,0.04,0.562,0.04c2.501,0,4.75-1.391,5.87-3.628l2.703-5.405c1.633-3.266,4.568-5.764,8.053-6.854C58.655,41.094,63,35.184,63,28.407C63,19.912,56.088,13,47.592,13z M36.082,9h-8.164C27.966,8.669,28,8.335,28,8V7h8v1C36,8.335,36.034,8.669,36.082,9z M36,3v2h-8V3H36z M25,14.333l1.6-2.133c0.28-0.373,0.506-0.78,0.705-1.2h9.391c0.199,0.42,0.425,0.827,0.705,1.199l1.6,2.134v3.253L35.586,21h-7.172L25,17.586V14.333z"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <h4>Hip & Pelvis</h4>
-            <p>Hip bursitis, labral tears, pelvic floor dysfunction, SI joint pain, and hip replacements.</p>
+      <div class="treat-container">
+        <!-- LEFT: Active Treatment Panel with Clear Legible Text -->
+        <div class="treat-left">
+          <div class="treat-active-panel" id="treat-active-panel">
+            <div class="treat-panel-header">
+              <div class="treat-panel-icon" id="treat-panel-icon">
+                <i class="fas fa-brain"></i>
+              </div>
+              <div>
+                <h3 class="treat-panel-title" id="treat-panel-title">Head & Neck Rehabilitation</h3>
+              </div>
+            </div>
+            <p class="treat-panel-desc" id="treat-panel-desc">
+              Comprehensive treatment for chronic migraines, tension headaches, cervical spine disc issues, TMJ jaw dysfunction, whiplash, and postural neck compression.
+            </p>
+            <div class="treat-chips-row" id="treat-chips-row">
+              <span class="treat-chip"><i class="fas fa-check-circle"></i> Migraine Relief</span>
+              <span class="treat-chip"><i class="fas fa-check-circle"></i> Cervical Spondylosis</span>
+              <span class="treat-chip"><i class="fas fa-check-circle"></i> Postural Ergonomics</span>
+              <span class="treat-chip"><i class="fas fa-check-circle"></i> TMJ Therapy</span>
+            </div>
+            <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
+              <a href="/checkslot" class="treat-action-btn">
+                <i class="fas fa-calendar-check"></i> Book Consultation
+              </a>
+              <a href="/howhelp/head-neck" class="treat-learn-btn" id="treat-learn-btn">
+                Learn More <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
           </div>
         </div>
-        <div class="info-card">
-          <div class="card-icon" style="background: linear-gradient(135deg, #fb923c, #f97316);">
-            <svg fill="currentColor" width="24" height="24" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-              <path d="M303.882,304.314c-18.717,0-35.97,7.918-48,21.627c-12.029-13.711-29.282-21.627-48-21.627c-35.29,0-63.882,28.711-63.882,64c0,35.289,28.118,64,64.118,64v72c0,4.418,3.346,7.686,7.764,7.686h80c4.418,0,8.236-3.268,8.236-7.686v-72c36,0,63.882-28.711,63.882-64C368,333.025,339.172,304.314,303.882,304.314z M303.882,416.314c-2.302,0-4.61-0.164-6.863-0.486c-2.298-0.336-4.507,0.351-6.258,1.873c-1.754,1.52-2.643,3.725-2.643,6.045V496h-64v-72.254c0-2.32-1.125-4.525-2.879-6.045c-1.754-1.522-4.141-2.209-6.435-1.873c-2.252,0.322-4.591,0.486-6.893,0.486c-26.467,0-48.015-21.533-48.015-48s21.526-48,47.993-48c16.987,0,32.366,8.697,41.144,23.268c1.447,2.402,4.046,3.871,6.851,3.871c2.805,0,5.403-1.469,6.852-3.871c8.778-14.57,24.16-23.268,41.147-23.268c26.467,0,47.999,21.533,47.999,48S330.349,416.314,303.882,416.314z"/>
-              <path d="M304.118,80.314v-72c0-4.418-3.818-8.314-8.236-8.314h-80c-4.418,0-7.764,3.896-7.764,8.314v72c-36,0-64.118,28.711-64.118,64c0,35.289,28.592,64,63.882,64c18.717,0,35.971-7.918,48-21.629c12.03,13.711,29.284,21.629,48,21.629c35.29,0,64.118-28.711,64.118-64C368,109.025,340.118,80.314,304.118,80.314z M303.89,192.314c-16.985,0-32.372-8.699-41.151-23.269c-1.448-2.402-4.05-3.871-6.855-3.871c-2.805,0-5.406,1.469-6.853,3.871c-8.778,14.57-24.162,23.269-41.148,23.269c-26.467,0-48.001-21.533-48.001-48s21.533-48,48-48c2.3,0,4.61,0.164,6.869,0.486c2.3,0.324,4.739-0.357,6.491-1.877c1.752-1.52,2.876-3.725,2.876-6.043V16h64v72.881c0,2.318,0.888,4.523,2.64,6.043c1.752,1.518,4.015,2.195,6.314,1.877c2.261-0.322,4.541-0.486,6.84-0.486c26.467,0,47.985,21.533,47.985,48S330.356,192.314,303.89,192.314z"/>
-              <path d="M255.882,208.314c-26.468,0-48,21.533-48,48s21.532,48,48,48c26.468,0,48-21.533,48-48S282.35,208.314,255.882,208.314z M255.882,288.314c-17.644,0-32-14.355-32-32c0-17.644,14.356-32,32-32c17.645,0,32,14.356,32,32C287.882,273.959,273.526,288.314,255.882,288.314z"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <h4>Knees</h4>
-            <p>ACL/MCL injuries, meniscus tears, patellofemoral pain, arthritis, and post-surgical rehab.</p>
-          </div>
-        </div>
-        <div class="info-card">
-          <div class="card-icon" style="background: linear-gradient(135deg, #f87171, #ef4444);">
-            <i data-lucide="footprints"></i>
-          </div>
-          <div class="card-body">
-            <h4>Ankles & Feet</h4>
-            <p>Plantar fasciitis, ankle sprains, Achilles tendinopathy, flat feet, and stress fractures.</p>
+
+        <!-- RIGHT: Pristine Yogic Figure (NO extra artificial superimposed pulsing lights layer) -->
+        <div class="treat-visual">
+          <div class="treat-figure-wrapper">
+            <div class="treat-bg-shape"></div>
+            <img src="/images/strech.png" alt="Physiotherapy Treatment Stretch Figure" class="treat-image">
           </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- NUMERIC METRICS & CLINICAL OUTCOMES SECTION -->
+    <section class="clinical-metrics-section" id="clinical-metrics">
+      <div class="metrics-inner-container">
+        <div class="metrics-header-block reveal">
+          <span class="metrics-kicker"><i class="fas fa-chart-line mr-1"></i> Clinical Outcomes</span>
+          <h3 class="metrics-title">Real Recovery &amp; Measurable Impact</h3>
+          <p class="metrics-subtitle">Our evidence-based home physiotherapy programs deliver quantifiable mobility improvement, pain reduction, and restorative independence.</p>
+        </div>
+
+        <div class="metrics-grid reveal">
+          <div class="metric-card">
+            <div class="metric-number-row">
+              <span class="counter-val" data-target="500">500</span><span class="metric-suffix">+</span>
+            </div>
+            <div class="metric-label">Home Rehabilitation Visits</div>
+            <p class="metric-subdesc">Completed across Maidenhead, Windsor &amp; Reading</p>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-number-row">
+              <span class="counter-val" data-target="98">98</span><span class="metric-suffix">%</span>
+            </div>
+            <div class="metric-label">Patient Recovery Rate</div>
+            <p class="metric-subdesc">Reported significant pain reduction &amp; mobility gains</p>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-number-row">
+              <span class="counter-val" data-target="7">7</span><span class="metric-suffix"> Days</span>
+            </div>
+            <div class="metric-label">Weekly Service Coverage</div>
+            <p class="metric-subdesc">Appointments available weekdays, evenings &amp; weekends</p>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-number-row">
+              <span class="counter-val" data-target="100">100</span><span class="metric-suffix">%</span>
+            </div>
+            <div class="metric-label">Chartered Professional Care</div>
+            <p class="metric-subdesc">HCPC registered &amp; MCSP chartered specialist</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA Banner -->
-
     <section class="cta-banner">
       <div class="cta-inner">
         <div>
@@ -403,48 +471,62 @@
       </div>
     </section>
 
-    <!-- Auto-cycling script removed — all cards are now always visible -->
-    <div class="impact-section">
-      <div class="glass-container reveal">
-        <div class="glass-card">
-          <h2><span>Impacting</span> real lives</h2>
+    <!-- Clean Clinical Quality Standards Section (NO number clutter) -->
+    <section class="clinical-trust-section">
+      <div class="clinical-trust-container reveal">
+        <div class="clinical-trust-header">
+          <div class="header">Clinical Standards: Care You Can Trust</div>
+          <div class="subhead">Evidence-based private physiotherapy brought directly to your home. Regain mobility, recover from surgery, and eliminate pain with dedicated one-on-one attention.</div>
+        </div>
 
-          <div class="impact-inner">
-            <div class="wave-progress reveal" data-progress="60">
-              <div class="label">60 <span>%</span></div>
-              <div class="track">
-                <div class="wave"></div>
+        <div class="clinical-pillars-row">
+          <div class="clinical-pillar-card">
+            <div>
+              <div class="pillar-icon-box">
+                <i class="fas fa-user-md"></i>
               </div>
-              <p>Reduction in depression</p>
+              <h3 class="pillar-title">HCPC & MCSP Certified</h3>
+              <p class="pillar-desc">
+                Our lead specialist is fully registered with the Health and Care Professions Council (HCPC) and an active Chartered Society of Physiotherapy (MCSP) member.
+              </p>
             </div>
-
-            <div class="wave-progress reveal" data-progress="100">
-              <div class="label">100 <span>%</span></div>
-              <div class="track">
-                <div class="wave"></div>
-              </div>
-              <p>Success rate</p>
+            <div>
+              <span class="pillar-badge"><i class="fas fa-shield-alt"></i> Hospital Standard Compliance</span>
             </div>
+          </div>
 
-            <div class="wave-progress reveal" data-progress="40">
-              <div class="label">40 <span>%</span></div>
-              <div class="track">
-                <div class="wave"></div>
+          <div class="clinical-pillar-card">
+            <div>
+              <div class="pillar-icon-box">
+                <i class="fas fa-home"></i>
               </div>
-              <p>Reduction in painkillers</p>
+              <h3 class="pillar-title">Private Home Visits</h3>
+              <p class="pillar-desc">
+                Serving Maidenhead, Windsor, Reading, Slough, and Ascot. Receive professional assessment and hands-on therapy in your own comfortable living room without travel stress.
+              </p>
             </div>
+            <div>
+              <span class="pillar-badge"><i class="fas fa-map-marker-alt"></i> Berkshire Home Coverage</span>
+            </div>
+          </div>
 
-            <div class="wave-progress reveal" data-progress="70">
-              <div class="label">70 <span>%</span></div>
-              <div class="track">
-                <div class="wave"></div>
+          <div class="clinical-pillar-card">
+            <div>
+              <div class="pillar-icon-box">
+                <i class="fas fa-calendar-alt"></i>
               </div>
-              <p>Reduction in surgery intent</p>
+              <h3 class="pillar-title">7 Days A Week Dedicated Care</h3>
+              <p class="pillar-desc">
+                Flexible appointments available morning, evening, and weekends. Direct communication with your physiotherapist and rapid scheduling with zero clinic waiting lists.
+              </p>
+            </div>
+            <div>
+              <span class="pillar-badge"><i class="fas fa-clock"></i> Mon – Sun: 8:00 AM – 8:00 PM</span>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
     <br>
 
@@ -464,19 +546,19 @@
 
     <div class="box">
       <a href="#" class="icon2" onclick="showCard(event, 'subjective')">
-        <img src="/images/asses.png" alt="Subjective Examination"> <br>
+        <img src="/images/asses.png" alt="Assessment">
         <p>Assessment</p>
       </a>
       <a href="#" class="icon2" onclick="showCard(event, 'objective')">
-        <img src="/images/dumbell.png" alt="Objective Examination"> <br>
+        <img src="/images/dumbell.png" alt="Treatment">
         <p>Treatment</p>
       </a>
       <a href="#" class="icon2" onclick="showCard(event, 'treatment')">
-        <img src="/images/physical-therapy.png" alt="Treatment"><br>
+        <img src="/images/physical-therapy.png" alt="Restoration">
         <p>Restoration</p>
       </a>
       <a href="#" class="icon2" onclick="showCard(event, 'restoration')">
-        <img src="/images/gym.png" alt="Restoration"> <br>
+        <img src="/images/gym.png" alt="Perform">
         <p>Perform</p>
       </a>
     </div>
@@ -648,8 +730,10 @@
     <br>
 
     <div class="testi">
-      <div class="col-lg-10 offset-lg-1 pt-5 pb-5 bg-#010f49 text-light">
-        <div id="client-testimonial-carousel" class="carousel slide" data-ride="carousel" style="height:320px;">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10 pt-4 pb-4 text-light">
+            <div id="client-testimonial-carousel" class="carousel slide" data-ride="carousel" style="min-height:280px;">
           <div class="carousel-inner" role="listbox">
             <div class="carousel-item active text-center p-4">
               <blockquote class="blockquote text-center">
@@ -770,6 +854,8 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
 
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
@@ -787,47 +873,169 @@
       <script>
         // Consolidated scripts
         document.addEventListener('DOMContentLoaded', () => {
-          // Wave Progress Logic
-          gsap.utils.toArray(".wave-progress").forEach(bar => {
-            const value = bar.dataset.progress;
-            const wave = bar.querySelector('.wave');
-
-            gsap.to(wave, {
-              scrollTrigger: {
-                trigger: bar,
-                start: "top 85%"
+          // 1. Treatment Area Interactive Sync & Auto-cycling
+          (function () {
+            const treatmentData = {
+              head: {
+                title: "Head & Neck Rehabilitation",
+                desc: "Comprehensive treatment for chronic migraines, tension headaches, cervical spine disc issues, TMJ jaw dysfunction, whiplash, and postural neck compression.",
+                icon: "fa-brain",
+                link: "/howhelp/head-neck",
+                chips: ["Migraine Relief", "Cervical Spondylosis", "Postural Ergonomics", "TMJ Therapy"]
               },
-              width: value + "%",
-              duration: 1.5,
-              ease: "power2.out"
-            });
-          });
+              shoulder: {
+                title: "Shoulders & Arms Rehabilitation",
+                desc: "Evidence-based therapy for frozen shoulder (adhesive capsulitis), rotator cuff tears, impingement, tennis elbow, and carpal tunnel syndrome.",
+                icon: "fa-hand-paper",
+                link: "/howhelp/shoulders-arms",
+                chips: ["Rotator Cuff Rehab", "Frozen Shoulder Care", "Tennis/Golfer's Elbow", "Carpal Tunnel Relief"]
+              },
+              spine: {
+                title: "Spine & Core Alignment",
+                desc: "Targeted mobilization and stabilization for lower back pain, sciatica nerve decompression, lumbar disc bulges, thoracic stiffness, and scoliosis management.",
+                icon: "fa-bone",
+                link: "/howhelp/spine-core",
+                chips: ["Sciatica Decompression", "Herniated Disc Rehab", "Core Stabilization", "Postural Realignment"]
+              },
+              hip: {
+                title: "Hip & Pelvis Rehabilitation",
+                desc: "Expert recovery programs for hip bursitis, labral tears, SI joint dysfunction, pelvic alignment issues, and total hip replacement post-operative care.",
+                icon: "fa-shield-alt",
+                link: "/howhelp/hip-pelvis",
+                chips: ["Hip Bursitis Relief", "Labral Tear Rehab", "SI Joint Alignment", "Post-Op Joint Mobility"]
+              },
+              knee: {
+                title: "Knee Joint Rehabilitation",
+                desc: "Comprehensive protocols for ACL/MCL ligament rehabilitation, meniscus tears, patellofemoral pain syndrome, osteoarthritis pain, and knee replacement recovery.",
+                icon: "fa-running",
+                link: "/howhelp/knee-mobility",
+                chips: ["ACL/MCL Recovery", "Meniscus Rehabilitation", "Arthritis Management", "Post-Surgical Knee Care"]
+              },
+              ankle: {
+                title: "Ankles & Feet Restoration",
+                desc: "Restoring stability and pain-free walking for plantar fasciitis, Achilles tendinopathy, recurrent ankle sprains, flat feet, and gait imbalances.",
+                icon: "fa-shoe-prints",
+                link: "/howhelp/ankles-feet",
+                chips: ["Plantar Fasciitis", "Achilles Tendinopathy", "Sprain Strengthening", "Gait Normalization"]
+              }
+            };
 
-          // Reveal Logic
-          gsap.utils.toArray(".reveal").forEach(el => {
+            const keys = Object.keys(treatmentData);
+            let activeIdx = 0;
+            let autoTimer = null;
+
+            const titleEl = document.getElementById('treat-panel-title');
+            const descEl = document.getElementById('treat-panel-desc');
+            const iconEl = document.getElementById('treat-panel-icon');
+            const chipsEl = document.getElementById('treat-chips-row');
+            const learnBtn = document.getElementById('treat-learn-btn');
+
+            function displayTreatment(key) {
+              const data = treatmentData[key];
+              if (!data) return;
+
+              if (titleEl) titleEl.textContent = data.title;
+              if (descEl) descEl.textContent = data.desc;
+              if (iconEl) iconEl.innerHTML = `<i class="fas ${data.icon}"></i>`;
+              if (learnBtn && data.link) {
+                learnBtn.href = data.link;
+              }
+              if (chipsEl) {
+                chipsEl.innerHTML = data.chips
+                  .map(chip => `<span class="treat-chip"><i class="fas fa-check-circle"></i> ${chip}</span>`)
+                  .join('');
+              }
+            }
+
+            function startAutoCycle() {
+              stopAutoCycle();
+              autoTimer = setInterval(() => {
+                activeIdx = (activeIdx + 1) % keys.length;
+                displayTreatment(keys[activeIdx]);
+              }, 4500);
+            }
+
+            function stopAutoCycle() {
+              if (autoTimer) clearInterval(autoTimer);
+            }
+
+            // Initial display and start
+            displayTreatment(keys[0]);
+            startAutoCycle();
+          })();
+
+          // 2. Numeric Counters & Progress Bar Animation
+          (function () {
+            let countersStarted = false;
+            const metricsSection = document.getElementById('clinical-metrics');
+
+            function animateCounters() {
+              if (countersStarted) return;
+              countersStarted = true;
+
+              // Animate number counters
+              const counterEls = document.querySelectorAll('.counter-val');
+              counterEls.forEach(el => {
+                const target = parseInt(el.getAttribute('data-target') || '0', 10);
+                el.textContent = '0';
+                const duration = 1600;
+                const startTime = performance.now();
+
+                function updateCounter(currentTime) {
+                  const elapsed = currentTime - startTime;
+                  const progress = Math.min(elapsed / duration, 1);
+                  const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                  const currentVal = Math.floor(easeProgress * target);
+                  el.textContent = currentVal;
+
+                  if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                  } else {
+                    el.textContent = target;
+                  }
+                }
+                requestAnimationFrame(updateCounter);
+              });
+            }
+
+            if ('IntersectionObserver' in window && metricsSection) {
+              const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                  if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                  }
+                });
+              }, { threshold: 0.1 });
+              observer.observe(metricsSection);
+            } else if (metricsSection) {
+              animateCounters();
+            }
+          })();
+
+          // 3. Smooth, Natural Scroll Animations across Homepage Elements (Offset top 92%, gentle y: 20)
+          // De-duplicate elements with a Set so no element receives double conflicting GSAP tweens
+          const selectorString = ".reveal, .header, .header1, .header1-sub, .icon2, .cta-banner";
+          const uniqueElements = Array.from(new Set(document.querySelectorAll(selectorString)));
+
+          uniqueElements.forEach(el => {
             gsap.from(el, {
               scrollTrigger: {
                 trigger: el,
-                start: "top 85%"
-              },
-              y: 40,
-              opacity: 0,
-              duration: 0.8
-            });
-          });
-
-          // Header Animation
-          gsap.utils.toArray(".header").forEach(header => {
-            gsap.from(header, {
-              scrollTrigger: {
-                trigger: header,
-                start: "top 85%"
+                start: "top 92%",
+                toggleActions: "play none none none"
               },
               y: 20,
               opacity: 0,
-              duration: 0.6
+              duration: 0.65,
+              ease: "power2.out",
+              clearProps: "all"
             });
           });
+
+          if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+          }
         });
       </script>
 

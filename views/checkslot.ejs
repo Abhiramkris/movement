@@ -4,315 +4,926 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Check Slots</title>
+  <title>Book Home Physiotherapy Visit | Check Slots | Movement Science</title>
+  <meta name="description" content="Check live slot availability and book a private physiotherapy home visit across Maidenhead, Windsor, Reading, and Berkshire.">
 
-  <!-- EXISTING LINKS (UNCHANGED) -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/aura.css">
-  <link rel="stylesheet" href="css/nav.css">
-  <link rel="stylesheet" href="css/footer.css">
+  <!-- Core Stylesheets -->
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.12/css/intlTelInput.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/nav.css">
+  <link rel="stylesheet" href="/css/footer.css">
 
   <style>
-    body {
-      font-family: 'Google Sans', Arial, sans-serif;
-      background-color: #f2f3f5;
-      margin: 0;
-      padding: 0;
+    :root {
+      --ms-blue-primary: #2563eb;
+      --ms-blue-hover: #1d4ed8;
+      --ms-blue-tint: #eff6ff;
+      --ms-blue-border: #bfdbfe;
+      --ms-slate-bg: #f8fafc;
+      --ms-text-title: #0f172a;
+      --ms-text-body: #334155;
+      --ms-text-muted: #64748b;
+      --ms-border: #e2e8f0;
     }
 
-    /* DATE STRIP */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--ms-slate-bg);
+      color: var(--ms-text-body);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Soft, Elegant Hero Header (Low Contrast & Clean) */
+    .booking-hero {
+      background: linear-gradient(180deg, #f0f7ff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--ms-border);
+      color: var(--ms-text-title);
+      padding: 42px 20px 52px;
+      position: relative;
+    }
+
+    .booking-hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .booking-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ms-text-muted);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .booking-breadcrumb a {
+      color: var(--ms-blue-primary);
+      text-decoration: none;
+    }
+
+    .booking-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .booking-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .booking-hero h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: var(--ms-text-title);
+    }
+
+    .booking-hero p {
+      font-size: 1rem;
+      color: var(--ms-text-muted);
+      max-width: 680px;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    /* Stepper Indicator */
+    .stepper-wrap {
+      max-width: 1040px;
+      margin: -24px auto 26px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stepper-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px 22px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--ms-border);
+    }
+
+    .step-node {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ms-text-muted);
+    }
+
+    .step-node.active {
+      color: #1e40af;
+    }
+
+    .step-node.completed {
+      color: #059669;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--ms-text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .step-node.active .step-badge {
+      background: var(--ms-blue-primary);
+      color: #ffffff;
+    }
+
+    .step-node.completed .step-badge {
+      background: #ecfdf5;
+      color: #059669;
+    }
+
+    .step-divider {
+      flex: 1;
+      height: 2px;
+      background: var(--ms-border);
+      margin: 0 16px;
+    }
+
+    /* Booking Main Container */
+    .booking-main-container {
+      max-width: 1040px;
+      margin: 0 auto 64px;
+      padding: 0 16px;
+    }
+
+    .booking-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 34px 30px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--ms-border);
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--ms-border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-title-row h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ms-text-title);
+      margin: 0;
+    }
+
+    .card-title-row span {
+      font-size: 13px;
+      color: var(--ms-text-muted);
+    }
+
+    /* Field Titles */
+    .field-section-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ms-text-body);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .field-section-title i {
+      color: var(--ms-blue-primary);
+    }
+
+    /* Soft Date Strip Carousel */
+    .date-strip-container {
+      margin-bottom: 24px;
+    }
+
     .date-strip {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       overflow-x: auto;
-      padding: 16px;
-      margin-bottom: 16px;
+      padding: 4px 2px 12px;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 #f8fafc;
+    }
+
+    .date-strip::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .date-strip::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
     }
 
     .date-pill {
-      min-width: 64px;
-      padding: 10px 6px;
+      min-width: 74px;
+      padding: 12px 6px;
       text-align: center;
       border-radius: 12px;
       background: #ffffff;
-      border: 1px solid #e0e0e0;
+      border: 1.5px solid var(--ms-border);
+      color: var(--ms-text-body);
       cursor: pointer;
       transition: all 0.2s ease;
-      font-size: 13px;
+      user-select: none;
+      flex-shrink: 0;
     }
 
-    .date-pill strong {
-      display: block;
-      font-size: 16px;
+    .date-pill:hover {
+      border-color: var(--ms-blue-border);
+      background: #f8fafc;
     }
 
+    /* Soft active state: gentle blue tint instead of solid harsh black/navy */
     .date-pill.active {
-      background: #022852;
-      color: #ffffff;
-      border-color: #022852;
+      background: var(--ms-blue-tint);
+      border-color: var(--ms-blue-primary);
+      color: #1d4ed8;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
     }
 
-    /* Card */
-    .container {
-      background-color: #ffffff;
-      padding: 24px;
-      border-radius: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-      width: 100%;
-      max-width: 420px;
-    }
-
-    h1 {
-      font-size: 22px;
+    .date-pill .pill-weekday {
+      font-size: 11.5px;
       font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    label {
-      font-size: 13px;
-      font-weight: 500;
-      color: #666;
-    }
-
-    input[type="date"],
-    input[type="tel"],
-    select {
-      width: 100%;
-      padding: 14px;
-      font-size: 15px;
-      border-radius: 10px;
-      border: 1px solid #ddd;
-      background: #fafafa;
-      margin-bottom: 14px;
-    }
-
-    .slots {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .slot input {
-      display: none;
-    }
-
-    .slot label {
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ms-text-muted);
       display: block;
-      padding: 14px 0;
-      text-align: center;
-      border-radius: 10px;
-      border: 1px solid #e0e0e0;
-      background: #ffffff;
-      font-size: 14px;
-      cursor: pointer;
+      margin-bottom: 3px;
     }
 
-    .slot input:checked+label {
-      background: #022852;
-      color: #ffffff;
-      border-color: #022852;
+    .date-pill.active .pill-weekday {
+      color: var(--ms-blue-primary);
     }
 
-    .btn {
-      width: 100%;
-      margin-top: 24px;
-      padding: 16px;
-      font-size: 16px;
+    .date-pill .pill-day {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ms-text-title);
+    }
+
+    .date-pill.active .pill-day {
+      color: #1d4ed8;
+    }
+
+    .date-pill .pill-month {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ms-text-muted);
+      display: block;
+    }
+
+    .date-pill.active .pill-month {
+      color: #3b82f6;
+    }
+
+    /* Form Controls */
+    .form-group-custom {
+      margin-bottom: 20px;
+    }
+
+    .form-label-custom {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
       font-weight: 600;
-      border-radius: 12px;
-      background: #045edb;
-      color: white;
-      border: none;
+      color: var(--ms-text-body);
+      margin-bottom: 7px;
     }
 
-    .btn:disabled {
-      opacity: 0.6;
+    .form-label-custom i {
+      color: var(--ms-blue-primary);
     }
 
-    #phone {
+    .form-control-custom {
       width: 100%;
+      height: 48px;
+      padding: 10px 14px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--ms-text-title);
+      background: #ffffff;
+      border: 1.5px solid var(--ms-border);
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .form-control-custom:focus {
+      outline: none;
+      border-color: var(--ms-blue-primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .form-row-2col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 576px) {
+      .form-row-2col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Soft Slots Grid */
+    .slots-grid-wrap {
+      margin-bottom: 24px;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px;
+    }
+
+    .slot-item {
+      position: relative;
+    }
+
+    .slot-item input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .slot-label-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 8px;
+      background: #ffffff;
+      border: 1.5px solid var(--ms-border);
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      height: 100%;
+    }
+
+    .slot-label-box:hover {
+      border-color: var(--ms-blue-border);
+      background: #f8fafc;
+    }
+
+    .slot-time {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ms-text-title);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slot-time i {
+      color: var(--ms-blue-primary);
+    }
+
+    .slot-period {
+      font-size: 11px;
+      color: var(--ms-text-muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* Soft checked state instead of solid dark navy */
+    .slot-item input[type="radio"]:checked + .slot-label-box {
+      background: var(--ms-blue-tint);
+      border-color: var(--ms-blue-primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+
+    .slot-item input[type="radio"]:checked + .slot-label-box .slot-time {
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+
+    .slot-item input[type="radio"]:checked + .slot-label-box .slot-period {
+      color: var(--ms-blue-primary);
+    }
+
+    /* Guarantees Row */
+    .guarantee-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 22px 0;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid var(--ms-border);
+    }
+
+    @media (min-width: 640px) {
+      .guarantee-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .guarantee-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ms-text-muted);
+      font-weight: 500;
+    }
+
+    .guarantee-item i {
+      color: #10b981;
+      font-size: 13.5px;
+    }
+
+    /* Soft Blue Submit Button */
+    .btn-submit-booking {
+      width: 100%;
+      height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .btn-submit-booking:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-submit-booking:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Inline Alert */
+    .booking-alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    @media (max-width: 767.98px) {
+      .booking-hero {
+        padding: 34px 16px 44px;
+      }
+
+      .booking-hero h1 {
+        font-size: 1.65rem;
+      }
+
+      .booking-card {
+        padding: 22px 16px;
+        border-radius: 16px;
+      }
+
+      .stepper-bar {
+        padding: 12px 14px;
+      }
+
+      .step-node span {
+        font-size: 12px;
+      }
     }
   </style>
 </head>
 
 <body>
-
-  <!-- NAVBAR (UNCHANGED) -->
+  <!-- Navigation Header -->
   <%- include('header') %>
 
-  <br><br>
+  <!-- Hero Header -->
+  <header class="booking-hero">
+    <div class="booking-hero-inner">
+      <nav class="booking-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <i class="fas fa-chevron-right fa-xs"></i>
+        <span>Book Consultation</span>
+      </nav>
 
-  <!-- DATE STRIP -->
-  <div class="date-strip" id="dateStrip"></div>
+      <span class="booking-badge">
+        <i class="fas fa-home"></i> 100% In-Home Treatment
+      </span>
 
-  <div class="container">
-    <h1>Check Slots</h1>
+      <h1>Book Your Home Physiotherapy Visit</h1>
+      <p>
+        Check live specialist availability for Maidenhead, Windsor, Reading, and Berkshire. Select your preferred date and time below.
+      </p>
+    </div>
+  </header>
 
-    <form id="appointmentForm">
+  <!-- Stepper Indicator -->
+  <div class="stepper-wrap">
+    <div class="stepper-bar">
+      <div class="step-node active">
+        <div class="step-badge">1</div>
+        <span>Date & Slot</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step-node">
+        <div class="step-badge">2</div>
+        <span>Verification</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step-node">
+        <div class="step-badge">3</div>
+        <span>Patient Details</span>
+      </div>
+    </div>
+  </div>
 
-      <!-- CUSTOM DATE INPUT (STILL EXISTS) -->
-      <label>Date (Custom):</label>
-      <input type="date" id="date" name="date" required>
-      <br>
-      <label>Phone Number:</label> <br>
-      <input type="tel" id="phone" required>
-      <br>
-      <label>City:</label>
-      <select id="city" required>
-        <option>Maidenhead</option>
-        <option>Windsor</option>
-        <option>Reading</option>
-      </select>
-      <br>
-      <div class="slots">
-        <div class="slot">
-          <input type="radio" id="slot1" name="slot" value="slot1" required>
-          <label for="slot1">10:00 AM</label>
-        </div>
-        <div class="slot">
-          <input type="radio" id="slot2" name="slot" value="slot2">
-          <label for="slot2">11:00 AM</label>
-        </div>
-        <div class="slot">
-          <input type="radio" id="slot3" name="slot" value="slot3">
-          <label for="slot3">12:00 PM</label>
-        </div>
-        <div class="slot" id="slot4-container" style="display:none;">
-          <input type="radio" id="slot4" name="slot" value="slot4">
-          <label for="slot4">04:30 PM</label>
-        </div>
-        <div class="slot" id="slot5-container" style="display:none;">
-          <input type="radio" id="slot5" name="slot" value="slot5">
-          <label for="slot5">05:00 PM</label>
-        </div>
-        <div class="slot" id="slot6-container" style="display:none;">
-          <input type="radio" id="slot6" name="slot" value="slot6">
-          <label for="slot6">06:15 PM</label>
-        </div>
+  <!-- Booking Main Container -->
+  <main class="booking-main-container">
+    <div class="booking-card">
+
+      <div class="card-title-row">
+        <h2>Select Appointment Details</h2>
+        <span><i class="fas fa-info-circle text-primary mr-1"></i> No upfront payment required</span>
       </div>
 
-      <button class="btn" id="checkBtn">Check Availability</button>
-    </form>
-  </div>
+      <!-- Error Notification Banner -->
+      <div class="booking-alert" id="bookingAlert" role="alert">
+        <i class="fas fa-exclamation-circle mt-1"></i>
+        <span id="bookingAlertMsg">Please select an available slot.</span>
+      </div>
+
+      <form id="appointmentForm" novalidate>
+
+        <!-- 1. Coverage Area Selector & Phone -->
+        <div class="form-row-2col">
+          <div class="form-group-custom" style="margin-bottom: 0;">
+            <label class="form-label-custom" for="city">
+              <i class="fas fa-map-marker-alt"></i> Coverage Town / Area
+            </label>
+            <select id="city" name="city" class="form-control-custom" required>
+              <option value="Maidenhead" selected>Maidenhead</option>
+              <option value="Windsor">Windsor</option>
+              <option value="Reading">Reading</option>
+              <option value="Slough">Slough</option>
+              <option value="Ascot">Ascot</option>
+            </select>
+          </div>
+
+          <div class="form-group-custom" style="margin-bottom: 0;">
+            <label class="form-label-custom" for="phone">
+              <i class="fas fa-phone-alt"></i> Mobile Number (for SMS confirmation)
+            </label>
+            <input type="tel" id="phone" name="phone" class="form-control-custom" placeholder="e.g. 07930 167674" required autocomplete="tel">
+          </div>
+        </div>
+
+        <!-- 2. Date Selection (Carousel & Datepicker) -->
+        <div class="date-strip-container">
+          <div class="field-section-title">
+            <i class="fas fa-calendar-alt"></i> Choose Date
+          </div>
+
+          <div class="date-strip" id="dateStrip" role="radiogroup" aria-label="Available dates">
+            <!-- Dynamic 14-day date pills generated via JS -->
+          </div>
+
+          <div class="d-flex align-items-center justify-content-between mt-2 flex-wrap" style="gap: 8px;">
+            <small class="text-muted"><i class="fas fa-arrows-alt-h mr-1"></i> Scroll horizontally to browse more dates</small>
+            <div class="d-flex align-items-center" style="gap: 8px;">
+              <label for="customDatePicker" class="mb-0 text-muted" style="font-size: 12px; cursor: pointer;">Or pick a future date:</label>
+              <input type="date" id="customDatePicker" class="form-control form-control-sm" style="width: auto; height: 32px; font-size: 13px; border-radius: 8px;">
+            </div>
+          </div>
+          <!-- Hidden input that holds selected ISO date -->
+          <input type="hidden" id="selectedDate" name="date" required>
+        </div>
+
+        <!-- 3. Time Slots Selection -->
+        <div class="slots-grid-wrap">
+          <div class="field-section-title">
+            <i class="fas fa-clock"></i> Select Time Slot
+          </div>
+
+          <!-- Morning Slots -->
+          <div class="slots-grid">
+            <div class="slot-item">
+              <input type="radio" id="slot1" name="slot" value="slot1" required>
+              <label class="slot-label-box" for="slot1">
+                <span class="slot-time"><i class="fas fa-sun fa-xs"></i> 10:00 AM</span>
+                <span class="slot-period">Morning</span>
+              </label>
+            </div>
+
+            <div class="slot-item">
+              <input type="radio" id="slot2" name="slot" value="slot2">
+              <label class="slot-label-box" for="slot2">
+                <span class="slot-time"><i class="fas fa-sun fa-xs"></i> 11:00 AM</span>
+                <span class="slot-period">Morning</span>
+              </label>
+            </div>
+
+            <div class="slot-item">
+              <input type="radio" id="slot3" name="slot" value="slot3">
+              <label class="slot-label-box" for="slot3">
+                <span class="slot-time"><i class="fas fa-sun fa-xs"></i> 12:00 PM</span>
+                <span class="slot-period">Midday</span>
+              </label>
+            </div>
+
+            <!-- Sunday / Extended Slots -->
+            <div class="slot-item" id="slot4-container" style="display: none;">
+              <input type="radio" id="slot4" name="slot" value="slot4">
+              <label class="slot-label-box" for="slot4">
+                <span class="slot-time"><i class="fas fa-moon fa-xs"></i> 04:30 PM</span>
+                <span class="slot-period">Afternoon</span>
+              </label>
+            </div>
+
+            <div class="slot-item" id="slot5-container" style="display: none;">
+              <input type="radio" id="slot5" name="slot" value="slot5">
+              <label class="slot-label-box" for="slot5">
+                <span class="slot-time"><i class="fas fa-moon fa-xs"></i> 05:00 PM</span>
+                <span class="slot-period">Evening</span>
+              </label>
+            </div>
+
+            <div class="slot-item" id="slot6-container" style="display: none;">
+              <input type="radio" id="slot6" name="slot" value="slot6">
+              <label class="slot-label-box" for="slot6">
+                <span class="slot-time"><i class="fas fa-moon fa-xs"></i> 06:15 PM</span>
+                <span class="slot-period">Evening</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guarantees Row -->
+        <div class="guarantee-row">
+          <div class="guarantee-item">
+            <i class="fas fa-check-circle"></i>
+            <span>No upfront payment</span>
+          </div>
+          <div class="guarantee-item">
+            <i class="fas fa-history"></i>
+            <span>Free reschedule anytime</span>
+          </div>
+          <div class="guarantee-item">
+            <i class="fas fa-car-side"></i>
+            <span>Specialist travels to you</span>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-submit-booking" id="checkBtn">
+          <span id="btnText">Reserve Slot & Continue</span>
+          <i class="fas fa-arrow-right" id="btnIcon"></i>
+        </button>
+
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <%- include('footer') %>
+
+  <!-- Interactive Logic -->
   <script>
-    const strip = document.getElementById('dateStrip');
-    const dateInput = document.getElementById('date');
-
-    for (let i = 0; i < 10; i++) {
-      const d = new Date();
-      d.setDate(d.getDate() + i);
-
-      const pill = document.createElement('div');
-      pill.className = 'date-pill';
-      pill.innerHTML = `<strong>${d.getDate()}</strong>${d.toLocaleDateString('en-US', { weekday: 'short' })}`;
-
-      pill.onclick = () => {
-        document.querySelectorAll('.date-pill').forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-        dateInput.value = d.toISOString().split('T')[0];
-      };
-
-      if (i === 0) pill.classList.add('active');
-      strip.appendChild(pill);
-    }
-  </script>
-  <br><br>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.12/js/intlTelInput.min.js"></script>
-  <script>
-    let btnstatus = false
     document.addEventListener('DOMContentLoaded', function () {
-      const checkBtn = document.getElementById("checkBtn");
-      const phoneInputField = document.querySelector("#phone");
-      const iti = window.intlTelInput(phoneInputField, {
-        initialCountry: "auto", // or your default country code
-        utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.12/js/utils.js"
-      });
+      const dateStrip = document.getElementById('dateStrip');
+      const selectedDateInput = document.getElementById('selectedDate');
+      const customDatePicker = document.getElementById('customDatePicker');
+      const form = document.getElementById('appointmentForm');
+      const checkBtn = document.getElementById('checkBtn');
+      const btnText = document.getElementById('btnText');
+      const btnIcon = document.getElementById('btnIcon');
+      const alertBox = document.getElementById('bookingAlert');
+      const alertMsg = document.getElementById('bookingAlertMsg');
 
-      document.getElementById('date').addEventListener('change', function () {
-        const date = new Date(this.value);
-        const currentDate = new Date();
-        if (date < currentDate.setHours(0, 0, 0, 0)) {
-          alert('Date cannot be in the past');
-          this.value = '';
+      const sundayContainers = [
+        document.getElementById('slot4-container'),
+        document.getElementById('slot5-container'),
+        document.getElementById('slot6-container')
+      ];
+
+      function showAlert(msg) {
+        alertMsg.textContent = msg || 'Please verify the selected information.';
+        alertBox.style.display = 'flex';
+        alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function hideAlert() {
+        alertBox.style.display = 'none';
+      }
+
+      function handleDateChange(isoDate) {
+        selectedDateInput.value = isoDate;
+        customDatePicker.value = isoDate;
+
+        const dateObj = new Date(isoDate + 'T00:00:00');
+        const dayOfWeek = dateObj.getDay();
+
+        // Sunday check: reveal afternoon slots
+        if (dayOfWeek === 0) {
+          sundayContainers.forEach(c => c && (c.style.display = 'block'));
+        } else {
+          sundayContainers.forEach(c => {
+            if (c) {
+              c.style.display = 'none';
+              const input = c.querySelector('input');
+              if (input && input.checked) input.checked = false;
+            }
+          });
+        }
+      }
+
+      // Generate 14-day date pills
+      const today = new Date();
+      for (let i = 0; i < 14; i++) {
+        const d = new Date();
+        d.setDate(today.getDate() + i);
+        const iso = d.toISOString().split('T')[0];
+
+        const pill = document.createElement('div');
+        pill.className = 'date-pill' + (i === 0 ? ' active' : '');
+        pill.setAttribute('role', 'radio');
+        pill.setAttribute('aria-checked', i === 0 ? 'true' : 'false');
+        pill.dataset.date = iso;
+
+        const weekday = d.toLocaleDateString('en-GB', { weekday: 'short' });
+        const dayNum = d.getDate();
+        const month = d.toLocaleDateString('en-GB', { month: 'short' });
+
+        pill.innerHTML = `
+          <span class="pill-weekday">${i === 0 ? 'Today' : (i === 1 ? 'Tmrw' : weekday)}</span>
+          <span class="pill-day">${dayNum}</span>
+          <span class="pill-month">${month}</span>
+        `;
+
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.date-pill').forEach(p => {
+            p.classList.remove('active');
+            p.setAttribute('aria-checked', 'false');
+          });
+          pill.classList.add('active');
+          pill.setAttribute('aria-checked', 'true');
+          handleDateChange(iso);
+        });
+
+        dateStrip.appendChild(pill);
+      }
+
+      // Initialize with today's date
+      const initialIso = today.toISOString().split('T')[0];
+      handleDateChange(initialIso);
+
+      // Custom date picker change
+      customDatePicker.addEventListener('change', function () {
+        if (!this.value) return;
+        const selected = new Date(this.value + 'T00:00:00');
+        const now = new Date();
+        now.setHours(0, 0, 0, 0);
+
+        if (selected < now) {
+          showAlert('Appointment date cannot be in the past.');
+          this.value = selectedDateInput.value;
           return;
         }
 
-        const day = date.getDay();
+        // Highlight matching pill if exists, otherwise deselect pills
+        let matched = false;
+        document.querySelectorAll('.date-pill').forEach(p => {
+          if (p.dataset.date === this.value) {
+            p.classList.add('active');
+            p.setAttribute('aria-checked', 'true');
+            matched = true;
+          } else {
+            p.classList.remove('active');
+            p.setAttribute('aria-checked', 'false');
+          }
+        });
 
-        if (day === 0) { // Sunday
-          document.getElementById('slot4-container').style.display = 'block';
-          document.getElementById('slot5-container').style.display = 'block';
-          document.getElementById('slot6-container').style.display = 'block';
-        } else {
-          document.getElementById('slot4-container').style.display = 'none';
-          document.getElementById('slot5-container').style.display = 'none';
-          document.getElementById('slot6-container').style.display = 'none';
-        }
+        handleDateChange(this.value);
       });
 
+      // Form Submission
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        hideAlert();
 
-
-      document.getElementById('appointmentForm').addEventListener('submit', function (event) {
-        event.preventDefault();
-        btnstatus = true;
-        checkBtn.disabled = true;
-        checkBtn.innerText = "Checking...";
         const slotElement = document.querySelector('input[name="slot"]:checked');
         if (!slotElement) {
-          alert('Please select a slot.');
+          showAlert('Please select a preferred time slot.');
           return;
         }
 
         const slot = slotElement.value;
-        const date = document.getElementById('date').value;
-        const phone = iti.getNumber();
+        const date = selectedDateInput.value;
+        const phone = document.getElementById('phone').value.trim();
         const city = document.getElementById('city').value;
 
-        fetch('/checkslot', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            // need to add bearer token here for auth 
-          },
-          body: JSON.stringify({
-            date,
-            slot,
-            phone,
-            city
-          })
-        })
-          .then(response => response.json())
-          .then(data => {
-            if (data.redirect) {
-              window.location.href = data.redirect;
-            } else if (data.error) {
-              alert(data.error);
-              btnstatus = false;
-              checkBtn.disabled = false;
-              checkBtn.innerText = "Check Availability";
-            } else if (data.errors) {
-              alert(data.errors.map(err => err.msg).join('\n'));
-              btnstatus = false;
-              checkBtn.disabled = false;
-              checkBtn.innerText = "Check Availability";
-            }
-          })
-          .catch(error => {
-            console.error('Error:', error);
-            btnstatus = false;
-            checkBtn.disabled = false;
-            checkBtn.innerText = "Check Availability";
+        if (!phone || phone.length < 8) {
+          showAlert('Please enter a valid telephone number for SMS appointment verification.');
+          document.getElementById('phone').focus();
+          return;
+        }
+
+        // Loading state
+        checkBtn.disabled = true;
+        btnText.textContent = 'Checking Live Availability...';
+        btnIcon.className = 'fas fa-spinner fa-spin';
+
+        try {
+          const res = await fetch('/checkslot', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              date,
+              slot,
+              phone,
+              city
+            })
           });
+
+          const data = await res.json();
+
+          if (res.ok && data.redirect) {
+            sessionStorage.setItem('phone', phone);
+            sessionStorage.setItem('date', date);
+            sessionStorage.setItem('slot', slot);
+            sessionStorage.setItem('city', city);
+            window.location.href = data.redirect;
+          } else {
+            const errorMsg = data.error || (data.errors && data.errors[0] && data.errors[0].msg) || 'Selected slot is no longer available. Please choose an alternate slot.';
+            showAlert(errorMsg);
+            checkBtn.disabled = false;
+            btnText.textContent = 'Reserve Slot & Continue';
+            btnIcon.className = 'fas fa-arrow-right';
+          }
+        } catch (err) {
+          console.error('Checkslot error:', err);
+          showAlert('A network error occurred while checking slot availability. Please try again or call us directly.');
+          checkBtn.disabled = false;
+          btnText.textContent = 'Reserve Slot & Continue';
+          btnIcon.className = 'fas fa-arrow-right';
+        }
       });
     });
-
-    document.getElementById("checkBtn").disabled = btnstatus;
   </script>
-  <%- include('footer') %>
 </body>
+
 </html>

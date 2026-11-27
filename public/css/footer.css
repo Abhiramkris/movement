@@ -1,211 +1,412 @@
-/* Professional Footer Styles */
+/* ==========================================================================
+   MOVEMENT SCIENCE — OFFICIAL HIGH-AUTHORITY CLINICAL FOOTER (WHITE BACKGROUND)
+   Clean, Modern, Minimalistic & Accessible across all viewports
+   ========================================================================== */
+
 .footer-area {
-    background: #010f33; /* Deep Professional Navy */
-    color: #cbd5e1;
-    font-family: 'Poppins', sans-serif;
-    position: relative;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #475569 !important;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-top: 1px solid #e2e8f0 !important;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.02) !important;
+    overflow: hidden;
+}
+
+/* Ensure no child containers inside footer accidentally break layout */
+.footer-area *,
+.mini-footer * {
+    box-sizing: border-box;
+}
+
+.footer-area .container,
+.mini-footer .container {
+    display: block !important;
+    max-width: 1240px !important;
+    margin: 0 auto !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    border: none !important;
+}
+
+.footer-area .row,
+.mini-footer .row {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.footer-area [class*="col-"],
+.footer-area .footer-widget,
+.footer-area .widget-about {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
 }
 
 .footer-big {
-    padding: 80px 0 40px;
+    padding: 60px 0 30px;
 }
 
 .footer-widget {
-    margin-bottom: 40px;
+    margin-bottom: 30px;
 }
 
 /* Brand Section */
 .footer-logo-container {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 20px;
+    gap: 14px;
+    margin-bottom: 18px;
 }
 
 .footer-logo {
-    height: 50px;
+    height: 48px;
     width: auto;
-    filter: brightness(0) invert(1);
+    filter: none !important; /* Authentic original logo colors on white */
+    transition: transform 0.3s ease;
+}
+
+.footer-logo:hover {
+    transform: scale(1.05);
 }
 
 .footer-brand-name {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     font-weight: 800;
-    color: #ffffff;
-    letter-spacing: 1px;
+    color: #011d3b !important;
+    letter-spacing: 0.8px;
 }
 
 .footer-description {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin-bottom: 25px;
-    color: #94a3b8;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 18px;
+    color: #64748b !important;
 }
 
-/* Navigation Links */
+/* Clinical Certification Badge */
+.footer-cert-badge {
+    background: #eff6ff !important;
+    border: 1px solid #bfdbfe !important;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+}
+
+.cert-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cert-item i {
+    font-size: 1.4rem;
+    color: #2563eb !important;
+}
+
+.cert-item strong {
+    display: block;
+    color: #011d3b !important;
+    font-size: 0.84rem;
+    letter-spacing: 0.3px;
+}
+
+.cert-item span {
+    display: block;
+    color: #2563eb !important;
+    font-size: 0.76rem;
+    font-weight: 500;
+}
+
+/* Widget Titles with Clinical Blue Accent Bar */
 .footer-widget-title {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 30px;
+    color: #011d3b !important;
+    margin-bottom: 22px;
     position: relative;
+    letter-spacing: 0.3px;
 }
 
 .footer-widget-title::after {
     content: '';
     position: absolute;
     left: 0;
-    bottom: -10px;
-    width: 40px;
-    height: 2px;
-    background: #3b82f6;
+    bottom: -8px;
+    width: 32px;
+    height: 3px;
+    border-radius: 2px;
+    background: #2563eb;
 }
 
-.footer-links, .contact-details {
+/* Navigation Links */
+.footer-links {
     padding: 0;
     margin: 0;
     list-style: none;
 }
 
 .footer-links li {
-    margin-bottom: 12px;
+    margin-bottom: 11px;
 }
 
 .footer-links li a {
-    color: #94a3b8;
+    color: #475569 !important;
     text-decoration: none;
-    transition: all 0.3s ease;
-    font-size: 0.95rem;
-    display: inline-block;
+    transition: all 0.25s ease;
+    font-size: 0.92rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-links li a i {
+    font-size: 0.7rem;
+    color: #2563eb;
+    opacity: 0.8;
+    transition: transform 0.25s ease;
 }
 
 .footer-links li a:hover {
-    color: #3b82f6;
-    transform: translateX(5px);
+    color: #2563eb !important;
+    transform: translateX(4px);
 }
 
-/* Contact Details */
+.footer-links li a:hover i {
+    opacity: 1;
+    transform: translateX(2px);
+}
+
+/* Contact List */
+.contact-details {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
 .contact-details li {
     display: flex;
-    gap: 15px;
-    margin-bottom: 20px;
+    gap: 14px;
+    margin-bottom: 16px;
+    align-items: flex-start;
 }
 
 .contact-details li i {
-    color: #3b82f6;
-    font-size: 1.2rem;
-    margin-top: 5px;
+    color: #2563eb;
+    font-size: 1.15rem;
+    margin-top: 3px;
+    flex-shrink: 0;
 }
 
 .contact-details li div span {
     display: block;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     color: #64748b;
     margin-bottom: 2px;
+    font-weight: 600;
 }
 
 .contact-details li div a {
-    color: #ffffff;
+    color: #011d3b !important;
     text-decoration: none;
-    font-weight: 500;
-    transition: color 0.3s;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.25s ease;
 }
 
 .contact-details li div a:hover {
-    color: #3b82f6;
+    color: #2563eb !important;
+    text-decoration: underline;
+}
+
+/* Local SEO Coverage Box */
+.footer-areas-box {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+}
+
+.areas-title {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #1d4ed8;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+}
+
+.areas-title i {
+    color: #ef4444;
+}
+
+.areas-text {
+    color: #475569 !important;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.areas-text strong {
+    color: #011d3b;
 }
 
 /* Social Icons */
 .social-icons {
     display: flex;
-    gap: 12px;
+    gap: 10px;
 }
 
 .social-icons a {
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.05);
+    width: 38px;
+    height: 38px;
+    background: #f1f5f9;
     border-radius: 50%;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
+    color: #334155 !important;
     text-decoration: none;
     transition: all 0.3s ease;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid #cbd5e1;
 }
 
 .social-icons a:hover {
-    background: #3b82f6;
-    color: #ffffff;
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+    background: #2563eb;
+    color: #ffffff !important;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+    border-color: #2563eb;
 }
 
-/* Mini Footer */
+/* Mini Footer Copyright Bar */
 .mini-footer {
-    background: #00081c;
-    padding: 25px 0;
-    border-top: 1px solid rgba(255,255,255,0.05);
+    background: #f8fafc !important;
+    background-color: #f8fafc !important;
+    padding: 20px 0 !important;
+    border-top: 1px solid #e2e8f0 !important;
+    display: block !important;
+    width: 100% !important;
 }
 
-.copyright-text p {
+.copyright-p {
     margin: 0;
-    font-size: 0.9rem;
-    color: #64748b;
-    text-align: center;
+    font-size: 0.86rem;
+    color: #64748b !important;
+    line-height: 1.5;
 }
 
-.copyright-text p a {
-    color: #94a3b8;
-    text-decoration: none;
-    transition: color 0.3s;
-}
-
-.copyright-text p a:hover {
-    color: #3b82f6;
+.copyright-p strong {
+    color: #0f172a;
 }
 
 .creator {
-    display: block;
-    margin-top: 5px;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
+    color: #64748b !important;
 }
 
-/* Responsive Adjustments */
-@media (max-width: 991px) {
+.creator a {
+    color: #2563eb !important;
+    text-decoration: none;
+    transition: color 0.25s ease;
+    font-weight: 500;
+}
+
+.creator a:hover {
+    color: #1d4ed8 !important;
+    text-decoration: underline;
+}
+
+/* Aurora "Ready to recover?" CTA */
+.ready {
+    background: #01153e;
+    padding: 60px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+}
+
+.ready .title {
+    color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.ready .subtitle {
+    color: #bfdbfe;
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.ready .subtitle a {
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease;
+}
+
+.ready .subtitle a:hover {
+    color: #93c5fd;
+}
+
+/* ==========================================================================
+   RESPONSIVE OPTIMIZATIONS (Smart Mobile Stacking)
+   ========================================================================== */
+@media (max-width: 768px) {
     .footer-big {
-        padding: 60px 0 20px;
+        padding: 45px 0 20px;
     }
-}
-
-@media (max-width: 767px) {
+    
     .footer-widget {
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+        margin-bottom: 28px;
     }
-    
-    .footer-widget-title::after {
-        left: 50%;
-        transform: translateX(-50%);
+
+    .footer-widget-title {
+        font-size: 1rem;
+        margin-bottom: 16px;
     }
-    
-    .footer-links li a:hover {
-        transform: scale(1.1);
+
+    .ready .title {
+        font-size: 1.7rem;
     }
-    
-    .contact-details li {
-        flex-direction: column;
-        gap: 5px;
-        align-items: center;
+
+    .ready .subtitle {
+        font-size: 0.95rem;
+        line-height: 1.5;
     }
-    
-    .social-icons {
-        justify-content: center;
+
+    .mini-footer {
+        padding: 16px 0 !important;
+    }
+
+    .copyright-p {
+        font-size: 0.8rem;
     }
 }
-   

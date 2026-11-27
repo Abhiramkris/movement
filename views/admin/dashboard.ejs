@@ -14,6 +14,11 @@
   <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+  <!-- React 18 & ReactDOM for Dynamic Interactive Slot Manager & Reactive Components -->
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.0/babel.min.js"></script>
+
   <style>
     body {
       font-family: 'Poppins', sans-serif;
@@ -92,65 +97,8 @@
     </button>
   </div>
 
-  <!-- Sidebar Navigation -->
-  <aside id="sidebar"
-    class="bg-[#011d3b] text-white w-64 flex-shrink-0 fixed md:static inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition duration-200 ease-in-out z-50 flex flex-col shadow-2xl md:shadow-none">
-    <div class="p-6 flex items-center gap-3 hidden md:flex border-b border-white/10">
-      <img src="/images/logo.png" alt="Logo" class="h-10 w-auto filter brightness-0 invert">
-      <span class="font-bold text-xl tracking-tight leading-tight">Movement<br>Science</span>
-    </div>
-
-    <div class="md:hidden flex justify-end p-4 border-b border-white/10">
-      <button id="close-sidebar-btn" class="p-2 text-gray-300 hover:text-white transition">
-        <i class="fas fa-times text-xl"></i>
-      </button>
-    </div>
-
-    <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
-      <button id="tab-approved"
-        class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-medium transition shadow-sm">
-        <i class="fas fa-calendar-check w-5 text-center"></i>
-        Approved Appointments
-      </button>
-      <button id="tab-all"
-        class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white font-medium transition">
-        <i class="fas fa-list w-5 text-center"></i>
-        All Appointments
-      </button>
-      <button id="tab-calendar"
-        class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white font-medium transition">
-        <i class="fas fa-calendar-alt w-5 text-center"></i>
-        Calendar View
-      </button>
-      <a href="/admin/call"
-        class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white font-medium transition">
-        <i class="fas fa-phone-alt w-5 text-center"></i>
-        Call Requests
-      </a>
-      <a href="/admin/patients"
-        class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white font-medium transition">
-        <i class="fas fa-user-injured w-5 text-center"></i>
-        Patient Center
-      </a>
-      <a href="/admin/notifications"
-        class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white font-medium transition">
-        <i class="fas fa-bell w-5 text-center"></i>
-        Notification Center
-      </a>
-      <button id="tab-reschedule"
-        class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white font-medium transition">
-        <i class="fas fa-clock-rotate-left w-5 text-center"></i>
-        Reschedule Requests
-      </button>
-    </nav>
-
-    <div class="p-4 border-t border-white/10">
-      <button id="logout-btn"
-        class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white rounded-xl font-medium transition duration-200">
-        <i class="fas fa-sign-out-alt"></i> Logout
-      </button>
-    </div>
-  </aside>
+  <!-- Constant Unified Sidebar Navigation -->
+  <%- include('partials/sidebar', { activePage: 'approved', isDashboard: true }) %>
 
   <!-- Main Content Area -->
   <main class="flex-1 flex flex-col h-screen overflow-hidden bg-gray-50 relative z-0">
@@ -159,7 +107,14 @@
       class="bg-white shadow-sm border-b border-gray-100 p-4 md:px-8 flex justify-between items-center z-10 shrink-0">
       <h2 id="current-tab-title" class="text-2xl font-bold text-gray-800">Approved Appointments</h2>
 
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-3 sm:gap-4">
+        <!-- Add Slot Quick Action Button -->
+        <button onclick="switchTab('slots'); if (window.reactOpenAddSlotModal) window.reactOpenAddSlotModal();"
+          class="px-3.5 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2"
+          title="Add a new slot or direct booking">
+          <i class="fas fa-plus-circle"></i> <span class="hidden sm:inline">Add Slot</span>
+        </button>
+
         <!-- Search Box -->
         <div class="relative hidden sm:block">
           <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
@@ -252,6 +207,16 @@
         <div id="calendar" class="flex-1"></div>
       </div>
 
+      <!-- Tab: Slot Management (React Powered Dynamic Studio) -->
+      <div id="view-slots" class="tab-view hidden max-w-7xl mx-auto space-y-6">
+        <div id="react-slot-manager-root">
+          <div class="flex items-center justify-center p-12 text-gray-400">
+            <div class="animate-spin rounded-full h-8 w-8 border-2 border-blue-600 border-t-transparent mr-3"></div>
+            <span>Loading React Slot Management Studio...</span>
+          </div>
+        </div>
+      </div>
+
       <!-- Tab: Reschedule Requests -->
       <div id="view-reschedule" class="tab-view hidden max-w-7xl mx-auto space-y-6">
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
@@ -276,6 +241,73 @@
                 <!-- Injected rows -->
               </tbody>
             </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Past Visits History (Latest First with Pagination) -->
+      <div id="view-past-visits" class="tab-view hidden max-w-7xl mx-auto space-y-6">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div class="p-6 border-b border-gray-100 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                <i class="fas fa-history text-blue-600"></i> Past Visits History
+              </h3>
+              <p class="text-xs text-gray-500 mt-1">Complete patient visit records ordered latest first with full search, editing and rescheduling.</p>
+            </div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <!-- Search Input -->
+              <div class="relative">
+                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                <input type="text" id="past-visits-search" placeholder="Search name, phone, address..."
+                  class="pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-blue-500 outline-none w-56 transition">
+              </div>
+              <!-- Status Filter -->
+              <select id="past-visits-status-filter" class="text-xs bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-gray-700 outline-none focus:border-blue-500">
+                <option value="">All Statuses</option>
+                <option value="completed">Completed</option>
+                <option value="scheduled">Scheduled</option>
+                <option value="rescheduled">Rescheduled</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+              <!-- Limit per page -->
+              <select id="past-visits-limit" class="text-xs bg-gray-50 border border-gray-200 rounded-xl px-2.5 py-1.5 text-gray-700 outline-none focus:border-blue-500">
+                <option value="10">10 / page</option>
+                <option value="25">25 / page</option>
+                <option value="50">50 / page</option>
+              </select>
+              <button onclick="fetchPastVisits(1)" class="p-2 text-gray-500 hover:text-blue-600 hover:bg-gray-100 rounded-xl transition" title="Refresh">
+                <i class="fas fa-sync-alt"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-gray-50 border-b border-gray-100 text-gray-500 text-xs uppercase tracking-wider font-semibold">
+                  <th class="p-4">Patient</th>
+                  <th class="p-4">Date & Time</th>
+                  <th class="p-4">Location</th>
+                  <th class="p-4">Status</th>
+                  <th class="p-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="past-visits-tbody" class="divide-y divide-gray-100 text-sm">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="p-4 border-t border-gray-100 bg-gray-50/50 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div id="past-visits-page-info" class="text-xs text-gray-500">
+              Showing 0 to 0 of 0 visits
+            </div>
+            <div id="past-visits-pagination-controls" class="flex items-center gap-1.5">
+              <!-- Injected pagination buttons -->
+            </div>
           </div>
         </div>
       </div>
@@ -397,6 +429,64 @@
     </div>
   </div>
 
+  <!-- MODAL: Edit Patient Details -->
+  <div id="edit-patient-modal" class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm z-[110] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden modal-fade">
+      <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">
+            <i class="fas fa-user-edit"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-gray-900">Edit Patient Details</h3>
+            <p class="text-xs text-gray-500">Updates profile across visits and records</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeEditPatientModal()" class="text-gray-400 hover:text-gray-600 p-2 rounded-full">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form id="edit-patient-form" onsubmit="handleSavePatientDetails(event)" class="p-6 space-y-4">
+        <input type="hidden" id="edit-patient-identifier">
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Full Name *</label>
+          <input type="text" id="edit-patient-name" required
+            class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Phone Number *</label>
+            <input type="text" id="edit-patient-phone" required
+              class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Email</label>
+            <input type="email" id="edit-patient-email"
+              class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Home Visit Address</label>
+          <input type="text" id="edit-patient-address"
+            class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">City / Region</label>
+          <input type="text" id="edit-patient-city"
+            class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none">
+        </div>
+        <div class="pt-4 border-t border-gray-100 flex justify-end gap-3">
+          <button type="button" onclick="closeEditPatientModal()"
+            class="px-5 py-2.5 rounded-xl border border-gray-200 text-gray-600 font-medium hover:bg-gray-50 transition text-sm">Cancel</button>
+          <button type="submit" id="save-patient-btn"
+            class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 transition shadow-lg shadow-blue-200 text-sm flex items-center gap-2">
+            <i class="fas fa-save"></i> Save Details
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Application Logic -->
   <script>
     // --- State Management ---
@@ -413,10 +503,32 @@
       renderDateFilters();
 
       // Tab Switching Listeners
-      document.getElementById('tab-approved').addEventListener('click', () => switchTab('approved'));
-      document.getElementById('tab-all').addEventListener('click', () => switchTab('all'));
-      document.getElementById('tab-calendar').addEventListener('click', () => switchTab('calendar'));
-      document.getElementById('tab-reschedule').addEventListener('click', () => switchTab('reschedule'));
+      document.getElementById('tab-approved')?.addEventListener('click', () => switchTab('approved'));
+      document.getElementById('tab-all')?.addEventListener('click', () => switchTab('all'));
+      document.getElementById('tab-calendar')?.addEventListener('click', () => switchTab('calendar'));
+      document.getElementById('tab-slots')?.addEventListener('click', () => switchTab('slots'));
+      document.getElementById('tab-reschedule')?.addEventListener('click', () => switchTab('reschedule'));
+      document.getElementById('tab-past-visits')?.addEventListener('click', () => switchTab('past-visits'));
+
+      // Check URL query parameters for default tab (e.g. ?tab=slots)
+      const urlParams = new URLSearchParams(window.location.search);
+      const requestedTab = urlParams.get('tab');
+      if (requestedTab && ['approved', 'all', 'calendar', 'slots', 'reschedule', 'past-visits'].includes(requestedTab)) {
+        switchTab(requestedTab);
+      }
+
+      // Past Visits Filters & Debounced Search
+      const pastSearchInput = document.getElementById('past-visits-search');
+      if (pastSearchInput) {
+        pastSearchInput.addEventListener('input', () => {
+          clearTimeout(pastVisitsSearchDebounce);
+          pastVisitsSearchDebounce = setTimeout(() => {
+            fetchPastVisits(1);
+          }, 300);
+        });
+      }
+      document.getElementById('past-visits-status-filter')?.addEventListener('change', () => fetchPastVisits(1));
+      document.getElementById('past-visits-limit')?.addEventListener('change', () => fetchPastVisits(1));
 
       // Logout
       document.getElementById('logout-btn').addEventListener('click', () => {
@@ -426,6 +538,22 @@
       // Form Submit for Notes
       document.getElementById('clinical-notes-form').addEventListener('submit', handleNotesSave);
     });
+
+    // --- HTML Sanitization Helper to Prevent XSS ---
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function openClinicalModalById(id) {
+      const app = allAppointments.find(a => a.id == id);
+      if (app) openClinicalModal(app);
+    }
 
     // --- Data Fetching ---
     async function fetchAppointments() {
@@ -529,9 +657,15 @@
       } else if (tabId === 'calendar') {
         document.getElementById('current-tab-title').textContent = "Calendar View";
         renderCalendar();
+      } else if (tabId === 'slots') {
+        document.getElementById('current-tab-title').textContent = "Slot Management (React Studio)";
+        if (window.reactReloadSlots) window.reactReloadSlots();
       } else if (tabId === 'reschedule') {
         document.getElementById('current-tab-title').textContent = "Reschedule Requests";
         fetchRescheduleRequests();
+      } else if (tabId === 'past-visits') {
+        document.getElementById('current-tab-title').textContent = "Past Visits History";
+        fetchPastVisits(1);
       }
 
       // Close mobile sidebar if open
@@ -584,6 +718,13 @@
         // Maps Link
         const mapQuery = encodeURIComponent(`${app.address}, ${app.city}`);
         const navLink = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
+        const safeName = escapeHtml(app.name || 'Unknown');
+        const safeAddress = escapeHtml(app.address || '');
+        const safeCity = escapeHtml(app.city || '');
+        const safePhone = escapeHtml(app.phone || '');
+        const safeSlot = escapeHtml(app.slot || '');
+        const safeStatus = escapeHtml(app.status || 'Scheduled');
+        const safeDate = (app.date || '').split('T')[0];
 
         const cardHtml = `
                     <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition">
@@ -592,23 +733,23 @@
                             <!-- Patient Info -->
                             <div class="flex-1">
                                 <div class="flex items-center gap-3 mb-2">
-                                    <h3 class="text-xl font-bold text-gray-900">${app.name}</h3>
+                                    <h3 class="text-xl font-bold text-gray-900">${safeName}</h3>
                                     <span class="px-3 py-1 text-xs font-semibold rounded-full border ${statusColor} uppercase tracking-wide flex items-center gap-1">
-                                        <i class="fas ${statusIcon}"></i> ${app.status || 'Scheduled'}
+                                        <i class="fas ${statusIcon}"></i> ${safeStatus}
                                     </span>
                                 </div>
                                 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-6 text-sm text-gray-600 mt-4">
                                     <p class="flex items-center gap-2 font-medium text-blue-800 bg-blue-50 py-1.5 px-3 rounded-lg inline-block w-max">
-                                        <i class="fas fa-clock text-blue-500 w-4"></i> ${app.slot}
+                                        <i class="fas fa-clock text-blue-500 w-4"></i> ${safeSlot}
                                     </p>
                                     <p class="flex items-start gap-2 pt-1">
                                         <i class="fas fa-map-marker-alt text-gray-400 w-4 mt-1"></i> 
-                                        <span>${app.address}, <br><span class="text-gray-400">${app.city}</span></span>
+                                        <span>${safeAddress}, <br><span class="text-gray-400">${safeCity}</span></span>
                                     </p>
                                     <p class="flex items-center gap-2 pt-1">
                                         <i class="fas fa-phone-alt text-gray-400 w-4"></i>
-                                        <a href="tel:${app.phone}" class="hover:text-blue-600 transition">${app.phone}</a>
+                                        <a href="tel:${safePhone}" class="hover:text-blue-600 transition">${safePhone}</a>
                                     </p>
                                 </div>
                             </div>
@@ -619,14 +760,17 @@
                                     <i class="fas fa-location-arrow"></i> Navigate
                                 </a>
                                 <div class="flex gap-2 w-full">
-                                    <button onclick='openClinicalModal(${JSON.stringify(app).replace(/'/g, "&#39;")})' class="flex-1 flex justify-center items-center gap-2 bg-blue-50 text-blue-700 px-4 py-3 rounded-xl hover:bg-blue-100 transition font-medium border border-blue-100" title="Clinical Notes">
+                                    <button onclick='openClinicalModalById("${app.id}")' class="flex-1 flex justify-center items-center gap-2 bg-blue-50 text-blue-700 px-4 py-3 rounded-xl hover:bg-blue-100 transition font-medium border border-blue-100" title="Clinical Notes">
                                         <i class="fas fa-notes-medical"></i> Notes
                                     </button>
-                                    <button onclick='handleReschedule("${app.id}", "${app.date.split('T')[0]}", "${app.slot}")' class="bg-amber-50 text-amber-700 px-4 py-3 rounded-xl hover:bg-amber-100 transition font-medium border border-amber-100" title="Reschedule">
+                                    <button onclick='openEditPatientModalById("${app.id}")' class="bg-gray-100 text-gray-700 px-4 py-3 rounded-xl hover:bg-gray-200 transition font-medium border border-gray-200" title="Edit Patient Details">
+                                        <i class="fas fa-user-edit"></i>
+                                    </button>
+                                    <button onclick='handleReschedule("${app.id}", "${safeDate}", "${safeSlot}")' class="bg-amber-50 text-amber-700 px-4 py-3 rounded-xl hover:bg-amber-100 transition font-medium border border-amber-100" title="Reschedule">
                                         <i class="fas fa-clock"></i>
                                     </button>
                                 </div>
-                                <a href="https://wa.me/${app.phone.replace(/[^0-9]/g, '')}?text=Hi%20${encodeURIComponent(app.name)},%20this%20is%20Movement%20Science%20Physiotherapy..." target="_blank" class="flex-1 md:flex-none flex justify-center items-center gap-2 bg-transparent text-green-600 border border-green-200 px-5 py-3 rounded-xl hover:bg-green-50 transition font-medium">
+                                <a href="https://wa.me/${(app.phone || '').replace(/[^0-9]/g, '')}?text=Hi%20${encodeURIComponent(app.name || '')},%20this%20is%20Movement%20Science%20Physiotherapy..." target="_blank" class="flex-1 md:flex-none flex justify-center items-center gap-2 bg-transparent text-green-600 border border-green-200 px-5 py-3 rounded-xl hover:bg-green-50 transition font-medium">
                                     <i class="fab fa-whatsapp text-lg"></i> Send Msg
                                 </a>
                             </div>
@@ -720,6 +864,9 @@
                     <td class="p-4 text-right flex justify-end gap-2">
                         <button onclick='handleApprove("${app.id}")' class="text-green-600 hover:text-green-800 bg-green-50 hover:bg-green-100 px-3 py-1.5 rounded-lg text-sm font-medium transition" title="Approve Request">
                             <i class="fas fa-check"></i>
+                        </button>
+                        <button onclick='openEditPatientModalById("${app.id}")' class="text-gray-600 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg text-sm font-medium transition" title="Edit Patient Details">
+                            <i class="fas fa-user-edit"></i>
                         </button>
                         <button onclick='handleReschedule("${app.id}", "${appDate}", "${app.slot}")' class="text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg text-sm font-medium transition" title="Change Date/Time">
                             <i class="fas fa-clock"></i>
@@ -890,62 +1037,358 @@
     }
 
     async function handleReschedule(id, currentDate, currentSlot) {
+      const today = new Date().toISOString().split('T')[0];
       const { value: formValues } = await Swal.fire({
         title: 'Reschedule Appointment',
         html: `
                 <div class="text-left space-y-4 py-2">
                     <div>
                         <label class="block text-xs font-semibold text-gray-500 mb-1">Select New Date</label>
-                        <input id="swal-date" type="date" class="w-full px-4 py-2 border rounded-xl" value="${currentDate}">
+                        <input id="swal-date" type="date" min="${today}" class="w-full px-4 py-2 border rounded-xl" value="${currentDate || today}">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-gray-500 mb-1">Select New Time Slot</label>
                         <select id="swal-slot" class="w-full px-4 py-2 border rounded-xl">
-                            <option value="10:00 AM - 11:00 AM" ${currentSlot === '10:00 AM - 11:00 AM' ? 'selected' : ''}>10:00 AM - 11:00 AM</option>
-                            <option value="11:00 AM - 12:00 PM" ${currentSlot === '11:00 AM - 12:00 PM' ? 'selected' : ''}>11:00 AM - 12:00 PM</option>
-                            <option value="12:00 PM - 01:00 PM" ${currentSlot === '12:00 PM - 01:00 PM' ? 'selected' : ''}>12:00 PM - 01:00 PM</option>
-                            <option value="04:00 PM - 05:00 PM" ${currentSlot === '04:00 PM - 05:00 PM' ? 'selected' : ''}>04:00 PM - 05:00 PM</option>
-                            <option value="05:00 PM - 06:00 PM" ${currentSlot === '05:00 PM - 06:00 PM' ? 'selected' : ''}>05:00 PM - 06:00 PM</option>
-                            <option value="06:00 PM - 07:00 PM" ${currentSlot === '06:00 PM - 07:00 PM' ? 'selected' : ''}>06:00 PM - 07:00 PM</option>
+                            <option value="10:00 AM - 11:00 AM" ${currentSlot === '10:00 AM - 11:00 AM' || currentSlot === 'slot1' ? 'selected' : ''}>10:00 AM - 11:00 AM (10:00 AM)</option>
+                            <option value="11:00 AM - 12:00 PM" ${currentSlot === '11:00 AM - 12:00 PM' || currentSlot === 'slot2' ? 'selected' : ''}>11:00 AM - 12:00 PM (11:00 AM)</option>
+                            <option value="12:00 PM - 01:00 PM" ${currentSlot === '12:00 PM - 01:00 PM' || currentSlot === 'slot3' ? 'selected' : ''}>12:00 PM - 01:00 PM (12:00 PM)</option>
+                            <option value="04:30 PM - 05:30 PM" ${currentSlot === '04:30 PM - 05:30 PM' || currentSlot === 'slot4' ? 'selected' : ''}>04:30 PM - 05:30 PM (04:30 PM)</option>
+                            <option value="05:00 PM - 06:00 PM" ${currentSlot === '05:00 PM - 06:00 PM' || currentSlot === 'slot5' ? 'selected' : ''}>05:00 PM - 06:00 PM (05:00 PM)</option>
+                            <option value="06:15 PM - 07:15 PM" ${currentSlot === '06:15 PM - 07:15 PM' || currentSlot === 'slot6' ? 'selected' : ''}>06:15 PM - 07:15 PM (06:15 PM)</option>
                         </select>
                     </div>
                 </div>
             `,
         focusConfirm: false,
         showCancelButton: true,
-        confirmButtonText: 'Update Details',
+        confirmButtonText: 'Reschedule Visit',
+        confirmButtonColor: '#2563eb',
         preConfirm: () => {
-          return {
-            date: document.getElementById('swal-date').value,
-            slot: document.getElementById('swal-slot').value
+          const date = document.getElementById('swal-date').value;
+          const slot = document.getElementById('swal-slot').value;
+          if (!date || !slot) {
+            Swal.showValidationMessage('Please select both a valid date and time slot.');
+            return false;
           }
+          return { date, slot };
         }
       });
 
       if (formValues) {
-        updateAppointment(id, formValues);
+        showLoader(true);
+        try {
+          const isReq = String(id).startsWith('req_');
+          let res;
+          if (isReq) {
+            res = await fetch(`/admin/api/appointment/${id}/notes`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ status: 'pending', date: formValues.date, slot: formValues.slot })
+            });
+          } else {
+            const cleanId = String(id).replace(/^(app_|req_)/, '');
+            res = await fetch(`/admin/api/appointments/${cleanId}/reschedule`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ newDate: formValues.date, newSlot: formValues.slot })
+            });
+          }
+
+          const resData = await res.json();
+          if (!res.ok) throw new Error(resData.error || 'Reschedule failed');
+
+          Swal.fire({
+            icon: 'success',
+            title: 'Visit Rescheduled!',
+            text: `Appointment updated to ${formValues.date} (${formValues.slot}). Patient notified.`,
+            timer: 2000,
+            showConfirmButton: false
+          });
+
+          fetchAppointments();
+          if (typeof fetchPastVisits === 'function') {
+            fetchPastVisits(pastVisitsCurrentPage);
+          }
+        } catch (e) {
+          Swal.fire('Reschedule Failed', e.message || 'Could not reschedule appointment.', 'error');
+        } finally {
+          showLoader(false);
+        }
       }
     }
 
-    async function updateAppointment(id, data) {
-      showLoader(true);
+    // --- Past Visits History (Latest First with Pagination) ---
+    let pastVisitsCurrentPage = 1;
+    let pastVisitsSearchDebounce = null;
+
+    async function fetchPastVisits(page = 1) {
+      pastVisitsCurrentPage = page;
+      const tbody = document.getElementById('past-visits-tbody');
+      if (!tbody) return;
+
+      const q = document.getElementById('past-visits-search')?.value.trim() || '';
+      const status = document.getElementById('past-visits-status-filter')?.value || '';
+      const limit = parseInt(document.getElementById('past-visits-limit')?.value, 10) || 10;
+
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="5" class="p-8 text-center text-gray-400">
+            <div class="inline-block animate-spin rounded-full h-6 w-6 border-2 border-blue-500 border-t-transparent mb-2"></div>
+            <p class="text-xs">Loading past visits (latest first)...</p>
+          </td>
+        </tr>
+      `;
+
       try {
-        const res = await fetch(`/admin/api/appointment/${id}/notes`, {
+        const queryParams = new URLSearchParams({
+          page: String(page),
+          limit: String(limit),
+          q,
+          status
+        });
+        const res = await fetch(`/admin/api/past-visits?${queryParams.toString()}`);
+        if (!res.ok) throw new Error('Failed to fetch visits');
+        const data = await res.json();
+
+        renderPastVisits(data.visits || [], data.pagination || { total: 0, page: 1, limit, totalPages: 1 });
+      } catch (err) {
+        console.error('Error fetching past visits:', err);
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="p-8 text-center text-red-500">
+              <i class="fas fa-exclamation-circle text-2xl mb-2 opacity-50"></i>
+              <p class="text-sm font-semibold">Error loading past visits</p>
+              <button onclick="fetchPastVisits(${page})" class="mt-2 text-xs text-blue-600 hover:underline">Try Again</button>
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    function renderPastVisits(visits, pagination) {
+      const tbody = document.getElementById('past-visits-tbody');
+      const pageInfo = document.getElementById('past-visits-page-info');
+      const paginationControls = document.getElementById('past-visits-pagination-controls');
+
+      if (!tbody) return;
+
+      if (!visits.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="p-12 text-center text-gray-400">
+              <i class="fas fa-calendar-times text-3xl mb-2 opacity-30"></i>
+              <p class="text-sm font-medium text-gray-500">No visits found matching your criteria</p>
+            </td>
+          </tr>
+        `;
+        if (pageInfo) pageInfo.textContent = 'Showing 0 of 0 visits';
+        if (paginationControls) paginationControls.innerHTML = '';
+        return;
+      }
+
+      tbody.innerHTML = visits.map(v => {
+        const safeName = escapeHtml(v.name || 'Unknown');
+        const safePhone = escapeHtml(v.phone || '');
+        const safeEmail = escapeHtml(v.email || '');
+        const safeAddress = escapeHtml(v.address || 'Address not specified');
+        const safeCity = escapeHtml(v.city || '');
+        const safeSlot = escapeHtml(v.slot || 'Time not set');
+        const safeStatus = escapeHtml(v.status || 'scheduled');
+        const visitDateStr = v.date ? (typeof v.date === 'string' ? v.date.split('T')[0] : new Date(v.date).toISOString().split('T')[0]) : 'N/A';
+
+        const isCompleted = safeStatus === 'completed';
+        const isCancelled = safeStatus === 'cancelled';
+        const statusBadgeClass = isCompleted ? 'bg-green-50 text-green-700 border-green-200' :
+          (isCancelled ? 'bg-red-50 text-red-700 border-red-200' :
+            (safeStatus === 'rescheduled' ? 'bg-purple-50 text-purple-700 border-purple-200' : 'bg-blue-50 text-blue-700 border-blue-200'));
+
+        const patientJson = escapeHtml(JSON.stringify({
+          name: v.name || '',
+          phone: v.phone || '',
+          email: v.email || '',
+          address: v.address || '',
+          city: v.city || ''
+        }));
+
+        return `
+          <tr class="hover:bg-gray-50/70 transition">
+            <td class="p-4">
+              <div class="font-bold text-gray-900">${safeName}</div>
+              <div class="text-xs text-gray-500 flex items-center gap-1.5 mt-0.5">
+                <i class="fas fa-phone text-gray-400 text-[10px]"></i>
+                <a href="tel:${safePhone}" class="hover:text-blue-600">${safePhone}</a>
+              </div>
+              ${safeEmail ? `<div class="text-xs text-gray-400 flex items-center gap-1.5 mt-0.5"><i class="fas fa-envelope text-gray-300 text-[10px]"></i> ${safeEmail}</div>` : ''}
+            </td>
+            <td class="p-4">
+              <div class="font-semibold text-gray-900">${visitDateStr}</div>
+              <div class="text-xs font-medium text-blue-600 mt-0.5">${safeSlot}</div>
+            </td>
+            <td class="p-4">
+              <div class="text-xs text-gray-800 font-medium max-w-[200px] truncate" title="${safeAddress}">${safeAddress}</div>
+              ${safeCity ? `<div class="text-xs text-gray-400 mt-0.5"><i class="fas fa-map-marker-alt text-[10px] text-gray-300 mr-1"></i>${safeCity}</div>` : ''}
+            </td>
+            <td class="p-4">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${statusBadgeClass} uppercase tracking-wider">
+                ${safeStatus}
+              </span>
+            </td>
+            <td class="p-4 text-right">
+              <div class="inline-flex items-center justify-end gap-1.5">
+                <button onclick='openEditPatientModalFromData(${patientJson})'
+                  class="px-2.5 py-1.5 bg-gray-100 hover:bg-blue-50 hover:text-blue-700 text-gray-700 rounded-lg text-xs font-medium transition flex items-center gap-1"
+                  title="Edit Patient Details">
+                  <i class="fas fa-user-edit"></i> <span class="hidden sm:inline">Edit</span>
+                </button>
+                <button onclick='handleReschedule("${v.id}", "${visitDateStr}", "${safeSlot}")'
+                  class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs font-medium transition flex items-center gap-1"
+                  title="Reschedule Visit">
+                  <i class="fas fa-calendar-alt"></i> <span class="hidden sm:inline">Reschedule</span>
+                </button>
+                <button onclick='openClinicalModalById("${v.id}")'
+                  class="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-medium transition flex items-center gap-1"
+                  title="Clinical SOAP Notes">
+                  <i class="fas fa-notes-medical"></i> <span class="hidden sm:inline">Notes</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Update Pagination info
+      const start = (pagination.page - 1) * pagination.limit + 1;
+      const end = Math.min(pagination.page * pagination.limit, pagination.total);
+      if (pageInfo) {
+        pageInfo.textContent = `Showing ${start} to ${end} of ${pagination.total} visits (Ordered Latest First)`;
+      }
+
+      // Render Pagination Buttons
+      if (paginationControls) {
+        let controlsHtml = '';
+
+        // Prev Button
+        controlsHtml += `
+          <button onclick="fetchPastVisits(${pagination.page - 1})"
+            class="px-2.5 py-1 rounded-lg text-xs font-medium border ${pagination.hasPrev ? 'border-gray-200 text-gray-700 hover:bg-gray-100' : 'border-gray-100 text-gray-300 cursor-not-allowed'}"
+            ${pagination.hasPrev ? '' : 'disabled'}>
+            <i class="fas fa-chevron-left mr-1"></i> Prev
+          </button>
+        `;
+
+        // Page Number Pills
+        const totalPages = pagination.totalPages;
+        const curPage = pagination.page;
+        let startPage = Math.max(1, curPage - 2);
+        let endPage = Math.min(totalPages, curPage + 2);
+
+        if (startPage > 1) {
+          controlsHtml += `<button onclick="fetchPastVisits(1)" class="w-7 h-7 rounded-lg text-xs font-medium border border-gray-200 text-gray-700 hover:bg-gray-100">1</button>`;
+          if (startPage > 2) controlsHtml += `<span class="text-xs text-gray-400 px-1">...</span>`;
+        }
+
+        for (let p = startPage; p <= endPage; p++) {
+          if (p === curPage) {
+            controlsHtml += `<span class="w-7 h-7 flex items-center justify-center rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm">${p}</span>`;
+          } else {
+            controlsHtml += `<button onclick="fetchPastVisits(${p})" class="w-7 h-7 rounded-lg text-xs font-medium border border-gray-200 text-gray-700 hover:bg-gray-100">${p}</button>`;
+          }
+        }
+
+        if (endPage < totalPages) {
+          if (endPage < totalPages - 1) controlsHtml += `<span class="text-xs text-gray-400 px-1">...</span>`;
+          controlsHtml += `<button onclick="fetchPastVisits(${totalPages})" class="w-7 h-7 rounded-lg text-xs font-medium border border-gray-200 text-gray-700 hover:bg-gray-100">${totalPages}</button>`;
+        }
+
+        // Next Button
+        controlsHtml += `
+          <button onclick="fetchPastVisits(${pagination.page + 1})"
+            class="px-2.5 py-1 rounded-lg text-xs font-medium border ${pagination.hasNext ? 'border-gray-200 text-gray-700 hover:bg-gray-100' : 'border-gray-100 text-gray-300 cursor-not-allowed'}"
+            ${pagination.hasNext ? '' : 'disabled'}>
+            Next <i class="fas fa-chevron-right ml-1"></i>
+          </button>
+        `;
+
+        paginationControls.innerHTML = controlsHtml;
+      }
+    }
+
+    // --- Edit Patient Modal Handlers ---
+    function openEditPatientModalFromData(p) {
+      if (!p) return;
+      document.getElementById('edit-patient-identifier').value = p.phone || p.email || '';
+      document.getElementById('edit-patient-name').value = p.name || '';
+      document.getElementById('edit-patient-phone').value = p.phone || '';
+      document.getElementById('edit-patient-email').value = p.email || '';
+      document.getElementById('edit-patient-address').value = p.address || '';
+      document.getElementById('edit-patient-city').value = p.city || '';
+
+      const modal = document.getElementById('edit-patient-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openEditPatientModalById(id) {
+      const app = allAppointments.find(a => a.id == id);
+      if (app) {
+        openEditPatientModalFromData(app);
+      }
+    }
+
+    function closeEditPatientModal() {
+      const modal = document.getElementById('edit-patient-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleSavePatientDetails(event) {
+      event.preventDefault();
+      const identifier = document.getElementById('edit-patient-identifier').value.trim();
+      const name = document.getElementById('edit-patient-name').value.trim();
+      const phone = document.getElementById('edit-patient-phone').value.trim();
+      const email = document.getElementById('edit-patient-email').value.trim();
+      const address = document.getElementById('edit-patient-address').value.trim();
+      const city = document.getElementById('edit-patient-city').value.trim();
+
+      if (!name || !phone) {
+        Swal.fire('Validation Error', 'Name and Phone Number are required.', 'warning');
+        return;
+      }
+
+      const saveBtn = document.getElementById('save-patient-btn');
+      const originalText = saveBtn.innerHTML;
+      saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+      saveBtn.disabled = true;
+
+      try {
+        const targetId = identifier || phone;
+        const res = await fetch(`/admin/api/patients/${encodeURIComponent(targetId)}/edit`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            status: id.startsWith('req_') ? 'pending' : 'scheduled', // Keep current status
-            ...data
-          })
+          body: JSON.stringify({ name, phone, email, address, city })
         });
 
-        if (!res.ok) throw new Error('Update failed');
-        Swal.fire('Success', 'Appointment rescheduled successfully.', 'success');
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to update patient details');
+
+        closeEditPatientModal();
+        Swal.fire({
+          icon: 'success',
+          title: 'Patient Updated!',
+          text: 'Patient details updated across all appointment and visit records.',
+          timer: 1800,
+          showConfirmButton: false
+        });
+
         fetchAppointments();
-      } catch (e) {
-        Swal.fire('Error', 'Failed to update appointment.', 'error');
+        if (typeof fetchPastVisits === 'function') {
+          fetchPastVisits(pastVisitsCurrentPage);
+        }
+      } catch (err) {
+        Swal.fire('Error', err.message || 'Failed to update patient details', 'error');
       } finally {
-        showLoader(false);
+        saveBtn.innerHTML = originalText;
+        saveBtn.disabled = false;
       }
     }
 
@@ -1304,6 +1747,685 @@
       };
 
       connectWS();
+    }
+  </script>
+
+  <!-- React 18 Dynamic Slot Management Studio Component -->
+  <script type="text/babel">
+    const { useState, useEffect, useCallback, useMemo } = React;
+
+    function SlotManager() {
+      const todayStr = useMemo(() => {
+        const now = new Date();
+        return now.toISOString().split('T')[0];
+      }, []);
+
+      const [selectedDate, setSelectedDate] = useState(todayStr);
+      const [slotsData, setSlotsData] = useState({ date: todayStr, slots: [], summary: { total: 0, available: 0, booked: 0, blocked: 0, locked: 0 } });
+      const [loading, setLoading] = useState(false);
+      const [modalOpen, setModalOpen] = useState(false);
+      const [modalSubmitting, setModalSubmitting] = useState(false);
+      const [formData, setFormData] = useState({
+        date: todayStr,
+        slot: '10:00 AM',
+        type: 'block',
+        name: '',
+        phone: '',
+        address: '',
+        notes: ''
+      });
+
+      const standardTimeOptions = [
+        '10:00 AM', '11:00 AM', '12:00 PM', '02:00 PM', '04:30 PM', '05:00 PM', '06:15 PM'
+      ];
+
+      const loadSlots = useCallback(async (dateToFetch) => {
+        setLoading(true);
+        try {
+          const res = await fetch(`/admin/api/slots?date=${dateToFetch}`);
+          if (!res.ok) throw new Error('Failed to fetch slot status');
+          const data = await res.json();
+          setSlotsData(data);
+        } catch (err) {
+          console.error('Error fetching slots:', err);
+          Swal.fire('Error', 'Failed to load slots for ' + dateToFetch, 'error');
+        } finally {
+          setLoading(false);
+        }
+      }, []);
+
+      useEffect(() => {
+        loadSlots(selectedDate);
+      }, [selectedDate, loadSlots]);
+
+      useEffect(() => {
+        window.reactReloadSlots = () => loadSlots(selectedDate);
+        window.reactOpenAddSlotModal = (customDate, customSlot) => {
+          setFormData(prev => ({
+            ...prev,
+            date: customDate || selectedDate,
+            slot: customSlot || '10:00 AM',
+            type: 'block',
+            name: '',
+            phone: '',
+            address: '',
+            notes: ''
+          }));
+          setModalOpen(true);
+        };
+        return () => {
+          delete window.reactReloadSlots;
+          delete window.reactOpenAddSlotModal;
+        };
+      }, [selectedDate, loadSlots]);
+
+      const dateShortcuts = useMemo(() => {
+        const dates = [];
+        const base = new Date();
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(base);
+          d.setDate(base.getDate() + i);
+          const iso = d.toISOString().split('T')[0];
+          const dayName = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-GB', { weekday: 'short' });
+          const dateNum = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+          dates.push({ iso, dayName, dateNum });
+        }
+        return dates;
+      }, []);
+
+      const handleBlockSlot = async (slotTime) => {
+        const confirm = await Swal.fire({
+          title: 'Block this Slot?',
+          html: `Are you sure you want to block <b>${slotTime}</b> on <b>${selectedDate}</b>?<br><small class="text-gray-500">Patients will not be able to book this slot.</small>`,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#d97706',
+          cancelButtonColor: '#6b7280',
+          confirmButtonText: 'Yes, Block Slot'
+        });
+        if (!confirm.isConfirmed) return;
+
+        try {
+          const res = await fetch('/admin/api/slots/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ date: selectedDate, slot: slotTime, type: 'block' })
+          });
+          const json = await res.json();
+          if (!res.ok) throw new Error(json.error || 'Failed to block slot');
+          Swal.fire({ icon: 'success', title: 'Slot Blocked', timer: 2000, showConfirmButton: false });
+          loadSlots(selectedDate);
+        } catch (err) {
+          Swal.fire('Error', err.message, 'error');
+        }
+      };
+
+      const handleReleaseSlot = async (slotTime) => {
+        const confirm = await Swal.fire({
+          title: 'Open / Unblock Slot?',
+          html: `Release <b>${slotTime}</b> on <b>${selectedDate}</b> so patients can book it?`,
+          icon: 'question',
+          showCancelButton: true,
+          confirmButtonColor: '#2563eb',
+          cancelButtonColor: '#6b7280',
+          confirmButtonText: 'Yes, Open Slot'
+        });
+        if (!confirm.isConfirmed) return;
+
+        try {
+          const res = await fetch('/admin/api/slots/delete', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ date: selectedDate, slot: slotTime, cancelAppointment: false })
+          });
+          const json = await res.json();
+          if (!res.ok) throw new Error(json.error || 'Failed to release slot');
+          Swal.fire({ icon: 'success', title: 'Slot Opened', timer: 2000, showConfirmButton: false });
+          loadSlots(selectedDate);
+        } catch (err) {
+          Swal.fire('Error', err.message, 'error');
+        }
+      };
+
+      const handleModalSubmit = async (e) => {
+        e.preventDefault();
+        setModalSubmitting(true);
+        try {
+          const res = await fetch('/admin/api/slots/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+          });
+          const json = await res.json();
+          if (!res.ok) throw new Error(json.error || 'Failed to save slot');
+          Swal.fire({
+            icon: 'success',
+            title: formData.type === 'book' ? 'Appointment Booked' : 'Slot Configured',
+            text: json.message,
+            timer: 2500,
+            showConfirmButton: false
+          });
+          setModalOpen(false);
+          if (formData.date === selectedDate) {
+            loadSlots(selectedDate);
+          } else {
+            setSelectedDate(formData.date);
+          }
+        } catch (err) {
+          Swal.fire('Error', err.message, 'error');
+        } finally {
+          setModalSubmitting(false);
+        }
+      };
+
+      const formattedDate = useMemo(() => {
+        try {
+          const [y, m, d] = selectedDate.split('-');
+          const dateObj = new Date(y, m - 1, d);
+          return dateObj.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        } catch {
+          return selectedDate;
+        }
+      }, [selectedDate]);
+
+      return (
+        <div className="space-y-6">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="p-2 bg-blue-50 text-blue-600 rounded-xl">
+                    <i className="fas fa-calendar-alt text-lg"></i>
+                  </span>
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900">{formattedDate}</h3>
+                    <p className="text-xs text-gray-500">Live Clinical Slot Control • Changes sync in real-time with patient booking system</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 flex-wrap">
+                <div className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5">
+                  <i className="fas fa-calendar-day text-gray-400 text-sm"></i>
+                  <input
+                    type="date"
+                    value={selectedDate}
+                    onChange={(e) => e.target.value && setSelectedDate(e.target.value)}
+                    className="bg-transparent border-none text-sm text-gray-700 font-semibold focus:outline-none cursor-pointer"
+                  />
+                </div>
+
+                <button
+                  onClick={() => loadSlots(selectedDate)}
+                  className="px-3.5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-semibold rounded-xl transition flex items-center gap-2"
+                  title="Refresh Slots"
+                >
+                  <i className={`fas fa-sync-alt text-xs ${loading ? 'animate-spin' : ''}`}></i>
+                  <span>Refresh</span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    setFormData({
+                      date: selectedDate,
+                      slot: '10:00 AM',
+                      type: 'block',
+                      name: '',
+                      phone: '',
+                      address: '',
+                      notes: ''
+                    });
+                    setModalOpen(true);
+                  }}
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow-sm shadow-blue-500/20 transition flex items-center gap-2"
+                >
+                  <i className="fas fa-plus"></i>
+                  <span>+ Add / Configure Slot</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-5 border-t border-gray-100 flex items-center gap-2 overflow-x-auto pb-1">
+              {dateShortcuts.map((item) => {
+                const isSelected = item.iso === selectedDate;
+                return (
+                  <button
+                    key={item.iso}
+                    onClick={() => setSelectedDate(item.iso)}
+                    className={`flex-shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition flex flex-col items-center min-w-[85px] border ${
+                      isSelected
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/20'
+                        : 'bg-gray-50 hover:bg-gray-100 text-gray-600 border-gray-200'
+                    }`}
+                  >
+                    <span className="opacity-90">{item.dayName}</span>
+                    <span className="text-sm font-bold mt-0.5">{item.dateNum}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex items-center gap-3">
+              <span className="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm">
+                {slotsData.summary.total}
+              </span>
+              <div>
+                <span className="text-xs text-gray-400 font-medium block">Total Slots</span>
+                <strong className="text-sm text-gray-800">Tracked Today</strong>
+              </div>
+            </div>
+
+            <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex items-center gap-3">
+              <span className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm">
+                {slotsData.summary.available}
+              </span>
+              <div>
+                <span className="text-xs text-emerald-500 font-medium block">Available</span>
+                <strong className="text-sm text-gray-800">Open for Patients</strong>
+              </div>
+            </div>
+
+            <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex items-center gap-3">
+              <span className="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm">
+                {slotsData.summary.booked}
+              </span>
+              <div>
+                <span className="text-xs text-blue-500 font-medium block">Booked</span>
+                <strong className="text-sm text-gray-800">Appointments</strong>
+              </div>
+            </div>
+
+            <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex items-center gap-3">
+              <span className="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm">
+                {slotsData.summary.blocked}
+              </span>
+              <div>
+                <span className="text-xs text-amber-500 font-medium block">Blocked</span>
+                <strong className="text-sm text-gray-800">Admin Reserved</strong>
+              </div>
+            </div>
+
+            <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex items-center gap-3 col-span-2 sm:col-span-1">
+              <span className="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-sm">
+                {slotsData.summary.locked || 0}
+              </span>
+              <div>
+                <span className="text-xs text-purple-500 font-medium block">In Checkout</span>
+                <strong className="text-sm text-gray-800">Temporarily Held</strong>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h4 className="text-base font-bold text-gray-900 flex items-center gap-2">
+                <i className="fas fa-clock text-blue-600"></i> Daily Slot Roster
+              </h4>
+              <span className="text-xs text-gray-400">
+                {slotsData.slots.length} Slots Configured for {selectedDate}
+              </span>
+            </div>
+
+            {loading ? (
+              <div className="flex items-center justify-center py-16 text-gray-400">
+                <div className="animate-spin rounded-full h-8 w-8 border-2 border-blue-600 border-t-transparent mr-3"></div>
+                <span>Querying appointment & lock status...</span>
+              </div>
+            ) : slotsData.slots.length === 0 ? (
+              <div className="text-center py-12 text-gray-400">
+                <i className="fas fa-calendar-times text-4xl mb-2 text-gray-300"></i>
+                <p>No slots found for this date.</p>
+                <button
+                  onClick={() => setModalOpen(true)}
+                  className="mt-3 px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-semibold"
+                >
+                  + Add Slots
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                {slotsData.slots.map((item) => {
+                  const isAvail = item.status === 'available';
+                  const isBooked = item.status === 'booked';
+                  const isBlocked = item.status === 'blocked';
+                  const isLocked = item.status === 'locked';
+
+                  let badgeColor = 'bg-gray-100 text-gray-700';
+                  let badgeText = item.status;
+                  let borderClass = 'border-gray-200';
+
+                  if (isAvail) {
+                    badgeColor = 'bg-emerald-100 text-emerald-800';
+                    badgeText = 'Available';
+                    borderClass = 'border-emerald-200 hover:border-emerald-300';
+                  } else if (isBooked) {
+                    badgeColor = 'bg-blue-100 text-blue-800';
+                    badgeText = 'Booked';
+                    borderClass = 'border-blue-200';
+                  } else if (isBlocked) {
+                    badgeColor = 'bg-amber-100 text-amber-800';
+                    badgeText = 'Blocked';
+                    borderClass = 'border-amber-200';
+                  } else if (isLocked) {
+                    badgeColor = 'bg-purple-100 text-purple-800';
+                    badgeText = 'In Checkout';
+                    borderClass = 'border-purple-200';
+                  }
+
+                  return (
+                    <div
+                      key={item.slot}
+                      className={`p-4 rounded-xl border ${borderClass} bg-white shadow-xs hover:shadow-md transition flex flex-col justify-between gap-3`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-base font-bold text-gray-900 flex items-center gap-1.5">
+                            <i className="far fa-clock text-blue-600 text-xs"></i>
+                            {item.slot}
+                          </span>
+                          <span className={`text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${badgeColor}`}>
+                            {badgeText}
+                          </span>
+                        </div>
+
+                        {isBooked && item.appointment && (
+                          <div className="text-xs space-y-1 bg-blue-50/50 p-2.5 rounded-lg border border-blue-100 text-gray-700">
+                            <div className="font-bold text-gray-900 truncate flex items-center">
+                              <i className="fas fa-user text-blue-500 mr-1.5"></i>
+                              <span>{item.appointment.name}</span>
+                            </div>
+                            <div className="text-gray-500 truncate flex items-center">
+                              <i className="fas fa-phone-alt text-gray-400 mr-1.5"></i>
+                              <span>{item.appointment.phone || 'N/A'}</span>
+                            </div>
+                            {item.appointment.address && (
+                              <div className="text-gray-500 truncate flex items-center" title={item.appointment.address}>
+                                <i className="fas fa-map-marker-alt text-gray-400 mr-1.5"></i>
+                                <span>{item.appointment.address}</span>
+                              </div>
+                            )}
+                          </div>
+                        )}
+
+                        {isBlocked && (
+                          <div className="text-xs bg-amber-50 p-2.5 rounded-lg border border-amber-100 text-amber-800 font-medium flex items-center gap-1.5">
+                            <i className="fas fa-lock text-amber-600"></i>
+                            <span>Slot permanently blocked from public online booking.</span>
+                          </div>
+                        )}
+
+                        {isLocked && item.lockDetails && (
+                          <div className="text-xs bg-purple-50 p-2.5 rounded-lg border border-purple-100 text-purple-800 font-medium flex items-center gap-1.5">
+                            <i className="fas fa-hourglass-half text-purple-600"></i>
+                            <span>Patient checkout in progress (Lock ID: #{item.lockDetails.id})</span>
+                          </div>
+                        )}
+
+                        {isAvail && (
+                          <p className="text-xs text-gray-400">
+                            Patients can freely view and book this appointment slot on the website.
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="pt-2 border-t border-gray-100 flex items-center gap-2">
+                        {isAvail && (
+                          <>
+                            <button
+                              onClick={() => {
+                                setFormData({
+                                  date: selectedDate,
+                                  slot: item.slot,
+                                  type: 'book',
+                                  name: '',
+                                  phone: '',
+                                  address: '',
+                                  notes: ''
+                                });
+                                setModalOpen(true);
+                              }}
+                              className="flex-1 py-1.5 px-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-semibold transition text-center"
+                            >
+                              + Book Patient
+                            </button>
+                            <button
+                              onClick={() => handleBlockSlot(item.slot)}
+                              className="py-1.5 px-2 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs font-semibold transition flex items-center gap-1"
+                              title="Block this slot"
+                            >
+                              <i className="fas fa-lock"></i>
+                              <span>Block</span>
+                            </button>
+                          </>
+                        )}
+
+                        {isBlocked && (
+                          <button
+                            onClick={() => handleReleaseSlot(item.slot)}
+                            className="w-full py-1.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5"
+                          >
+                            <i className="fas fa-lock-open text-xs"></i>
+                            <span>Open / Unblock Slot</span>
+                          </button>
+                        )}
+
+                        {isBooked && (
+                          <button
+                            onClick={() => {
+                              if (window.openRescheduleModal && item.appointment) {
+                                window.openRescheduleModal(item.appointment.id);
+                              } else {
+                                Swal.fire('Appointment Booked', `Booked for ${item.appointment?.name}. Use the Approved tab to edit.`, 'info');
+                              }
+                            }}
+                            className="w-full py-1.5 px-3 bg-gray-50 hover:bg-gray-100 text-gray-700 rounded-lg text-xs font-semibold transition text-center"
+                          >
+                            <i className="fas fa-calendar-alt mr-1"></i> Manage Booking
+                          </button>
+                        )}
+
+                        {isLocked && (
+                          <button
+                            onClick={() => handleReleaseSlot(item.slot)}
+                            className="w-full py-1.5 px-3 bg-purple-50 hover:bg-purple-100 text-purple-700 rounded-lg text-xs font-semibold transition text-center"
+                          >
+                            Release Hold
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {modalOpen && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+              <div className="bg-white rounded-2xl shadow-xl max-w-lg w-full overflow-hidden border border-gray-100">
+                <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-gray-50">
+                  <div className="flex items-center gap-2">
+                    <span className="p-2 bg-blue-100 text-blue-700 rounded-lg">
+                      <i className="fas fa-clock"></i>
+                    </span>
+                    <h4 className="font-bold text-gray-900 text-lg">Add / Configure Slot</h4>
+                  </div>
+                  <button
+                    onClick={() => setModalOpen(false)}
+                    className="text-gray-400 hover:text-gray-600 transition p-1"
+                  >
+                    <i className="fas fa-times text-lg"></i>
+                  </button>
+                </div>
+
+                <form onSubmit={handleModalSubmit} className="p-6 space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Date</label>
+                      <input
+                        type="date"
+                        required
+                        value={formData.date}
+                        onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                        className="w-full p-2.5 text-sm border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Time Slot</label>
+                      <input
+                        type="text"
+                        required
+                        list="standard-slots-list"
+                        value={formData.slot}
+                        onChange={(e) => setFormData({ ...formData, slot: e.target.value })}
+                        placeholder="e.g. 10:00 AM"
+                        className="w-full p-2.5 text-sm border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                      />
+                      <datalist id="standard-slots-list">
+                        {standardTimeOptions.map(t => (
+                          <option key={t} value={t} />
+                        ))}
+                      </datalist>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-gray-700 uppercase mb-1.5">Action</label>
+                    <div className="grid grid-cols-2 gap-3">
+                      <label
+                        className={`flex items-center gap-2 p-3 rounded-xl border cursor-pointer transition ${
+                          formData.type === 'block'
+                            ? 'border-amber-500 bg-amber-50/50 text-amber-900 font-semibold'
+                            : 'border-gray-200 bg-gray-50 text-gray-600'
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="slot_type"
+                          checked={formData.type === 'block'}
+                          onChange={() => setFormData({ ...formData, type: 'block' })}
+                          className="text-amber-600"
+                        />
+                        <div>
+                          <div className="text-xs font-bold flex items-center gap-1.5"><i className="fas fa-lock text-amber-600"></i> Block Slot</div>
+                          <div className="text-[11px] text-gray-500">Prevent bookings</div>
+                        </div>
+                      </label>
+
+                      <label
+                        className={`flex items-center gap-2 p-3 rounded-xl border cursor-pointer transition ${
+                          formData.type === 'book'
+                            ? 'border-blue-500 bg-blue-50/50 text-blue-900 font-semibold'
+                            : 'border-gray-200 bg-gray-50 text-gray-600'
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="slot_type"
+                          checked={formData.type === 'book'}
+                          onChange={() => setFormData({ ...formData, type: 'book' })}
+                          className="text-blue-600"
+                        />
+                        <div>
+                          <div className="text-xs font-bold flex items-center gap-1.5"><i className="fas fa-user-plus text-blue-600"></i> Book Patient</div>
+                          <div className="text-[11px] text-gray-500">Manual booking</div>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+
+                  {formData.type === 'book' && (
+                    <div className="space-y-3 pt-2 border-t border-gray-100">
+                      <div>
+                        <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Patient Full Name</label>
+                        <input
+                          type="text"
+                          required
+                          value={formData.name}
+                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          placeholder="John Smith"
+                          className="w-full p-2.5 text-sm border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Phone Number</label>
+                          <input
+                            type="tel"
+                            required
+                            value={formData.phone}
+                            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                            placeholder="07930 123456"
+                            className="w-full p-2.5 text-sm border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Address / Area</label>
+                          <input
+                            type="text"
+                            value={formData.address}
+                            onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                            placeholder="Maidenhead, SL6"
+                            className="w-full p-2.5 text-sm border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Clinical Notes (Optional)</label>
+                        <input
+                          type="text"
+                          value={formData.notes}
+                          onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                          placeholder="e.g. Post-op knee rehab, referral"
+                          className="w-full p-2.5 text-sm border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="pt-3 border-t border-gray-100 flex items-center justify-end gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setModalOpen(false)}
+                      className="px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-100 rounded-xl transition"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={modalSubmitting}
+                      className="px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md shadow-blue-500/20 transition flex items-center gap-2 disabled:opacity-50"
+                    >
+                      {modalSubmitting ? (
+                        <>
+                          <i className="fas fa-spinner fa-spin"></i>
+                          <span>Saving...</span>
+                        </>
+                      ) : (
+                        <>
+                          <i className="fas fa-check"></i>
+                          <span>{formData.type === 'book' ? 'Confirm Booking' : 'Apply Slot Rule'}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const rootElem = document.getElementById('react-slot-manager-root');
+    if (rootElem && typeof ReactDOM !== 'undefined') {
+      const root = ReactDOM.createRoot(rootElem);
+      root.render(<SlotManager />);
     }
   </script>
 </body>

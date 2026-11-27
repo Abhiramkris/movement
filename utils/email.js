@@ -1,12 +1,9 @@
-const { Resend } = require('resend');
+const { enqueueEmail, retryEmail, getQueueStats } = require('./emailQueue');
 const jwt = require('jsonwebtoken');
 const dotenv = require('dotenv');
 dotenv.config();
 
-// Create Resend instance (only if API key exists to prevent crashes in dev without it)
-const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
-const FROM_EMAIL = 'Movement Science <noreply@movement-science.com>';
-const CONTACT_PHONE = process.env.CONTACT_PHONE || '+44 7448 547747';
+const CONTACT_PHONE = process.env.CONTACT_PHONE || '+44 07930167674';
 const CONTACT_EMAIL = 'info@movement-science.com';
 const WEBSITE_URL = process.env.URL_ORIGIN || 'https://movement-science.com';
 const JWT_SECRET = process.env.JWT_SECRET || process.env.SESSION_SECRET || 'movement-science-reschedule-secret';
@@ -35,13 +32,13 @@ const generateEmailHTML = (title, content, actionButton = null) => {
         <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f4f6f9; padding: 20px 0;">
             <tr>
                 <td align="center">
-                    <table width="100%" max-width="600" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); max-width: 600px; margin: 0 auto; overflow: hidden;">
+                    <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); max-width: 600px; margin: 0 auto; overflow: hidden;">
                         
                         <!-- Header -->
                         <tr>
                             <td style="background-color: #011d3b; padding: 30px; text-align: center;">
-                                <!-- Replace with an absolute URL to your logo if hosted -->
                                 <h1 style="color: #ffffff; margin: 0; font-size: 24px; letter-spacing: 1px;">MOVEMENT SCIENCE</h1>
+                                <p style="color: #93c5fd; margin: 6px 0 0; font-size: 13px;">Physiotherapy at Home • HCPC & MCSP Certified</p>
                             </td>
                         </tr>
 
@@ -58,10 +55,9 @@ const generateEmailHTML = (title, content, actionButton = null) => {
                         <tr>
                             <td style="background-color: #011d3b; padding: 24px 30px; text-align: center;">
                                 <p style="margin: 0 0 8px 0; color: #93c5fd; font-size: 13px; font-weight: bold; letter-spacing: 1px;">CONTACT US</p>
-                                <p style="margin: 0 0 6px 0; color: #e2e8f0; font-size: 14px;">📞 <a href="tel:${CONTACT_PHONE.replace(/\s/g, '')}" style="color: #e2e8f0; text-decoration: none;">${CONTACT_PHONE}</a></p>
-                                <p style="margin: 0 0 6px 0; color: #e2e8f0; font-size: 14px;">📧 <a href="mailto:${CONTACT_EMAIL}" style="color: #93c5fd; text-decoration: none;">${CONTACT_EMAIL}</a></p>
-                                <p style="margin: 0 0 6px 0; color: #e2e8f0; font-size: 14px;">🌐 <a href="${WEBSITE_URL}" style="color: #93c5fd; text-decoration: none;">movement-science.com</a></p>
-                                <p style="margin: 8px 0 0 0;"><a href="https://wa.me/${CONTACT_PHONE.replace(/[\s+]/g, '')}" style="color: #25d366; text-decoration: none; font-size: 14px;">💬 WhatsApp Us</a></p>
+                                <p style="margin: 0 0 6px 0; color: #e2e8f0; font-size: 14px;"><strong style="color: #93c5fd;">Phone:</strong> <a href="tel:${CONTACT_PHONE.replace(/\s/g, '')}" style="color: #e2e8f0; text-decoration: none;">${CONTACT_PHONE}</a></p>
+                                <p style="margin: 0 0 6px 0; color: #e2e8f0; font-size: 14px;"><strong style="color: #93c5fd;">Email:</strong> <a href="mailto:${CONTACT_EMAIL}" style="color: #93c5fd; text-decoration: none;">${CONTACT_EMAIL}</a></p>
+                                <p style="margin: 0 0 6px 0; color: #e2e8f0; font-size: 14px;"><strong style="color: #93c5fd;">Website:</strong> <a href="${WEBSITE_URL}" style="color: #93c5fd; text-decoration: none;">movement-science.com</a></p>
                             </td>
                         </tr>
 
@@ -72,7 +68,7 @@ const generateEmailHTML = (title, content, actionButton = null) => {
                                     &copy; ${new Date().getFullYear()} Movement Science. All rights reserved.
                                 </p>
                                 <p style="margin: 6px 0 0 0; color: #94a3b8; font-size: 11px;">
-                                    This is an automated message, please do not reply directly to this email.
+                                    Private Home Physiotherapy Visits across Maidenhead, Windsor, Reading & Berkshire.
                                 </p>
                             </td>
                         </tr>
@@ -87,48 +83,54 @@ const generateEmailHTML = (title, content, actionButton = null) => {
 };
 
 /**
- * Send Booking Confirmation to Patient
+ * Send Booking Confirmation to Patient via Queue
  */
 const sendBookingConfirmation = async (patientEmail, patientName, date, slot) => {
-    if (!resend) return console.warn('Email skipped: No RESEND_API_KEY');
+    if (!patientEmail) {
+        console.warn('[Email] Skipping booking confirmation: No patient email provided');
+        return;
+    }
 
+    const cleanDate = date instanceof Date ? date.toISOString().split('T')[0] : (typeof date === 'string' ? date.split('T')[0] : String(date));
+    const title = 'Appointment Request Received';
     const content = `
-        <p>Dear ${patientName},</p>
-        <p>Thank you for choosing Movement Science. We have successfully received your appointment request.</p>
+        <p>Dear ${patientName || 'Patient'},</p>
+        <p>Thank you for choosing Movement Science. We have successfully received your physiotherapy appointment request.</p>
         
         <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 15px; border-radius: 6px; margin: 20px 0;">
             <p style="margin: 0 0 10px 0;"><strong>Requested Details:</strong></p>
             <p style="margin: 0; color: #166534;">
-                <span style="font-weight: bold;">Date:</span> ${date.split('T')[0]}<br>
-                <span style="font-weight: bold;">Time:</span> ${slot}
+                <span style="font-weight: bold;">Date:</span> ${cleanDate}<br>
+                <span style="font-weight: bold;">Time Slot:</span> ${slot}
             </p>
         </div>
         
-        <p>Our team will review your request and confirm your appointment shortly. You will receive another notification once your slot is officially approved.</p>
-        <p>If you have any questions in the meantime, feel free to contact us.</p>
-        <p>Best regards,<br>The Movement Science Team</p>
+        <p>Our lead physiotherapist (HCPC & MCSP certified) will review your request. You will receive an official confirmation notice once your home visit is confirmed.</p>
+        <p>If you have any urgent mobility needs or questions in the meantime, feel free to call us at <strong>${CONTACT_PHONE}</strong>.</p>
+        <p>Warm regards,<br>The Movement Science Team</p>
     `;
 
-    try {
-        await resend.emails.send({
-            from: FROM_EMAIL,
-            to: patientEmail,
-            subject: 'Appointment Request Received - Movement Science',
-            html: generateEmailHTML('Appointment Request Received', content)
-        });
-        console.log(`Booking confirmation sent to ${patientEmail}`);
-    } catch (error) {
-        console.error('Failed to send booking confirmation:', error);
-    }
+    const html = generateEmailHTML(title, content);
+    return await enqueueEmail({
+        to: patientEmail,
+        name: patientName,
+        subject: `${title} - Movement Science`,
+        html,
+        text: `Dear ${patientName}, your appointment request for ${cleanDate} at ${slot} has been received.`,
+        type: 'booking_confirmation'
+    });
 };
 
 /**
- * Send New Booking Alert to Admin
+ * Send New Booking Alert to Admin via Queue
  */
 const sendAdminBookingAlert = async (appointmentData) => {
-    if (!resend) return console.warn('Email skipped: No RESEND_API_KEY');
-    const adminEmail = process.env.ADMIN_ALERT_EMAIL || 'info@movement-science.com'; // Change to actual admin email
+    const adminEmail = process.env.ADMIN_ALERT_EMAIL || 'info@movement-science.com';
+    const cleanDate = appointmentData.date instanceof Date 
+        ? appointmentData.date.toISOString().split('T')[0] 
+        : (typeof appointmentData.date === 'string' ? appointmentData.date.split('T')[0] : String(appointmentData.date));
 
+    const title = 'New Patient Booking Alert';
     const content = `
         <p>A new appointment request has been submitted on the website.</p>
         
@@ -142,36 +144,41 @@ const sendAdminBookingAlert = async (appointmentData) => {
                 <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">${appointmentData.phone}</td>
             </tr>
             <tr>
-                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Date/Time:</td>
-                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0; color: #2563eb; font-weight: bold;">${appointmentData.date.split('T')[0]} @ ${appointmentData.slot}</td>
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Email:</td>
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">${appointmentData.email || 'N/A'}</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Date & Slot:</td>
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0; color: #2563eb; font-weight: bold;">${cleanDate} @ ${appointmentData.slot}</td>
             </tr>
             <tr>
                 <td style="padding: 10px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Location:</td>
-                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">${appointmentData.address}, ${appointmentData.city}</td>
+                <td style="padding: 10px; border-bottom: 1px solid #e2e8f0;">${appointmentData.address || ''}, ${appointmentData.city || 'Maidenhead'}</td>
             </tr>
         </table>
         
-        <p style="margin-top: 20px;">Please log in to the admin dashboard to approve or review this request.</p>
+        <p style="margin-top: 20px;">Please log in to the admin dashboard to approve or review this visit.</p>
     `;
 
-    try {
-        await resend.emails.send({
-            from: FROM_EMAIL,
-            to: adminEmail,
-            subject: `New Booking Request: ${appointmentData.name}`,
-            html: generateEmailHTML('New Appointment Alert', content, { text: 'Go To Dashboard', url: 'http://movement-science.com/admin/login' }) // Update URL in prod
-        });
-        console.log(`Admin alert sent to ${adminEmail}`);
-    } catch (error) {
-        console.error('Failed to send admin alert:', error);
-    }
+    const html = generateEmailHTML(title, content, { text: 'Open Admin Dashboard', url: `${WEBSITE_URL}/admin/login` });
+    return await enqueueEmail({
+        to: adminEmail,
+        name: 'Movement Science Admin',
+        subject: `New Booking Request: ${appointmentData.name} (${cleanDate})`,
+        html,
+        text: `New booking request from ${appointmentData.name} on ${cleanDate} at ${appointmentData.slot}. Phone: ${appointmentData.phone}`,
+        type: 'admin_alert'
+    });
 };
 
 /**
- * Send Status Update to Patient (Approved/Cancelled)
+ * Send Status Update to Patient (Approved/Cancelled/Rescheduled) via Queue
  */
 const sendStatusUpdate = async (patientEmail, patientName, date, slot, status, appointmentMeta = null) => {
-    if (!resend) return console.warn('Email skipped: No RESEND_API_KEY');
+    if (!patientEmail) {
+        console.warn('[Email] Skipping status update: No recipient email provided');
+        return;
+    }
 
     const isApproved = status === 'approved';
     const isRescheduled = status === 'rescheduled';
@@ -195,82 +202,112 @@ const sendStatusUpdate = async (patientEmail, patientName, date, slot, status, a
         }
     }
 
-    let content = `<p>Dear ${patientName},</p>`;
+    let content = `<p>Dear ${patientName || 'Patient'},</p>`;
 
     if (isApproved) {
         content += `
-            <p>Great news! Your physiotherapy appointment has been officially confirmed.</p>
+            <p>Great news! Your home physiotherapy visit has been officially confirmed.</p>
             <div style="background-color: #f0fdf4; border-left: 4px solid #16a34a; padding: 15px; margin: 20px 0;">
                 <p style="margin: 0; font-size: 18px;"><strong>${dateStr}</strong> at <strong>${slot}</strong></p>
             </div>
-            <p>Our physiotherapist will arrive at your provided location at the scheduled time. If you need to make any changes, please contact us at least 24 hours in advance.</p>
+            <p>Our physiotherapist will arrive at your home at the scheduled time. If you need to make any changes, please let us know at least 24 hours in advance.</p>
         `;
     } else if (isRescheduled) {
         content += `
-            <p>Your physiotherapy appointment has been rescheduled to a new time slot:</p>
+            <p>Your physiotherapy visit has been rescheduled to a new time slot:</p>
             <div style="background-color: #eff6ff; border-left: 4px solid #2563eb; padding: 15px; margin: 20px 0;">
                 <p style="margin: 0; font-size: 18px;"><strong>${dateStr}</strong> at <strong>${slot}</strong></p>
             </div>
-            <p>If this new time does not work for you, you can request a reschedule using the button below.</p>
+            <p>If this new time does not work for you, you can request a reschedule using the button below or by calling us.</p>
         `;
     } else {
         content += `
             <p>We regret to inform you that we are unable to fulfill your appointment request for:</p>
             <p style="color: ${statusColor}; font-weight: bold;">${dateStr} at ${slot}</p>
-            <p>Please contact us directly at <strong>${CONTACT_PHONE}</strong> or email us at <strong>${CONTACT_EMAIL}</strong> to reschedule, and we will do our best to accommodate you.</p>
+            <p>Please contact us directly at <strong>${CONTACT_PHONE}</strong> or reply to this email, and we will gladly find an alternative time for your home visit.</p>
         `;
     }
 
-    try {
-        await resend.emails.send({
-            from: FROM_EMAIL,
-            to: patientEmail,
-            subject: `${title} - Movement Science`,
-            html: generateEmailHTML(title, content, rescheduleButton)
-        });
-        console.log(`Status update (${status}) sent to ${patientEmail}`);
-    } catch (error) {
-        console.error(`Failed to send status update (${status}):`, error);
-    }
+    const html = generateEmailHTML(title, content, rescheduleButton);
+    return await enqueueEmail({
+        to: patientEmail,
+        name: patientName,
+        subject: `${title} - Movement Science`,
+        html,
+        text: `Your appointment status: ${title} (${dateStr} at ${slot})`,
+        type: 'status_update'
+    });
 };
 
 /**
- * Send Reply to Call Request Enquiry
+ * Send Reply to Call Request Enquiry via Queue
  */
 const sendCallRequestReply = async (patientEmail, patientName, replyMessage) => {
-    if (!resend) return console.warn('Email skipped: No RESEND_API_KEY');
+    if (!patientEmail) throw new Error('Patient email is required to send call enquiry reply');
 
+    const title = 'Response to Your Consultation Request';
     const content = `
-        <p>Dear ${patientName},</p>
-        <p>Thank you for reaching out to Movement Science. We have received your enquiry and our team would like to share the following with you:</p>
+        <p>Dear ${patientName || 'Patient'},</p>
+        <p>Thank you for reaching out to Movement Science. We have reviewed your consultation request and our specialist would like to share the following with you:</p>
         
         <div style="background-color: #eff6ff; border-left: 4px solid #2563eb; padding: 15px; margin: 20px 0; border-radius: 0 6px 6px 0;">
             <p style="margin: 0; color: #1e40af; white-space: pre-wrap;">${replyMessage}</p>
         </div>
         
-        <p>If you would like to proceed with booking an appointment, you can do so directly on our website or reply to this email.</p>
-        <p>Best regards,<br>The Movement Science Team</p>
+        <p>If you would like to proceed with booking an in-home physiotherapy session, you can do so directly online or by calling us at <strong>${CONTACT_PHONE}</strong>.</p>
+        <p>Warm regards,<br>The Movement Science Team</p>
     `;
 
-    try {
-        await resend.emails.send({
-            from: FROM_EMAIL,
-            to: patientEmail,
-            subject: 'Re: Your Enquiry - Movement Science',
-            html: generateEmailHTML('Response to Your Enquiry', content, { text: 'Book Appointment', url: (process.env.URL_ORIGIN || 'http://localhost:3200') + '/checkslot' })
-        });
-        console.log(`Call request reply sent to ${patientEmail}`);
-    } catch (error) {
-        console.error('Failed to send call request reply:', error);
-        throw error;
-    }
+    const html = generateEmailHTML(title, content, { text: 'Book Home Visit', url: `${WEBSITE_URL}/checkslot` });
+    return await enqueueEmail({
+        to: patientEmail,
+        name: patientName,
+        subject: 'Re: Your Physiotherapy Consultation - Movement Science',
+        html,
+        text: `Consultation response from Movement Science: ${replyMessage}`,
+        type: 'call_reply'
+    });
 };
 
-// Send Custom Email (for Notification Center)
-const sendCustomEmail = async (recipientEmail, recipientName, subject, messageBody) => {
-    if (!resend) {
-        console.log('Email service not configured — skipping custom email');
-        return;
+/**
+ * Send Free Phone Consultation Confirmation Email
+ */
+const sendConsultationConfirmation = async (patientEmail, patientName, phone, preferredTime, area, notes) => {
+    if (!patientEmail) return null;
+    const title = 'Free Phone Consultation Request - Movement Science';
+    const content = `
+        <p>Dear ${patientName || 'Patient'},</p>
+        <p>Thank you for requesting a free 15-minute consultation with Movement Science.</p>
+        <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; margin: 15px 0; border-radius: 6px;">
+            <p style="margin: 0 0 6px 0;"><strong>Consultation Details:</strong></p>
+            <p style="margin: 0; color: #011d3b;">
+                <strong>Contact Phone:</strong> ${phone}<br>
+                ${preferredTime ? `<strong>Preferred Contact Window:</strong> ${preferredTime}<br>` : ''}
+                ${area ? `<strong>Coverage Area:</strong> ${area}<br>` : ''}
+                ${notes ? `<strong>Notes / Symptoms:</strong> ${notes}` : ''}
+            </p>
+        </div>
+        <p>Our Chartered Physiotherapy specialist will call you directly at <strong>${phone}</strong>.</p>
+        <p>If you have any urgent questions or wish to book a home visit immediately, please call us at <strong>${CONTACT_PHONE}</strong>.</p>
+        <p>Warm regards,<br>The Movement Science Team</p>
+    `;
+    const html = generateEmailHTML(title, content, { text: 'View FAQs & Pricing', url: `${WEBSITE_URL}/faq` });
+    return await enqueueEmail({
+        to: patientEmail,
+        name: patientName,
+        subject: title,
+        html,
+        text: `Dear ${patientName}, Thank you for requesting a free 15-minute consultation with Movement Science. Our specialist will call you at ${phone}.`,
+        type: 'consultation_request'
+    });
+};
+
+/**
+ * Send Custom Email (Notification Center) via Queue
+ */
+const sendCustomEmail = async (recipientEmail, recipientName, subject, messageBody, groupName = null) => {
+    if (!recipientEmail || !subject || !messageBody) {
+        throw new Error('Recipient email, subject, and message are required');
     }
 
     const content = `
@@ -279,21 +316,20 @@ const sendCustomEmail = async (recipientEmail, recipientName, subject, messageBo
         <p style="font-size:16px;line-height:1.6;color:#333;margin-top:24px;">Warm regards,<br><strong>Movement Science Team</strong></p>
     `;
 
-    try {
-        await resend.emails.send({
-            from: FROM_EMAIL,
-            to: recipientEmail,
-            subject: subject,
-            html: generateEmailHTML(subject, content, {
-                url: process.env.URL_ORIGIN || 'https://movement-science.com',
-                text: 'Visit Our Website'
-            })
-        });
-        console.log(`Custom email sent to ${recipientEmail}: ${subject}`);
-    } catch (error) {
-        console.error('Failed to send custom email:', error);
-        throw error;
-    }
+    const html = generateEmailHTML(subject, content, {
+        url: WEBSITE_URL,
+        text: 'Visit Our Website'
+    });
+
+    return await enqueueEmail({
+        to: recipientEmail,
+        name: recipientName,
+        subject,
+        html,
+        text: messageBody,
+        type: groupName ? 'group' : 'individual',
+        groupName
+    });
 };
 
 /**
@@ -319,7 +355,10 @@ module.exports = {
     sendAdminBookingAlert,
     sendStatusUpdate,
     sendCallRequestReply,
+    sendConsultationConfirmation,
     sendCustomEmail,
     generateRescheduleToken,
-    verifyRescheduleToken
+    verifyRescheduleToken,
+    retryEmail,
+    getQueueStats
 };

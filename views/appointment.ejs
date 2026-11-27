@@ -4,155 +4,526 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Add Appointment</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/aura.css">
-  <link rel="stylesheet" href="css/nav.css">
-  <link rel="stylesheet" href="css/footer.css">
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-  <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <title>Finalize Patient Details | Movement Science</title>
+  <meta name="description" content="Provide your home address and contact details to finalize your physiotherapy consultation visit.">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <!-- Font Awesome CSS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/nav.css">
+  <link rel="stylesheet" href="/css/footer.css">
 
   <style>
+    :root {
+      --ms-blue-primary: #2563eb;
+      --ms-blue-hover: #1d4ed8;
+      --ms-blue-tint: #eff6ff;
+      --ms-blue-border: #bfdbfe;
+      --ms-slate-bg: #f8fafc;
+      --ms-text-title: #0f172a;
+      --ms-text-body: #334155;
+      --ms-text-muted: #64748b;
+      --ms-border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      height: 100vh;
-      background-color: #f0f0f0;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--ms-slate-bg);
+      color: var(--ms-text-body);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
     }
 
-    .container {
-      background-color: #fff;
-      padding: 40px;
-      border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      max-width: 400px;
+    /* Soft Hero */
+    .appt-hero {
+      background: linear-gradient(180deg, #f0f7ff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--ms-border);
+      color: var(--ms-text-title);
+      padding: 42px 20px 52px;
+      text-align: center;
     }
-    h5 {
-    margin-top: 8px;
-    font-weight: 800;
-    color: rgb(1, 19, 67);
-    font-family: 'Poppins', sans-serif;
-  }
-    .container h1 {
-      margin-bottom: 30px;
+
+    .appt-hero h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ms-text-title);
+      margin-bottom: 8px;
+    }
+
+    .appt-hero p {
+      font-size: 0.98rem;
+      color: var(--ms-text-muted);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* Stepper */
+    .stepper-wrap {
+      max-width: 760px;
+      margin: -24px auto 26px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stepper-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px 20px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--ms-border);
+    }
+
+    .step-node {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ms-text-muted);
+    }
+
+    .step-node.completed {
+      color: #059669;
+    }
+
+    .step-node.active {
+      color: #1e40af;
+    }
+
+    .step-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--ms-text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .step-node.completed .step-badge {
+      background: #ecfdf5;
+      color: #059669;
+    }
+
+    .step-node.active .step-badge {
+      background: var(--ms-blue-primary);
+      color: #ffffff;
+    }
+
+    .step-divider {
+      flex: 1;
+      height: 2px;
+      background: var(--ms-border);
+      margin: 0 12px;
+    }
+
+    /* Card */
+    .appt-card-wrap {
+      max-width: 760px;
+      margin: 0 auto 64px;
+      padding: 0 16px;
+    }
+
+    .appt-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 34px 30px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--ms-border);
+    }
+
+    /* Confirmed Slot Summary Box */
+    .confirmed-slot-banner {
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .slot-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #065f46;
       font-weight: 500;
-      font-family: 'Google Sans', Arial, sans-serif;
-      font-size: 30px;
     }
 
-    .container input {
-      width: 100%;
-      padding: 10px;
-      margin-bottom: 10px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
+    .slot-detail-item strong {
+      color: #064e3b;
     }
 
-    .container button {
+    /* Inputs */
+    .form-group-custom {
+      margin-bottom: 20px;
+    }
+
+    .form-label-custom {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ms-text-body);
+      margin-bottom: 7px;
+    }
+
+    .form-label-custom i {
+      color: var(--ms-blue-primary);
+    }
+
+    .form-control-custom {
       width: 100%;
-      padding: 10px;
-      background-color: #1a73e8;
-      color: white;
+      height: 48px;
+      padding: 10px 14px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--ms-text-title);
+      background: #ffffff;
+      border: 1.5px solid var(--ms-border);
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .form-control-custom:focus {
+      outline: none;
+      border-color: var(--ms-blue-primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .form-row-2col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 576px) {
+      .form-row-2col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Guarantees Box */
+    .guarantees-box {
+      background: #f8fafc;
+      border: 1px solid var(--ms-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ms-text-muted);
+    }
+
+    .guarantee-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .guarantee-line i {
+      color: #059669;
+      font-size: 13.5px;
+    }
+
+    /* Submit Button */
+    .btn-confirm-appt {
+      width: 100%;
+      height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       border: none;
-      border-radius: 4px;
+      border-radius: 12px;
       cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+      transition: all 0.2s ease;
     }
 
-    .container button:hover {
-      background-color: #45a049;
+    .btn-confirm-appt:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
     }
 
-    label {
-      display: block;
-      margin: 15px 0 5px;
-      font-size: 14px;
-      font-weight: 500;
+    .btn-confirm-appt:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
     }
-    
-    @media (min-width: 768px) {
-      .container {
-        max-width: 600px;
+
+    /* Alert */
+    .appt-error-alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    @media (max-width: 767.98px) {
+      .appt-hero {
+        padding: 34px 16px 44px;
+      }
+
+      .appt-hero h1 {
+        font-size: 1.65rem;
+      }
+
+      .appt-card {
+        padding: 22px 16px;
+        border-radius: 16px;
       }
     }
   </style>
 </head>
 
 <body>
+  <!-- Header -->
   <%- include('header') %>
+
+  <!-- Hero -->
+  <section class="appt-hero">
+    <h1>Finalize Patient & Home Visit Details</h1>
+    <p>Please provide the visit address and contact details so our specialist can arrive prepared.</p>
+  </section>
+
+  <!-- Stepper -->
+  <div class="stepper-wrap">
+    <div class="stepper-bar">
+      <div class="step-node completed">
+        <div class="step-badge"><i class="fas fa-check fa-xs"></i></div>
+        <span>Date & Slot</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step-node completed">
+        <div class="step-badge"><i class="fas fa-check fa-xs"></i></div>
+        <span>Verified</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step-node active">
+        <div class="step-badge">3</div>
+        <span>Patient Details</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Card -->
+  <main class="appt-card-wrap">
+    <div class="appt-card">
+
+      <!-- Reserved Slot Banner -->
+      <div class="confirmed-slot-banner">
+        <div class="slot-detail-item">
+          <i class="fas fa-calendar-check"></i>
+          <span>Date: <strong id="summaryDate">Selected Date</strong></span>
+        </div>
+        <div class="slot-detail-item">
+          <i class="fas fa-clock"></i>
+          <span>Slot: <strong id="summarySlot">Selected Slot</strong></span>
+        </div>
+        <div class="slot-detail-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Area: <strong id="summaryCity">Maidenhead</strong></span>
+        </div>
+      </div>
+
+      <!-- Error Alert -->
+      <div class="appt-error-alert" id="apptAlert" role="alert">
+        <i class="fas fa-exclamation-circle mt-1"></i>
+        <span id="apptAlertMsg">Please complete all required fields.</span>
+      </div>
+
+      <form id="appointmentForm" novalidate>
+
+        <!-- Full Name and Email -->
+        <div class="form-row-2col">
+          <div class="form-group-custom">
+            <label class="form-label-custom" for="patientName">
+              <i class="fas fa-user"></i> Patient Full Name <span class="text-danger">*</span>
+            </label>
+            <input type="text" id="patientName" name="name" class="form-control-custom" placeholder="e.g. Robert Smith" required autocomplete="name">
+          </div>
+
+          <div class="form-group-custom">
+            <label class="form-label-custom" for="patientEmail">
+              <i class="fas fa-envelope"></i> Email Address <span class="text-danger">*</span>
+            </label>
+            <input type="email" id="patientEmail" name="email" class="form-control-custom" placeholder="For instant receipt & confirmation" required autocomplete="email">
+          </div>
+        </div>
+
+        <!-- Full Home Address with Postcode -->
+        <div class="form-group-custom">
+          <label class="form-label-custom" for="patientAddress">
+            <i class="fas fa-home"></i> Home Visit Address & Postcode <span class="text-danger">*</span>
+          </label>
+          <input type="text" id="patientAddress" name="address" class="form-control-custom" placeholder="e.g. 14 High Street, Maidenhead, SL6 1QJ" required autocomplete="street-address">
+          <small class="text-muted mt-1 d-block" style="font-size: 12px;">Please include flat or apartment number and full UK postcode for clinician GPS navigation.</small>
+        </div>
+
+        <!-- Guarantees & Reassurance -->
+        <div class="guarantees-box">
+          <div class="guarantee-line">
+            <i class="fas fa-shield-alt"></i>
+            <span><strong>Hospital-Standard Hygiene:</strong> Clinician arrives with PPE, sterilized equipment & treatment tools.</span>
+          </div>
+          <div class="guarantee-line">
+            <i class="fas fa-credit-card"></i>
+            <span><strong>No Prepayment Required:</strong> Session is paid after your in-home consultation is completed.</span>
+          </div>
+          <div class="guarantee-line">
+            <i class="fas fa-calendar-times"></i>
+            <span><strong>Flexible Rescheduling:</strong> Change your appointment anytime up to 24 hours prior without fees.</span>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-confirm-appt" id="confirmBtn">
+          <span id="btnText">Confirm Home Visit Appointment</span>
+          <i class="fas fa-arrow-right" id="btnIcon"></i>
+        </button>
+
+      </form>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <%- include('footer') %>
+
   <script>
-    $(document).ready(function() {
-      $('.navbar-toggler').click(function() {
-        $('#navbarNav').collapse('toggle');
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('appointmentForm');
+      const confirmBtn = document.getElementById('confirmBtn');
+      const btnText = document.getElementById('btnText');
+      const btnIcon = document.getElementById('btnIcon');
+      const alertBox = document.getElementById('apptAlert');
+      const alertMsg = document.getElementById('apptAlertMsg');
+
+      const date = sessionStorage.getItem('date') || 'Selected Date';
+      const slot = sessionStorage.getItem('slot') || 'Selected Slot';
+      const city = sessionStorage.getItem('city') || 'Maidenhead';
+
+      document.getElementById('summaryDate').textContent = date;
+      document.getElementById('summarySlot').textContent = slot;
+      document.getElementById('summaryCity').textContent = city;
+
+      function showError(msg) {
+        alertMsg.textContent = msg || 'Please verify all required fields.';
+        alertBox.style.display = 'flex';
+        alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function hideError() {
+        alertBox.style.display = 'none';
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        hideError();
+
+        const nameInput = document.getElementById('patientName');
+        const emailInput = document.getElementById('patientEmail');
+        const addressInput = document.getElementById('patientAddress');
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const address = addressInput.value.trim();
+
+        if (!name) {
+          showError('Please enter the patient full name.');
+          nameInput.focus();
+          return;
+        }
+
+        if (!email || !email.includes('@')) {
+          showError('Please enter a valid email address for confirmation notices.');
+          emailInput.focus();
+          return;
+        }
+
+        if (!address || address.length < 5) {
+          showError('Please provide the full home visit address and postcode.');
+          addressInput.focus();
+          return;
+        }
+
+        confirmBtn.disabled = true;
+        btnText.textContent = 'Finalizing Appointment...';
+        btnIcon.className = 'fas fa-spinner fa-spin';
+
+        try {
+          const res = await fetch('/add-appointment', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              name,
+              address,
+              email
+            })
+          });
+
+          const data = await res.json();
+
+          if (res.ok && (data.redirect || data.success)) {
+            sessionStorage.setItem('patientName', name);
+            sessionStorage.setItem('patientEmail', email);
+            sessionStorage.setItem('patientAddress', address);
+            window.location.href = data.redirect || '/added';
+          } else {
+            const err = data.error || (data.errors && data.errors[0] && data.errors[0].msg) || 'Failed to finalize appointment. Please try again or call us.';
+            showError(err);
+            confirmBtn.disabled = false;
+            btnText.textContent = 'Confirm Home Visit Appointment';
+            btnIcon.className = 'fas fa-arrow-right';
+          }
+        } catch (err) {
+          console.error('Finalize appointment error:', err);
+          showError('A connection error occurred. Please try again or call +44 07930167674.');
+          confirmBtn.disabled = false;
+          btnText.textContent = 'Confirm Home Visit Appointment';
+          btnIcon.className = 'fas fa-arrow-right';
+        }
       });
     });
   </script>
-  <br><br><br>
-  <div class="container"> <br><br> <br>
-    <h1>Add Appointment</h1>
-    <form id="appointmentForm">
-      <label for="city">Name:</label>
-      <input type="text" id="name" name="name" placeholder="Enter your name" required>
-      <label for="city">Address:</label>
-      <input type="text" id="address" name="address" placeholder="Enter your address" required>
-      <label for="city">Email:</label>
-      <input type="email" id="email" name="email" placeholder="Enter your email" required>
-      <button type="submit" class="btn">Submit</button>
-    </form>
-  </div> <br><br><br>
-  <script>
-    document.getElementById('appointmentForm').addEventListener('submit', function(event) {
-      event.preventDefault();
-
-      const name = document.getElementById('name').value;
-      const address = document.getElementById('address').value;
-      const email = document.getElementById('email').value;
-
-      fetch('/add-appointment', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            name,
-            address,
-            email
-          })
-        })
-        .then(response => response.json())
-        .then(data => {
-          if (data.success) {
-            alert('Appointment added successfully!');
-            // Optionally, redirect to another page or clear form fields
-          } else if (data.redirect) {
-            window.location.href = data.redirect;
-          } else if (data.error) {
-            alert(data.error);
-          } else if (data.errors) {
-            alert(data.errors.map(err => err.msg).join('\n'));
-          }
-        })
-        .catch(error => {
-          console.error('Error:', error);
-        });
-    });
-  </script>
-  <%- include('footer') %>
 </body>
-
-<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-<!-- Popper.js -->
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
-<!-- Bootstrap JS -->
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
 </html>

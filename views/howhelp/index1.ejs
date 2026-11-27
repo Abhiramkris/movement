@@ -29,11 +29,13 @@
       font-family: 'Poppins', sans-serif;
     }
 
-    .container {
+    .howhelp-cards-container {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 60px;
       padding: 55px;
+      max-width: 1300px;
+      margin: 0 auto;
     }
 
     .box {
@@ -112,9 +114,10 @@
     }
 
     @media (max-width: 767px) {
-      .container {
+      .howhelp-cards-container {
         display: block;
         width: 95%;
+        padding: 20px 10px;
       }
 
       .box {
@@ -140,13 +143,13 @@
     }
 
     @media (max-width: 1200px) {
-      .container {
+      .howhelp-cards-container {
         grid-template-columns: repeat(3, 1fr);
       }
     }
 
     @media (max-width: 1000px) {
-      .container {
+      .howhelp-cards-container {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -175,7 +178,7 @@
     </div>
     <br><br><br>
     <div class="how">
-      <div class="container">
+      <div class="howhelp-cards-container">
         <div class="box" style="background-image: url('/images/123.avif');">
           <div class="subhead3">Recovery After Hospital Stay</div>
           <div class="buttons">
@@ -462,22 +465,6 @@
           </div>
         </div>
       </div> <br> <br>
-    </div>
-    <div class="ready">
-      <div class="content">
-        <br> <br> <br>
-        <h1 class="title">Ready to recover?
-          <div class="aurora">
-            <div class="aurora__item"></div>
-            <div class="aurora__item"></div>
-            <div class="aurora__item"></div>
-            <div class="aurora__item"></div>
-          </div>
-        </h1>
-        <p class="subtitle">Call us <a href="tel:+44 07930167674">+44 07930167674</a> or <a href="/checkslot">book
-            appointment</a></p>
-        <br> <br><br>
-      </div>
     </div>
 
     <%- include('../footer') %>

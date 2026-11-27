@@ -1,310 +1,478 @@
 {
-    "recovery": {
-        "slug": "recovery",
-        "title": "Recovery After Hospital Stay",
-        "metaTitle": "Recovery After Hospital Stay | Movement Science Physiotherapy",
-        "metaDescription": "Transition smoothly from hospital to home with specialist physiotherapy support. Regain independence and strength after surgery or illness.",
-        "keywords": [
-            "physiotherapy after hospital",
-            "post-surgery recovery",
-            "rehabilitation at home",
-            "Movement Science physiotherapy"
-        ],
-        "intro": "After a hospital stay, returning home can feel overwhelming. Physiotherapy is essential for overcoming 'post-hospital syndrome'—addressing muscle weakness, fatigue, and reduced confidence to help you regain your independence quickly and safely.",
-        "image": "/images/123.avif",
-        "contentSections": [
-            {
-                "heading": "The Phased Recovery Process",
-                "body": "Your recovery follows a structured path. In the early phase (days to 1 week), we focus on pain management and gentle movement. During the healing phase (2-4 weeks), we introduce outpatient techniques to decrease stiffness. The movement phase (4-12 weeks) ramps up activity, leading to the intensive strengthening phase (12+ weeks) to restore full power."
-            },
-            {
-                "heading": "Personalised Home Assessment",
-                "body": "Our physiotherapists perform an initial assessment in your home to evaluate your strength, balance, and walking ability. We also assess your home environment for fall risks and collaborate with you to set achievable recovery goals, ensuring your path to normality is clear and supported."
-            },
-            {
-                "heading": "Nutrition, Hydration, and Rest",
-                "body": "Healing requires more than just movement. A balanced diet rich in essential nutrients and proper hydration (8+ glasses of water) are vital for fighting swelling and replenishing energy. Coupled with 7-9 hours of quality sleep, these factors form the bedrock of your body's repair process."
-            }
-        ]
-    },
-    "jointpain": {
-        "slug": "jointpain",
-        "title": "Joint and Muscular Pain",
-        "metaTitle": "Expert Joint and Muscular Pain Treatment | Movement Science",
-        "metaDescription": "Effective management and treatment for back, neck, and joint pain. Personalised physiotherapy plans to help you live pain-free.",
-        "keywords": [
-            "joint pain treatment",
-            "muscular pain relief",
-            "physiotherapy for back pain",
-            "Movement Science clinic"
-        ],
-        "intro": "Joint and muscular pain can stem from arthritis, acute injuries, or mechanical stress. Our expert physiotherapy treats the root cause, combining manual therapy with evidence-based exercises to restore comfort and mobility.",
-        "image": "https://th.bing.com/th/id/OIP.lTagr2WGP5Wh_VXPv26V3QHaE8?w=297&h=198&c=7&r=0&o=5&dpr=1.3&pid=1.7",
-        "contentSections": [
-            {
-                "heading": "Understanding the Root Cause",
-                "body": "Joint pain is often linked to osteoarthritis, bursitis, or repetitive mechanical stress, while muscular pain may arise from tension, strains, or underlying inflammatory conditions. We provide a detailed diagnosis to differentiate between acute trauma and chronic wear-and-tear."
-            },
-            {
-                "heading": "Specialised Manual Therapy",
-                "body": "We utilise advanced hands-on techniques including Soft Tissue Mobilisation (STM), Myofascial Release, and Trigger Point Therapy to release deep-seated tension. Joint mobilisation and 'Muscle Energy Techniques' (METs) are also used to lengthen shortened muscles and normalise joint mechanics."
-            },
-            {
-                "heading": "Lifestyle and Ergonomic Strategy",
-                "body": "Recovery doesn't stop at the clinic. We provide guidance on body mechanics and posture to prevent re-injury. Whether it's adjusting your workspace or modifying your daily activities, we ensure your environment supports a pain-free life."
-            }
-        ]
-    },
-    "balance": {
-        "slug": "balance",
-        "title": "Balance and Mobility",
-        "metaTitle": "Improve Balance and Mobility | Movement Science Physiotherapy",
-        "metaDescription": "Specialist physiotherapy to improve balance, prevent falls, and increase mobility in your daily life.",
-        "keywords": [
-            "balance training",
-            "mobility exercises",
-            "falls prevention",
-            "senior physiotherapy"
-        ],
-        "intro": "As we age, maintaining stability becomes vital for independence. Our balance and mobility programmes focus on neuro-recalibration and physical strengthening to keep you upright and confident in every step.",
-        "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&q=80&w=2070",
-        "contentSections": [
-            {
-                "heading": "Balance-Enhancing Techniques",
-                "body": "Our therapy includes proven exercises like Tandem Walking (heel-to-toe), Single-Leg Stands, and Weight Shifts. These techniques retrain your body's weight distribution and proprioception—your sense of where your limbs are in space—to significantly reduce fall risks."
-            },
-            {
-                "heading": "Building Core and Lower Body Strength",
-                "body": "Mobility is powered by strength. We incorporate chair squats, wall push-ups, and heel raises to fortify your 'foundation' muscles. These exercises are designed to be performed safely at home, gradually building the power needed for daily tasks like standing from a chair."
-            },
-            {
-                "heading": "Tai Chi and Aerobic Health",
-                "body": "Beyond traditional exercises, we recommend gentle movements like Tai Chi for graceful, controlled stability. Brisk walking and swimming also help improve overall endurance and circulation, which indirectly support better balance."
-            }
-        ]
-    },
-    "muscularweak": {
-        "slug": "muscularweak",
-        "title": "Muscular Weakness",
-        "metaTitle": "Treatment for Muscular Weakness | Movement Science",
-        "metaDescription": "Regain your strength and vitality. We provide specialist physiotherapy for muscle weakness and atrophy.",
-        "keywords": [
-            "muscle weakness",
-            "strengthening exercises",
-            "physiotherapy for atrophy",
-            "Movement Science"
-        ],
-        "intro": "Muscular weakness can result from aging (Sarcopenia), inactivity, or chronic illness. Our core mission is to help you reverse muscle atrophy through progressive, science-based strengthening programmes.",
-        "image": "https://www.thephysioco.com.au/wp-content/uploads/2018/06/bigstock-Portrait-Of-Physiotherapist-Do-238971859-1024x684.jpg",
-        "contentSections": [
-            {
-                "heading": "Progressive Resistance Training (PRT)",
-                "body": "PRT is the gold standard for rebuilding muscle. We use the 'overload principle'—gradually increasing weight, resistance, or intensity—to challenge your muscles as they get stronger. Our programmes follow clinical guidelines (8-12 repetitions over 1-3 sets) to ensure optimal growth without overstrain."
-            },
-            {
-                "heading": "Identifying Internal Causes",
-                "body": "Muscle weakness isn't always just about 'size.' It can be linked to neurological issues like pinched nerves, nutritional deficiencies, or even medication side effects. We look beyond the surface to ensure your treatment plan addresses the true driver of your weakness."
-            },
-            {
-                "heading": "Functional Strength for Life",
-                "body": "We don't just build muscle for the sake of it; we focus on functional strength. Our exercises mimic real-life movements, such as the power needed to climb stairs, carry groceries, or push open heavy doors, ensuring your gains translate to a better life."
-            }
-        ]
-    },
-    "sports": {
-        "slug": "sports",
-        "title": "Sports Injuries",
-        "metaTitle": "Sports Injury Physiotherapy | Movement Science",
-        "metaDescription": "Get back in the game faster. Specialist sports injury rehabilitation for athletes of all levels.",
-        "keywords": [
-            "sports injuries",
-            "rehab for athletes",
-            "sprains and strains",
-            "Movement Science"
-        ],
-        "intro": "From elite athletes to weekend warriors, sports injuries require a specialized approach. We implement structured, evidence-based rehabilitation to return you to peak performance while minimizing re-injury risk.",
-        "image": "https://th.bing.com/th/id/OIP.rzi74bdz6_ONpEjL4CIZlwHaE8?rs=1&pid=ImgDetMain",
-        "contentSections": [
-            {
-                "heading": "The 5-Stage Rehab Model",
-                "body": "Our sports rehab follows a strict progression: 1. Acute Phase (Pain/Inflammation Management using POLICE protocol), 2. Mobility Phase (Restoring full range of motion), 3. Strengthening Phase (Remodeling tissue), 4. Coordination Phase (Functional restoration), and 5. Return-to-Sport Phase (Sport-specific agility and drills)."
-            },
-            {
-                "heading": "Advanced Therapeutic Modalities",
-                "body": "We go beyond basic exercises, utilising advanced modalities like Cryotherapy (to reduce swelling), Electrical Stimulation (NMES) for muscle activation, and Proprioceptive Training (using balance boards) to ensure your joints remain stable under high-impact conditions."
-            },
-            {
-                "heading": "Performance Enhancement",
-                "body": "Our goal isn't just to fix the injury; it's to make you a better athlete. We include biomechanical analysis to identify gait or movement flaws and create custom strength and conditioning programmes that build resilience against future setbacks."
-            }
-        ]
-    },
-    "falls": {
-        "slug": "falls",
-        "title": "Falls and Accidents",
-        "metaTitle": "Falls Prevention & Accident Recovery | Movement Science",
-        "metaDescription": "Specialist support after a fall or accident. Improve your balance and rebuild your confidence.",
-        "keywords": [
-            "falls prevention",
-            "accident recovery",
-            "balance training",
-            "Movement Science"
-        ],
-        "intro": "A fall is more than just a physical event; it's a major psychological hurdle. Our expert-led recovery programmes address the trauma of falls and accidents, focusing on building physical resilience and mental confidence.",
-        "image": "/images/ref566.jpg",
-        "contentSections": [
-            {
-                "heading": "Breaking the 'Fear of Falling' Cycle",
-                "body": "The fear of falling again often leads to reduced activity, which in turn causes muscle weakness and further increases fall risk. We break this cycle through gradual exposure to movement and confidence-building exercises in the safety of your own environment."
-            },
-            {
-                "heading": "Identifying Mechanical Triggers",
-                "body": "We look at why the fall happened. Was it a vestibular (inner ear) issue, poor lighting, or a specific muscular imbalance? By identifying the root cause, we can provide targeted interventions—such as balance recalibration or home modification advice—to prevent future incidents."
-            },
-            {
-                "heading": "Safety and Reaction Training",
-                "body": "Falling is sometimes unavoidable, but injury doesn't have to be. We train patients in 'safe landing' techniques and reactive balance drills that improve your ability to quickly catch yourself if you trip, significantly lowering the risk of fractures."
-            }
-        ]
-    },
-    "confidence": {
-        "slug": "confidence",
-        "title": "Building Up Your Confidence",
-        "metaTitle": "Build Confidence in Your Movement | Movement Science",
-        "metaDescription": "Rebuild your physical and mental confidence after injury or illness. Specialist support to help you move freely.",
-        "keywords": [
-            "build confidence",
-            "mobility and mindset",
-            "physical therapy",
-            "Movement Science"
-        ],
-        "intro": "Physical recovery and mental confidence are two sides of the same coin. We believe that true healing happens when you feel safe, capable, and empowered to move through the world on your own terms.",
-        "image": "https://th.bing.com/th/id/OIP.P2ITA6RLX_bd0V7kPpy7eQHaE8?rs=1&pid=ImgDetMain",
-        "contentSections": [
-            {
-                "heading": "The Mental Side of Mobility",
-                "body": "Long-term pain or injury can create 'learned non-use' and a deep-seated hesitation to move. Our physiotherapists use encouraging, goal-oriented therapy to help you rediscover your body's capabilities, celebrating small wins that lead to big milestones."
-            },
-            {
-                "heading": "Empowered Independence",
-                "body": "Confidence grows from competence. We provide you with the tools and techniques to manage your condition independently. When you understand how to move safely and efficiently, the world feels smaller and more accessible."
-            },
-            {
-                "heading": "A Supportive Environment",
-                "body": "We create a high-trust partnership between therapist and patient. By listening to your concerns and moving at a pace that feels right for you, we ensure that every session builds not just strength, but the self-belief needed for long-term health."
-            }
-        ]
-    },
-    "swelljoints": {
-        "slug": "swelljoints",
-        "title": "Swollen Joints",
-        "metaTitle": "Treatment for Swollen & Painful Joints | Movement Science",
-        "metaDescription": "Relieve joint swelling and inflammation. Specialist physiotherapy for arthritis and acute joint issues.",
-        "keywords": [
-            "swollen joints",
-            "joint inflammation",
-            "arthritis relief",
-            "Movement Science"
-        ],
-        "intro": "Inflammation is the body's natural response to injury or arthritis, but when it becomes chronic, it limits life. We use advanced clinical modalities to reduce joint swelling and restore smooth, pain-free movement.",
-        "image": "https://th.bing.com/th/id/OIP._9ycjhVjItHE5jzu-OqD_wHaEK?rs=1&pid=ImgDetMain",
-        "contentSections": [
-            {
-                "heading": "Advanced Clinical Modalities",
-                "body": "To target deep inflammation, we utilise therapeutic technologies such as Ultrasound (which increases circulation) and TENS (for non-invasive pain relief). These are combined with Iontophoresis to help deliver anti-inflammatory benefits directly to the affected tissues."
-            },
-            {
-                "heading": "The Power of Hydrotherapy",
-                "body": "Water-based therapy is incredibly effective for swollen joints. The buoyancy of water reduces the load on your joints by up to 90%, allowing you to perform strengthening exercises that would be too painful on land, while the water pressure naturally helps reduce swelling (oedema)."
-            },
-            {
-                "heading": "Arthritis Management",
-                "body": "For those with rheumatoid or osteoarthritis, we provide long-term joint protection strategies. This includes education on pacing your activities, using ergonomic aids, and performing gentle range-of-motion exercises that keep joints lubricated without causing flare-ups."
-            }
-        ]
-    },
-    "working": {
-        "slug": "working",
-        "title": "Returning To Work",
-        "metaTitle": "Occupational Health & Return to Work | Movement Science",
-        "metaDescription": "Expert support to help you safely and effectively return to work after injury or illness.",
-        "keywords": [
-            "return to work",
-            "occupational health",
-            "work injury rehab",
-            "Movement Science"
-        ],
-        "intro": "Your job's demands are unique. Our 'Return to Work' programmes are job-specific, focusing on the ergonomics, stamina, and functional strength you need to excel in your professional environment without risking re-injury.",
-        "image": "/images/m34.jpg",
-        "contentSections": [
-            {
-                "heading": "Ergonomic Optimisation",
-                "body": "Whether you sit at a desk or operate heavy machinery, your posture matters. We provide custom ergonomic assessments to ensure your workspace is set up to support your musculoskeletal health, reducing the risk of repetitive strain and chronic fatigue."
-            },
-            {
-                "heading": "Work-Ready Functional Training",
-                "body": "We simulate real-world job tasks in a controlled environment. By practicing lifting, reaching, or sustained sitting under the guidance of a physiotherapist, you build the specific endurance required for your 9-to-5, ensuring a sustainable and successful return."
-            },
-            {
-                "heading": "Phased Re-Integration",
-                "body": "A successful return to work is often gradual. We advise on light duties and modified schedules, serving as a bridge between your recovery and full professional capacity. We work with you to communicate these needs effectively to your employer."
-            }
-        ]
-    },
-    "outdoors": {
-        "slug": "outdoors",
-        "title": "Mobility Outdoors",
-        "metaTitle": "Outdoor Mobility & confidence training | Movement Science",
-        "metaDescription": "Master uneven terrain and outdoor environments. We help you regain the confidence to enjoy the outdoors safely.",
-        "keywords": [
-            "outdoor mobility",
-            "walking on uneven ground",
-            "community access",
-            "Movement Science"
-        ],
-        "intro": "The world outside isn't a flat clinic floor. Our outdoor mobility training prepares you for the unpredictability of real-world terrain—from steep curbs and uneven pavements to grassy slopes and busy shopping centres.",
-        "image": "https://th.bing.com/th/id/OIP.k20IlBwyfn5gTkGx7tX_-wHaE8?rs=1&pid=ImgDetMaing",
-        "contentSections": [
-            {
-                "heading": "Navigating Uneven Terrain",
-                "body": "We practice techniques for safely managing 'real-world' challenges. This includes proper foot placement on slopes, strategies for crossing busy roads, and building the ankle stability needed for gravel paths or grassy parks."
-            },
-            {
-                "heading": "Adaptive Outdoor Solutions",
-                "body": "For those with more complex needs, we provide guidance on specialized outdoor mobility aids—such as all-terrain walkers or ergonomic canes. We ensure your equipment is perfectly fitted for the specific environments you want to revisit."
-            },
-            {
-                "heading": "Community Access Training",
-                "body": "Regaining your outdoor mobility is about more than just walking; it's about reconnecting with your community. Our sessions can involve visits to your local shops or favorite parks, building the confidence you need to enjoy life beyond your front door."
-            }
-        ]
-    },
-    "mobilediff": {
-        "slug": "mobilediff",
-        "title": "Mobility Difficulties At Home",
-        "metaTitle": "Improve Home Mobility | Movement Science Physiotherapy",
-        "metaDescription": "Specialist support for mobility issues at home. We help you navigate your living space safely and independently.",
-        "keywords": [
-            "home mobility",
-            "physiotherapy at home",
-            "living independently",
-            "Movement Science"
-        ],
-        "intro": "Your home should be your sanctuary, not a series of obstacles. We specialize in helping you master the specific challenges of your living space, ensuring you can move between rooms, levels, and amenities with ease.",
-        "image": "https://th.bing.com/th/id/OIP.5ff_1dErl0V_AMv7cgAr1QHaE8?rs=1&pid=ImgDetMain",
-        "contentSections": [
-            {
-                "heading": "Home Safety Modifications",
-                "body": "We conduct a thorough 'Hazard Audit' of your home, advising on essential modifications like grab bars in bathrooms, handrail placement on stairs, and identifying trip hazards like loose rugs or poor lighting that could lead to accidents."
-            },
-            {
-                "heading": "Specialised Transfer Training",
-                "body": "Independence starts with basic movements. We train you in the safest, most efficient ways to transfer—getting in and out of bed, on and off the toilet, and safely using the shower—using specialized techniques that minimize strain on your joints."
-            },
-            {
-                "heading": "Adapting Your Living Space",
-                "body": "We help you re-organize your environment to find 'the path of least resistance.' By placing frequently used items within easy reach and optimizing your furniture layout, we help you conserve energy and maximize your daily independence."
-            }
-        ]
-    }
+  "recovery": {
+    "slug": "recovery",
+    "title": "Recovery After Hospital Stay",
+    "metaTitle": "Recovery After Hospital Stay | Movement Science Physiotherapy",
+    "metaDescription": "Transition smoothly from hospital to home with specialist physiotherapy support. Regain independence and strength after surgery or illness.",
+    "keywords": [
+      "physiotherapy after hospital",
+      "post-surgery recovery",
+      "rehabilitation at home",
+      "Movement Science physiotherapy"
+    ],
+    "intro": "After a hospital stay, returning home can feel overwhelming. Physiotherapy is essential for overcoming 'post-hospital syndrome'—addressing muscle weakness, fatigue, and reduced confidence to help you regain your independence quickly and safely.",
+    "image": "/images/123.avif",
+    "contentSections": [
+      {
+        "heading": "The Phased Recovery Process",
+        "body": "Your recovery follows a structured path. In the early phase (days to 1 week), we focus on pain management and gentle movement. During the healing phase (2-4 weeks), we introduce outpatient techniques to decrease stiffness. The movement phase (4-12 weeks) ramps up activity, leading to the intensive strengthening phase (12+ weeks) to restore full power."
+      },
+      {
+        "heading": "Personalised Home Assessment",
+        "body": "Our physiotherapists perform an initial assessment in your home to evaluate your strength, balance, and walking ability. We also assess your home environment for fall risks and collaborate with you to set achievable recovery goals, ensuring your path to normality is clear and supported."
+      },
+      {
+        "heading": "Nutrition, Hydration, and Rest",
+        "body": "Healing requires more than just movement. A balanced diet rich in essential nutrients and proper hydration (8+ glasses of water) are vital for fighting swelling and replenishing energy. Coupled with 7-9 hours of quality sleep, these factors form the bedrock of your body's repair process."
+      }
+    ]
+  },
+  "jointpain": {
+    "slug": "jointpain",
+    "title": "Joint and Muscular Pain",
+    "metaTitle": "Expert Joint and Muscular Pain Treatment | Movement Science",
+    "metaDescription": "Effective management and treatment for back, neck, and joint pain. Personalised physiotherapy plans to help you live pain-free.",
+    "keywords": [
+      "joint pain treatment",
+      "muscular pain relief",
+      "physiotherapy for back pain",
+      "Movement Science clinic"
+    ],
+    "intro": "Joint and muscular pain can stem from arthritis, acute injuries, or mechanical stress. Our expert physiotherapy treats the root cause, combining manual therapy with evidence-based exercises to restore comfort and mobility.",
+    "image": "https://th.bing.com/th/id/OIP.lTagr2WGP5Wh_VXPv26V3QHaE8?w=297&h=198&c=7&r=0&o=5&dpr=1.3&pid=1.7",
+    "contentSections": [
+      {
+        "heading": "Understanding the Root Cause",
+        "body": "Joint pain is often linked to osteoarthritis, bursitis, or repetitive mechanical stress, while muscular pain may arise from tension, strains, or underlying inflammatory conditions. We provide a detailed diagnosis to differentiate between acute trauma and chronic wear-and-tear."
+      },
+      {
+        "heading": "Specialised Manual Therapy",
+        "body": "We utilise advanced hands-on techniques including Soft Tissue Mobilisation (STM), Myofascial Release, and Trigger Point Therapy to release deep-seated tension. Joint mobilisation and 'Muscle Energy Techniques' (METs) are also used to lengthen shortened muscles and normalise joint mechanics."
+      },
+      {
+        "heading": "Lifestyle and Ergonomic Strategy",
+        "body": "Recovery doesn't stop at the clinic. We provide guidance on body mechanics and posture to prevent re-injury. Whether it's adjusting your workspace or modifying your daily activities, we ensure your environment supports a pain-free life."
+      }
+    ]
+  },
+  "balance": {
+    "slug": "balance",
+    "title": "Balance and Mobility",
+    "metaTitle": "Improve Balance and Mobility | Movement Science Physiotherapy",
+    "metaDescription": "Specialist physiotherapy to improve balance, prevent falls, and increase mobility in your daily life.",
+    "keywords": [
+      "balance training",
+      "mobility exercises",
+      "falls prevention",
+      "senior physiotherapy"
+    ],
+    "intro": "As we age, maintaining stability becomes vital for independence. Our balance and mobility programmes focus on neuro-recalibration and physical strengthening to keep you upright and confident in every step.",
+    "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&q=80&w=2070",
+    "contentSections": [
+      {
+        "heading": "Balance-Enhancing Techniques",
+        "body": "Our therapy includes proven exercises like Tandem Walking (heel-to-toe), Single-Leg Stands, and Weight Shifts. These techniques retrain your body's weight distribution and proprioception—your sense of where your limbs are in space—to significantly reduce fall risks."
+      },
+      {
+        "heading": "Building Core and Lower Body Strength",
+        "body": "Mobility is powered by strength. We incorporate chair squats, wall push-ups, and heel raises to fortify your 'foundation' muscles. These exercises are designed to be performed safely at home, gradually building the power needed for daily tasks like standing from a chair."
+      },
+      {
+        "heading": "Tai Chi and Aerobic Health",
+        "body": "Beyond traditional exercises, we recommend gentle movements like Tai Chi for graceful, controlled stability. Brisk walking and swimming also help improve overall endurance and circulation, which indirectly support better balance."
+      }
+    ]
+  },
+  "muscularweak": {
+    "slug": "muscularweak",
+    "title": "Muscular Weakness",
+    "metaTitle": "Treatment for Muscular Weakness | Movement Science",
+    "metaDescription": "Regain your strength and vitality. We provide specialist physiotherapy for muscle weakness and atrophy.",
+    "keywords": [
+      "muscle weakness",
+      "strengthening exercises",
+      "physiotherapy for atrophy",
+      "Movement Science"
+    ],
+    "intro": "Muscular weakness can result from aging (Sarcopenia), inactivity, or chronic illness. Our core mission is to help you reverse muscle atrophy through progressive, science-based strengthening programmes.",
+    "image": "https://www.thephysioco.com.au/wp-content/uploads/2018/06/bigstock-Portrait-Of-Physiotherapist-Do-238971859-1024x684.jpg",
+    "contentSections": [
+      {
+        "heading": "Progressive Resistance Training (PRT)",
+        "body": "PRT is the gold standard for rebuilding muscle. We use the 'overload principle'—gradually increasing weight, resistance, or intensity—to challenge your muscles as they get stronger. Our programmes follow clinical guidelines (8-12 repetitions over 1-3 sets) to ensure optimal growth without overstrain."
+      },
+      {
+        "heading": "Identifying Internal Causes",
+        "body": "Muscle weakness isn't always just about 'size.' It can be linked to neurological issues like pinched nerves, nutritional deficiencies, or even medication side effects. We look beyond the surface to ensure your treatment plan addresses the true driver of your weakness."
+      },
+      {
+        "heading": "Functional Strength for Life",
+        "body": "We don't just build muscle for the sake of it; we focus on functional strength. Our exercises mimic real-life movements, such as the power needed to climb stairs, carry groceries, or push open heavy doors, ensuring your gains translate to a better life."
+      }
+    ]
+  },
+  "sports": {
+    "slug": "sports",
+    "title": "Sports Injuries",
+    "metaTitle": "Sports Injury Physiotherapy | Movement Science",
+    "metaDescription": "Get back in the game faster. Specialist sports injury rehabilitation for athletes of all levels.",
+    "keywords": [
+      "sports injuries",
+      "rehab for athletes",
+      "sprains and strains",
+      "Movement Science"
+    ],
+    "intro": "From elite athletes to weekend warriors, sports injuries require a specialized approach. We implement structured, evidence-based rehabilitation to return you to peak performance while minimizing re-injury risk.",
+    "image": "https://th.bing.com/th/id/OIP.rzi74bdz6_ONpEjL4CIZlwHaE8?rs=1&pid=ImgDetMain",
+    "contentSections": [
+      {
+        "heading": "The 5-Stage Rehab Model",
+        "body": "Our sports rehab follows a strict progression: 1. Acute Phase (Pain/Inflammation Management using POLICE protocol), 2. Mobility Phase (Restoring full range of motion), 3. Strengthening Phase (Remodeling tissue), 4. Coordination Phase (Functional restoration), and 5. Return-to-Sport Phase (Sport-specific agility and drills)."
+      },
+      {
+        "heading": "Advanced Therapeutic Modalities",
+        "body": "We go beyond basic exercises, utilising advanced modalities like Cryotherapy (to reduce swelling), Electrical Stimulation (NMES) for muscle activation, and Proprioceptive Training (using balance boards) to ensure your joints remain stable under high-impact conditions."
+      },
+      {
+        "heading": "Performance Enhancement",
+        "body": "Our goal isn't just to fix the injury; it's to make you a better athlete. We include biomechanical analysis to identify gait or movement flaws and create custom strength and conditioning programmes that build resilience against future setbacks."
+      }
+    ]
+  },
+  "falls": {
+    "slug": "falls",
+    "title": "Falls and Accidents",
+    "metaTitle": "Falls Prevention & Accident Recovery | Movement Science",
+    "metaDescription": "Specialist support after a fall or accident. Improve your balance and rebuild your confidence.",
+    "keywords": [
+      "falls prevention",
+      "accident recovery",
+      "balance training",
+      "Movement Science"
+    ],
+    "intro": "A fall is more than just a physical event; it's a major psychological hurdle. Our expert-led recovery programmes address the trauma of falls and accidents, focusing on building physical resilience and mental confidence.",
+    "image": "/images/ref566.jpg",
+    "contentSections": [
+      {
+        "heading": "Breaking the 'Fear of Falling' Cycle",
+        "body": "The fear of falling again often leads to reduced activity, which in turn causes muscle weakness and further increases fall risk. We break this cycle through gradual exposure to movement and confidence-building exercises in the safety of your own environment."
+      },
+      {
+        "heading": "Identifying Mechanical Triggers",
+        "body": "We look at why the fall happened. Was it a vestibular (inner ear) issue, poor lighting, or a specific muscular imbalance? By identifying the root cause, we can provide targeted interventions—such as balance recalibration or home modification advice—to prevent future incidents."
+      },
+      {
+        "heading": "Safety and Reaction Training",
+        "body": "Falling is sometimes unavoidable, but injury doesn't have to be. We train patients in 'safe landing' techniques and reactive balance drills that improve your ability to quickly catch yourself if you trip, significantly lowering the risk of fractures."
+      }
+    ]
+  },
+  "confidence": {
+    "slug": "confidence",
+    "title": "Building Up Your Confidence",
+    "metaTitle": "Build Confidence in Your Movement | Movement Science",
+    "metaDescription": "Rebuild your physical and mental confidence after injury or illness. Specialist support to help you move freely.",
+    "keywords": [
+      "build confidence",
+      "mobility and mindset",
+      "physical therapy",
+      "Movement Science"
+    ],
+    "intro": "Physical recovery and mental confidence are two sides of the same coin. We believe that true healing happens when you feel safe, capable, and empowered to move through the world on your own terms.",
+    "image": "https://th.bing.com/th/id/OIP.P2ITA6RLX_bd0V7kPpy7eQHaE8?rs=1&pid=ImgDetMain",
+    "contentSections": [
+      {
+        "heading": "The Mental Side of Mobility",
+        "body": "Long-term pain or injury can create 'learned non-use' and a deep-seated hesitation to move. Our physiotherapists use encouraging, goal-oriented therapy to help you rediscover your body's capabilities, celebrating small wins that lead to big milestones."
+      },
+      {
+        "heading": "Empowered Independence",
+        "body": "Confidence grows from competence. We provide you with the tools and techniques to manage your condition independently. When you understand how to move safely and efficiently, the world feels smaller and more accessible."
+      },
+      {
+        "heading": "A Supportive Environment",
+        "body": "We create a high-trust partnership between therapist and patient. By listening to your concerns and moving at a pace that feels right for you, we ensure that every session builds not just strength, but the self-belief needed for long-term health."
+      }
+    ]
+  },
+  "swelljoints": {
+    "slug": "swelljoints",
+    "title": "Swollen Joints",
+    "metaTitle": "Treatment for Swollen & Painful Joints | Movement Science",
+    "metaDescription": "Relieve joint swelling and inflammation. Specialist physiotherapy for arthritis and acute joint issues.",
+    "keywords": [
+      "swollen joints",
+      "joint inflammation",
+      "arthritis relief",
+      "Movement Science"
+    ],
+    "intro": "Inflammation is the body's natural response to injury or arthritis, but when it becomes chronic, it limits life. We use advanced clinical modalities to reduce joint swelling and restore smooth, pain-free movement.",
+    "image": "https://th.bing.com/th/id/OIP._9ycjhVjItHE5jzu-OqD_wHaEK?rs=1&pid=ImgDetMain",
+    "contentSections": [
+      {
+        "heading": "Advanced Clinical Modalities",
+        "body": "To target deep inflammation, we utilise therapeutic technologies such as Ultrasound (which increases circulation) and TENS (for non-invasive pain relief). These are combined with Iontophoresis to help deliver anti-inflammatory benefits directly to the affected tissues."
+      },
+      {
+        "heading": "The Power of Hydrotherapy",
+        "body": "Water-based therapy is incredibly effective for swollen joints. The buoyancy of water reduces the load on your joints by up to 90%, allowing you to perform strengthening exercises that would be too painful on land, while the water pressure naturally helps reduce swelling (oedema)."
+      },
+      {
+        "heading": "Arthritis Management",
+        "body": "For those with rheumatoid or osteoarthritis, we provide long-term joint protection strategies. This includes education on pacing your activities, using ergonomic aids, and performing gentle range-of-motion exercises that keep joints lubricated without causing flare-ups."
+      }
+    ]
+  },
+  "working": {
+    "slug": "working",
+    "title": "Returning To Work",
+    "metaTitle": "Occupational Health & Return to Work | Movement Science",
+    "metaDescription": "Expert support to help you safely and effectively return to work after injury or illness.",
+    "keywords": [
+      "return to work",
+      "occupational health",
+      "work injury rehab",
+      "Movement Science"
+    ],
+    "intro": "Your job's demands are unique. Our 'Return to Work' programmes are job-specific, focusing on the ergonomics, stamina, and functional strength you need to excel in your professional environment without risking re-injury.",
+    "image": "/images/m34.jpg",
+    "contentSections": [
+      {
+        "heading": "Ergonomic Optimisation",
+        "body": "Whether you sit at a desk or operate heavy machinery, your posture matters. We provide custom ergonomic assessments to ensure your workspace is set up to support your musculoskeletal health, reducing the risk of repetitive strain and chronic fatigue."
+      },
+      {
+        "heading": "Work-Ready Functional Training",
+        "body": "We simulate real-world job tasks in a controlled environment. By practicing lifting, reaching, or sustained sitting under the guidance of a physiotherapist, you build the specific endurance required for your 9-to-5, ensuring a sustainable and successful return."
+      },
+      {
+        "heading": "Phased Re-Integration",
+        "body": "A successful return to work is often gradual. We advise on light duties and modified schedules, serving as a bridge between your recovery and full professional capacity. We work with you to communicate these needs effectively to your employer."
+      }
+    ]
+  },
+  "outdoors": {
+    "slug": "outdoors",
+    "title": "Mobility Outdoors",
+    "metaTitle": "Outdoor Mobility & confidence training | Movement Science",
+    "metaDescription": "Master uneven terrain and outdoor environments. We help you regain the confidence to enjoy the outdoors safely.",
+    "keywords": [
+      "outdoor mobility",
+      "walking on uneven ground",
+      "community access",
+      "Movement Science"
+    ],
+    "intro": "The world outside isn't a flat clinic floor. Our outdoor mobility training prepares you for the unpredictability of real-world terrain—from steep curbs and uneven pavements to grassy slopes and busy shopping centres.",
+    "image": "https://th.bing.com/th/id/OIP.k20IlBwyfn5gTkGx7tX_-wHaE8?rs=1&pid=ImgDetMaing",
+    "contentSections": [
+      {
+        "heading": "Navigating Uneven Terrain",
+        "body": "We practice techniques for safely managing 'real-world' challenges. This includes proper foot placement on slopes, strategies for crossing busy roads, and building the ankle stability needed for gravel paths or grassy parks."
+      },
+      {
+        "heading": "Adaptive Outdoor Solutions",
+        "body": "For those with more complex needs, we provide guidance on specialized outdoor mobility aids—such as all-terrain walkers or ergonomic canes. We ensure your equipment is perfectly fitted for the specific environments you want to revisit."
+      },
+      {
+        "heading": "Community Access Training",
+        "body": "Regaining your outdoor mobility is about more than just walking; it's about reconnecting with your community. Our sessions can involve visits to your local shops or favorite parks, building the confidence you need to enjoy life beyond your front door."
+      }
+    ]
+  },
+  "mobilediff": {
+    "slug": "mobilediff",
+    "title": "Mobility Difficulties At Home",
+    "metaTitle": "Improve Home Mobility | Movement Science Physiotherapy",
+    "metaDescription": "Specialist support for mobility issues at home. We help you navigate your living space safely and independently.",
+    "keywords": [
+      "home mobility",
+      "physiotherapy at home",
+      "living independently",
+      "Movement Science"
+    ],
+    "intro": "Your home should be your sanctuary, not a series of obstacles. We specialize in helping you master the specific challenges of your living space, ensuring you can move between rooms, levels, and amenities with ease.",
+    "image": "https://th.bing.com/th/id/OIP.5ff_1dErl0V_AMv7cgAr1QHaE8?rs=1&pid=ImgDetMain",
+    "contentSections": [
+      {
+        "heading": "Home Safety Modifications",
+        "body": "We conduct a thorough 'Hazard Audit' of your home, advising on essential modifications like grab bars in bathrooms, handrail placement on stairs, and identifying trip hazards like loose rugs or poor lighting that could lead to accidents."
+      },
+      {
+        "heading": "Specialised Transfer Training",
+        "body": "Independence starts with basic movements. We train you in the safest, most efficient ways to transfer—getting in and out of bed, on and off the toilet, and safely using the shower—using specialized techniques that minimize strain on your joints."
+      },
+      {
+        "heading": "Adapting Your Living Space",
+        "body": "We help you re-organize your environment to find 'the path of least resistance.' By placing frequently used items within easy reach and optimizing your furniture layout, we help you conserve energy and maximize your daily independence."
+      }
+    ]
+  },
+  "head-neck": {
+    "slug": "head-neck",
+    "title": "Head & Neck Rehabilitation",
+    "metaTitle": "Head & Neck Physiotherapy at Home | Movement Science",
+    "metaDescription": "Specialised home physiotherapy for cervical disc pain, chronic tension headaches, migraines, whiplash, and TMJ dysfunction in Berkshire.",
+    "keywords": [
+      "head and neck physiotherapy",
+      "cervical spine rehab",
+      "migraine physiotherapy Berkshire",
+      "TMJ treatment home visit"
+    ],
+    "intro": "Chronic headaches, neck stiffness, and TMJ disorders often stem from cervical spine misalignment, muscular spasm, or poor ergonomics. Our evidence-based physiotherapy brings hands-on relief and postural restoration directly to your home.",
+    "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80",
+    "contentSections": [
+      {
+        "heading": "In-Depth Cervical Assessment",
+        "body": "We conduct meticulous tests evaluating cervical range of motion, neural tension (upper limb tension tests), segmental facet joint mobility, and suboccipital tension to isolate the primary pain generator."
+      },
+      {
+        "heading": "Hands-On Soft Tissue & Joint Mobilisation",
+        "body": "Techniques include gentle cervical traction, Maitland joint mobilisations, myofascial trigger point release, and craniomandibular manual therapy to alleviate compression and restore neural glide."
+      },
+      {
+        "heading": "Postural & Deep Neck Flexor Retraining",
+        "body": "We prescribe targeted deep cervical flexor endurance training, ergonomic workstation modifications, and stress-reduction strategies to ensure sustainable, long-term pain relief."
+      }
+    ]
+  },
+  "shoulders-arms": {
+    "slug": "shoulders-arms",
+    "title": "Shoulders & Arms Rehabilitation",
+    "metaTitle": "Shoulder & Arm Physiotherapy at Home | Movement Science",
+    "metaDescription": "Expert home care for frozen shoulder, rotator cuff tears, impingement, tennis elbow, and carpal tunnel syndrome in Maidenhead, Windsor & Reading.",
+    "keywords": [
+      "shoulder physiotherapy home visit",
+      "rotator cuff rehab Berkshire",
+      "frozen shoulder treatment",
+      "tennis elbow physiotherapy"
+    ],
+    "intro": "The shoulder complex requires a delicate balance of mobility and stability. Whether you are dealing with adhesive capsulitis, rotator cuff tendinopathy, or nerve impingement, we restore pain-free arm function in your home.",
+    "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80",
+    "contentSections": [
+      {
+        "heading": "Rotator Cuff & Scapulohumeral Rhythm",
+        "body": "We evaluate the full kinematic chain—from thoracic extension and scapular dyskinesis to rotator cuff tendon integrity—identifying compensatory movement patterns."
+      },
+      {
+        "heading": "Targeted Manual & Mobilisation Techniques",
+        "body": "Includes capsular stretches, glenohumeral mobilisations, soft tissue release for the pecs, lats, and biceps, and neural mobilization for radial and median nerves."
+      },
+      {
+        "heading": "Progressive Strengthening Protocol",
+        "body": "Custom resistance band and isometric protocols build eccentric strength, dynamic overhead control, and functional independence for daily living and sports."
+      }
+    ]
+  },
+  "spine-core": {
+    "slug": "spine-core",
+    "title": "Spine & Core Rehabilitation",
+    "metaTitle": "Spine & Back Physiotherapy at Home | Movement Science",
+    "metaDescription": "Comprehensive treatment for lower back pain, sciatica, herniated discs, spinal stenosis, and postural alignment across Berkshire.",
+    "keywords": [
+      "back pain physiotherapy home",
+      "sciatica treatment Berkshire",
+      "disc herniation rehab",
+      "spine mobilization Maidenhead"
+    ],
+    "intro": "Back pain and sciatica can severely restrict mobility and quality of life. Our specialist physiotherapist visits your home to decompress irritated nerves, release spinal spasm, and rebuild core resilience.",
+    "image": "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80",
+    "contentSections": [
+      {
+        "heading": "Differential Spinal & Neurological Diagnosis",
+        "body": "We perform straight leg raise, slump testing, dermatomal/myotomal neuro checks, and lumbar segmental palpation to distinguish discogenic sciatica from SI joint dysfunction."
+      },
+      {
+        "heading": "Nerve Decompression & Manual Release",
+        "body": "Utilising gentle lumbar traction, McKenzie directional preference methods, quadratus lumborum trigger point release, and sciatic nerve flossing to reduce radiating nerve pain."
+      },
+      {
+        "heading": "Lumbar Stabilization & Functional Core Retraining",
+        "body": "We retrain the transverse abdominis, multifidus, and pelvic floor with progressive, spine-sparing core protocols designed to protect your back permanently."
+      }
+    ]
+  },
+  "hip-pelvis": {
+    "slug": "hip-pelvis",
+    "title": "Hip & Pelvis Rehabilitation",
+    "metaTitle": "Hip & Pelvic Physiotherapy at Home | Movement Science",
+    "metaDescription": "Personalised home rehabilitation for hip bursitis, labral tears, SI joint dysfunction, and post-operative hip replacement in Berkshire.",
+    "keywords": [
+      "hip replacement rehab at home",
+      "trochanteric bursitis physiotherapy",
+      "SI joint pain treatment",
+      "hip physiotherapy Maidenhead"
+    ],
+    "intro": "Hip and pelvic dysfunction affect walking, sitting, and basic daily tasks. We bring advanced hands-on mobilisations and strength programs directly to your living room for rapid recovery.",
+    "image": "https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&w=800&q=80",
+    "contentSections": [
+      {
+        "heading": "Biomechanical Assessment of the Pelvic Ring",
+        "body": "We examine hip capsular range of motion, FADIR/FABER provocative tests, pelvic tilt, and gluteal activation patterns to uncover the true root of groin or lateral hip pain."
+      },
+      {
+        "heading": "Specialised Joint Mobilisation & Myofascial Release",
+        "body": "Hands-on distraction techniques, piriformis and iliopsoas release, and sacroiliac joint re-alignment to relieve impingement and chronic soreness."
+      },
+      {
+        "heading": "Gait Retraining & Gluteal Strengthening",
+        "body": "Targeted gluteus medius/maximus progressive loading, balance work, and functional movement drills to restore confident, pain-free walking."
+      }
+    ]
+  },
+  "knee-mobility": {
+    "slug": "knee-mobility",
+    "title": "Knee Joint Rehabilitation",
+    "metaTitle": "Knee Physiotherapy & Post-Surgery Rehab | Movement Science",
+    "metaDescription": "Home physiotherapy for ACL/MCL injuries, meniscus tears, knee osteoarthritis, and total knee replacement across Maidenhead, Windsor & Reading.",
+    "keywords": [
+      "knee replacement physiotherapy home",
+      "ACL recovery Berkshire",
+      "meniscus tear physiotherapy",
+      "knee osteoarthritis treatment"
+    ],
+    "intro": "Whether recovering from a total knee replacement, meniscus repair, or managing chronic osteoarthritis, our dedicated home physiotherapy restores full range of motion and weight-bearing confidence.",
+    "image": "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=800&q=80",
+    "contentSections": [
+      {
+        "heading": "Joint Range & Patellofemoral Tracking Assessment",
+        "body": "We assess active/passive knee flexion and extension degrees, patellar glide, collateral ligament stability, and quadriceps inhibition post-injury or surgery."
+      },
+      {
+        "heading": "Swelling Reduction & Joint Mobilisation",
+        "body": "Effusion management via lymphatic drainage, patellar mobilisations, soft tissue release of the hamstrings and calves, and gentle tibiofemoral gliding."
+      },
+      {
+        "heading": "Quadriceps Reactivation & Functional Closed-Chain Loading",
+        "body": "Progressive closed-kinetic chain exercises, sit-to-stand retraining, balance board stability, and stair negotiation practice in your home."
+      }
+    ]
+  },
+  "ankles-feet": {
+    "slug": "ankles-feet",
+    "title": "Ankles & Feet Restoration",
+    "metaTitle": "Ankle & Foot Physiotherapy at Home | Movement Science",
+    "metaDescription": "Expert home physiotherapy for plantar fasciitis, Achilles tendinopathy, recurrent ankle sprains, and balance rehabilitation in Berkshire.",
+    "keywords": [
+      "plantar fasciitis treatment home",
+      "Achilles tendon physiotherapy",
+      "sprained ankle rehab",
+      "foot physiotherapy Berkshire"
+    ],
+    "intro": "Foot and ankle stability forms the foundation of every step you take. We treat plantar fasciitis, Achilles tendinitis, and chronic ankle instability directly in your home environment.",
+    "image": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80",
+    "contentSections": [
+      {
+        "heading": "Gait & Foot Kinematics Evaluation",
+        "body": "We analyze weight distribution, talocrural and subtalar mobility, arch integrity, Windlass mechanism, and calf muscle compliance."
+      },
+      {
+        "heading": "Fascial Release & Ankle Joint Mobilisation",
+        "body": "Deep transverse friction, plantar fascia dry mobilisation, talus posterior glide to restore dorsiflexion, and Achilles tendon eccentric loading protocols."
+      },
+      {
+        "heading": "Proprioception & Balance Re-Education",
+        "body": "Single-leg balance drills, dynamic calf strength progression, and footwear recommendations to prevent recurrent sprains and eliminate morning heel pain."
+      }
+    ]
+  }
 }

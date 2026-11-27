@@ -1,0 +1,99 @@
+/* nav.css */
+
+.navbar {
+  position: fixed !important;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 2000; /* High z-index to stay on top */
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+  padding: 12px 0;
+  transition: all 0.3s ease;
+}
+
+.navbar-brand-container {
+  gap: 12px;
+}
+
+.navbar-brand img {
+  height: 45px !important;
+  width: auto;
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover img {
+  transform: scale(1.05);
+}
+
+.nav-link {
+  color: rgb(1, 19, 67) !important;
+  font-weight: 500;
+  padding: 8px 16px !important;
+  transition: all 0.3s;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+}
+
+.nav-link:hover {
+  color: #1d1acb !important;
+}
+
+.nav-link.active {
+  color: #1d1acb !important;
+  font-weight: 700;
+}
+
+/* Free Consultation Button styling */
+.free-consultation .nav-link {
+  background: linear-gradient(135deg, #1d1acb, #008CBA) !important;
+  color: #ffffff !important;
+  border-radius: 8px;
+  padding: 10px 24px !important;
+  margin-left: 10px;
+  box-shadow: 0 4px 12px rgba(29, 26, 203, 0.3);
+  font-weight: 600;
+}
+
+.free-consultation .nav-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(29, 26, 203, 0.4);
+  background: linear-gradient(135deg, #1512a3, #00769d) !important;
+}
+
+/* Mobile Toggler */
+.navbar-toggler {
+  border: none;
+  padding: 8px;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: white;
+    margin-top: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+  
+  .free-consultation .nav-link {
+    display: inline-block;
+    margin-left: 0;
+    margin-top: 10px;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .brand-text h5 {
+    font-size: 1rem !important;
+  }
+}
+
+  

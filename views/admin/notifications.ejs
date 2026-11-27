@@ -64,45 +64,8 @@
         </button>
     </div>
 
-    <!-- Sidebar -->
-    <aside id="sidebar"
-        class="bg-[#011d3b] text-white w-64 flex-shrink-0 fixed md:static inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition duration-200 ease-in-out z-50 flex flex-col shadow-2xl md:shadow-none">
-        <div class="p-5 border-b border-white/10 hidden md:block">
-            <h1 class="text-xl font-bold tracking-tight">Movement Science</h1>
-            <p class="text-xs text-gray-400 mt-1">Admin Panel</p>
-        </div>
-        <div class="md:hidden flex justify-end p-4 border-b border-white/10">
-            <button id="close-sidebar-btn" class="p-2 text-gray-300 hover:text-white transition">
-                <i class="fas fa-times text-xl"></i>
-            </button>
-        </div>
-
-        <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
-            <a href="/admin/dashboard"
-                class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white font-medium transition">
-                <i class="fas fa-calendar-day w-5 text-center"></i> Dashboard
-            </a>
-            <a href="/admin/call"
-                class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white font-medium transition">
-                <i class="fas fa-phone-alt w-5 text-center"></i> Call Requests
-            </a>
-            <a href="/admin/patients"
-                class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white font-medium transition">
-                <i class="fas fa-user-injured w-5 text-center"></i> Patient Center
-            </a>
-            <a href="/admin/notifications"
-                class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-medium transition shadow-sm">
-                <i class="fas fa-bell w-5 text-center"></i> Notification Center
-            </a>
-        </nav>
-
-        <div class="p-4 border-t border-white/10">
-            <a href="/admin/logout"
-                class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white rounded-xl font-medium transition duration-200">
-                <i class="fas fa-sign-out-alt"></i> Logout
-            </a>
-        </div>
-    </aside>
+    <!-- Constant Unified Sidebar Navigation -->
+    <%- include('partials/sidebar', { activePage: 'notifications', isDashboard: false }) %>
 
     <!-- Main Content -->
     <main class="flex-1 flex flex-col h-screen overflow-hidden bg-gray-50 relative z-0">
@@ -132,6 +95,11 @@
                     class="tab-btn px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium text-gray-500 transition"
                     data-tab="history">
                     <i class="fas fa-history mr-1"></i> History (<%= log.length %>)
+                </button>
+                <button
+                    class="tab-btn px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium text-gray-500 transition"
+                    data-tab="queue">
+                    <i class="fas fa-tasks mr-1"></i> Email Queue (<%= typeof queueStats !== 'undefined' ? queueStats.summary.total : 0 %>)
                 </button>
             </div>
 
@@ -368,6 +336,180 @@
                                         <% }); } %>
                             </tbody>
                         </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: Email Queue & Delivery Studio -->
+            <div id="tab-queue" class="tab-content">
+                <div class="space-y-6">
+                    <!-- Queue Status Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                        <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm">
+                                <%= typeof queueStats !== 'undefined' ? queueStats.summary.total : 0 %>
+                            </span>
+                            <div>
+                                <span class="text-xs text-gray-400 font-medium block">Total Queue</span>
+                                <strong class="text-sm text-gray-800">All Messages</strong>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm">
+                                <%= typeof queueStats !== 'undefined' ? queueStats.summary.pending : 0 %>
+                            </span>
+                            <div>
+                                <span class="text-xs text-amber-500 font-medium block">Pending</span>
+                                <strong class="text-sm text-gray-800">Waiting/Retry</strong>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm">
+                                <%= typeof queueStats !== 'undefined' ? queueStats.summary.processing : 0 %>
+                            </span>
+                            <div>
+                                <span class="text-xs text-blue-500 font-medium block">Processing</span>
+                                <strong class="text-sm text-gray-800">In Dispatch</strong>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm">
+                                <%= typeof queueStats !== 'undefined' ? queueStats.summary.sent : 0 %>
+                            </span>
+                            <div>
+                                <span class="text-xs text-emerald-500 font-medium block">Delivered</span>
+                                <strong class="text-sm text-gray-800">Confirmed Sent</strong>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex items-center gap-3 col-span-2 sm:col-span-1">
+                            <span class="w-10 h-10 rounded-lg bg-red-50 text-red-600 flex items-center justify-center font-bold text-sm">
+                                <%= typeof queueStats !== 'undefined' ? queueStats.summary.failed : 0 %>
+                            </span>
+                            <div>
+                                <span class="text-xs text-red-500 font-medium block">Failed</span>
+                                <strong class="text-sm text-gray-800">Needs Attention</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instant Test Email Trigger Box -->
+                    <div class="bg-white rounded-2xl border border-gray-100 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm flex items-center gap-2">
+                                <i class="fas fa-paper-plane text-blue-600"></i> Instant Email Connectivity Test
+                            </h4>
+                            <p class="text-xs text-gray-500 mt-1">
+                                Send a live test appointment confirmation through the background queue to verify delivery.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <input type="email" id="test-email-input" value="kabhiram67@gmail.com" placeholder="Recipient email"
+                                class="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100 w-64">
+                            <button onclick="triggerTestEmail()" id="btn-send-test"
+                                class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+                                <i class="fas fa-paper-plane"></i> Send Test Email
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Queue Table -->
+                    <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden flex flex-col">
+                        <div class="p-4 border-b border-gray-50 flex items-center justify-between">
+                            <h4 class="font-bold text-gray-800 text-sm">Live Email Queue Roster</h4>
+                            <button onclick="window.location.reload()" class="text-xs text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-1">
+                                <i class="fas fa-sync-alt"></i> Refresh Queue
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-50 text-xs font-semibold text-gray-500 uppercase">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left">ID</th>
+                                        <th class="px-4 py-3 text-left">Recipient</th>
+                                        <th class="px-4 py-3 text-left">Subject & Type</th>
+                                        <th class="px-4 py-3 text-left">Attempts</th>
+                                        <th class="px-4 py-3 text-left">Status</th>
+                                        <th class="px-4 py-3 text-left">Created / Error</th>
+                                        <th class="px-4 py-3 text-right">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-50">
+                                    <% if (typeof queueStats === 'undefined' || !queueStats.items || queueStats.items.length === 0) { %>
+                                        <tr>
+                                            <td colspan="7" class="px-4 py-12 text-center text-gray-400">
+                                                <i class="fas fa-tasks text-3xl mb-2"></i>
+                                                <p>Queue is empty. All messages processed.</p>
+                                            </td>
+                                        </tr>
+                                    <% } else { queueStats.items.forEach(q => { %>
+                                        <tr class="hover:bg-gray-50 transition">
+                                            <td class="px-4 py-3 text-xs font-mono text-gray-500">
+                                                #<%= q.id %>
+                                            </td>
+                                            <td class="px-4 py-3">
+                                                <div class="font-medium text-gray-800"><%= q.recipient_name || q.recipient_email %></div>
+                                                <div class="text-xs text-gray-400"><%= q.recipient_email %></div>
+                                            </td>
+                                            <td class="px-4 py-3 max-w-[220px]">
+                                                <div class="text-gray-800 truncate font-medium"><%= q.subject %></div>
+                                                <span class="inline-block px-1.5 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider bg-gray-100 text-gray-600 mt-0.5">
+                                                    <%= q.email_type %>
+                                                </span>
+                                            </td>
+                                            <td class="px-4 py-3 text-xs text-gray-600">
+                                                <%= q.attempts %> / <%= q.max_attempts %>
+                                            </td>
+                                            <td class="px-4 py-3">
+                                                <% if (q.status === 'sent') { %>
+                                                    <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700">
+                                                        <i class="fas fa-check-circle text-[10px] mr-1"></i> Sent
+                                                    </span>
+                                                <% } else if (q.status === 'pending') { %>
+                                                    <span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-50 text-amber-700">
+                                                        <i class="fas fa-clock text-[10px] mr-1"></i> Queued
+                                                    </span>
+                                                <% } else if (q.status === 'processing') { %>
+                                                    <span class="px-2 py-0.5 rounded text-xs font-semibold bg-blue-50 text-blue-700">
+                                                        <i class="fas fa-spinner fa-spin text-[10px] mr-1"></i> Processing
+                                                    </span>
+                                                <% } else { %>
+                                                    <span class="px-2 py-0.5 rounded text-xs font-semibold bg-red-50 text-red-700">
+                                                        <i class="fas fa-exclamation-triangle text-[10px] mr-1"></i> Failed
+                                                    </span>
+                                                <% } %>
+                                            </td>
+                                            <td class="px-4 py-3 text-xs">
+                                                <div class="text-gray-500">
+                                                    <%= new Date(q.created_at).toLocaleDateString('en-GB', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) %>
+                                                </div>
+                                                <% if (q.last_error) { %>
+                                                    <div class="text-[11px] text-red-600 truncate max-w-[180px] flex items-center gap-1" title="<%= q.last_error %>">
+                                                        <i class="fas fa-exclamation-triangle text-red-500 shrink-0"></i>
+                                                        <span class="truncate"><%= q.last_error %></span>
+                                                    </div>
+                                                <% } %>
+                                            </td>
+                                            <td class="px-4 py-3 text-right">
+                                                <% if (q.status === 'failed' || q.status === 'pending') { %>
+                                                    <button onclick="retryEmailItem('<%= q.id %>')"
+                                                        class="px-2.5 py-1 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg text-xs font-semibold transition">
+                                                        <i class="fas fa-redo text-[10px]"></i> Retry
+                                                    </button>
+                                                <% } else { %>
+                                                    <span class="text-xs text-gray-400 font-mono">
+                                                        <%= q.provider_used || 'sent' %>
+                                                    </span>
+                                                <% } %>
+                                            </td>
+                                        </tr>
+                                    <% }); } %>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -736,6 +878,60 @@
                 }
             } catch (err) {
                 Swal.fire({ icon: 'error', title: 'Error', text: 'Failed to add members' });
+            }
+        }
+
+        // Email Queue Handlers
+        async function retryEmailItem(queueId) {
+            try {
+                Swal.fire({ title: 'Re-queuing Email...', didOpen: () => Swal.showLoading() });
+                const res = await fetch(`/admin/api/email/retry/${queueId}`, { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    Swal.fire({ icon: 'success', title: 'Re-queued', text: data.message, timer: 2000, showConfirmButton: false });
+                    setTimeout(() => window.location.reload(), 1500);
+                } else {
+                    Swal.fire('Error', data.error || 'Retry failed', 'error');
+                }
+            } catch (err) {
+                Swal.fire('Error', 'Failed to communicate with queue', 'error');
+            }
+        }
+
+        async function triggerTestEmail() {
+            const emailInput = document.getElementById('test-email-input');
+            const targetEmail = emailInput ? emailInput.value.trim() : '';
+            if (!targetEmail) {
+                Swal.fire('Input Required', 'Please provide a valid recipient email address.', 'warning');
+                return;
+            }
+
+            const btn = document.getElementById('btn-send-test');
+            if (btn) btn.disabled = true;
+
+            try {
+                Swal.fire({ title: 'Enqueuing Test Email...', text: `Target: ${targetEmail}`, didOpen: () => Swal.showLoading() });
+                const res = await fetch('/admin/api/email/test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: targetEmail })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Test Email Enqueued!',
+                        html: `<p class="text-sm">${data.message}</p>`,
+                        timer: 4000
+                    });
+                    setTimeout(() => window.location.reload(), 2500);
+                } else {
+                    Swal.fire('Delivery Error', data.error || 'Failed to dispatch', 'error');
+                }
+            } catch (err) {
+                Swal.fire('Error', 'Failed to connect to test email endpoint', 'error');
+            } finally {
+                if (btn) btn.disabled = false;
             }
         }
     </script>

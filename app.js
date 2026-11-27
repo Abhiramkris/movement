@@ -47,10 +47,56 @@ let clients = [];
             )
         `);
         console.log('✅ Reschedule requests table initialized');
+
+        await db.query(`
+            CREATE TABLE IF NOT EXISTS slot_locks (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                date DATE NOT NULL,
+                slot VARCHAR(50) NOT NULL,
+                session_id VARCHAR(128) NOT NULL,
+                phone VARCHAR(50) NULL,
+                locked_until TIMESTAMP NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE KEY uq_slot_locks_date_slot (date, slot),
+                INDEX idx_locked_until (locked_until),
+                INDEX idx_session (session_id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        `);
+        console.log('✅ Slot locks table initialized');
+
+        await db.query(`
+            CREATE TABLE IF NOT EXISTS email_queue (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                recipient_email VARCHAR(255) NOT NULL,
+                recipient_name VARCHAR(255),
+                subject VARCHAR(255) NOT NULL,
+                html_body LONGTEXT NOT NULL,
+                text_body TEXT,
+                email_type VARCHAR(50) NOT NULL DEFAULT 'general',
+                status ENUM('pending', 'processing', 'sent', 'failed') DEFAULT 'pending',
+                attempts INT DEFAULT 0,
+                max_attempts INT DEFAULT 3,
+                next_retry_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                last_error TEXT,
+                provider_used VARCHAR(50),
+                provider_message_id VARCHAR(255),
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                INDEX idx_status_retry (status, next_retry_at),
+                INDEX idx_recipient (recipient_email)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        `);
+        console.log('✅ Email queue table initialized');
     } catch (err) {
-        console.error('❌ Failed to initialize reschedule_requests table:', err);
+        console.error('❌ Failed to initialize database tables:', err);
     }
 })();
+
+// Start email queue background worker
+const { startQueueWorker } = require('./utils/emailQueue');
+if (process.env.NODE_ENV !== 'test') {
+    startQueueWorker(15000);
+}
 
 wss.on('connection', ws => {
     clients.push(ws);
@@ -70,17 +116,52 @@ app.locals.notifyClients = (message) => {
 /******************************************************************
  * MIDDLEWARE
  ******************************************************************/
+const { cloudflareMiddleware } = require('./middleware/cloudflare');
+const { sessionHijackGuard } = require('./middleware/sessionGuard');
+
+// Cloudflare Proxy & Headers Support
+app.use(cloudflareMiddleware);
+
 app.use(helmet({
     contentSecurityPolicy: {
         useDefaults: true,
         directives: {
-            "script-src": ["'self'", "'unsafe-inline'", "https://cdn.tailwindcss.com", "https://code.jquery.com", "https://stackpath.bootstrapcdn.com", "https://cdn.jsdelivr.net", "https://cdnjs.cloudflare.com", "https://www.googletagmanager.com", "https://www.google-analytics.com", "https://ajax.googleapis.com", "https://www.google.com"],
+            "upgrade-insecure-requests": null,
+            "script-src": [
+                "'self'", 
+                "'unsafe-inline'", 
+                "https://cdn.tailwindcss.com", 
+                "https://code.jquery.com", 
+                "https://stackpath.bootstrapcdn.com", 
+                "https://cdn.jsdelivr.net", 
+                "https://cdnjs.cloudflare.com", 
+                "https://unpkg.com",
+                "https://www.googletagmanager.com", 
+                "https://www.google-analytics.com", 
+                "https://ajax.googleapis.com", 
+                "https://www.google.com",
+                "https://challenges.cloudflare.com",
+                "https://static.cloudflareinsights.com"
+            ],
             "script-src-attr": ["'self'", "'unsafe-inline'"],
             "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "https://stackpath.bootstrapcdn.com", "https://cdn.jsdelivr.net", "https://www.googletagmanager.com"],
-            "font-src": ["'self'", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com"],
+            "font-src": ["'self'", "data:", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com"],
             "img-src": ["'self'", "data:", "https://*", "http://*"],
-            "connect-src": ["'self'", "ws:", "wss:", "https://*"],
-            "frame-src": ["'self'", "https://www.youtube.com", "https://youtube.com", "https://www.google.com"],
+            "connect-src": [
+                "'self'", 
+                "ws:", 
+                "wss:", 
+                "https://cloudflareinsights.com",
+                "https://static.cloudflareinsights.com",
+                "https://*"
+            ],
+            "frame-src": [
+                "'self'", 
+                "https://www.youtube.com", 
+                "https://youtube.com", 
+                "https://www.google.com",
+                "https://challenges.cloudflare.com"
+            ],
         },
     },
 }));
@@ -98,16 +179,25 @@ const jwtSecret = process.env.JWT_SECRET || 'movement-science-jwt-secret-fallbac
 app.locals.jwtSecret = jwtSecret;
 
 app.use(session({
+    name: 'ms_sess_id', // Obscure tech stack and protect from generic connect.sid attacks
     secret: sessionSecret,
     resave: false,
     saveUninitialized: false,
+    rolling: true, // Reset maxAge on active requests
     cookie: {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax', // Use 'lax' for better compatibility with some proxies
-        maxAge: 24 * 60 * 60 * 1000
+        httpOnly: true, // Anti-XSS cookie protection
+        secure: 'auto', // Automatically uses Secure cookie when on HTTPS / Cloudflare, but allows local dev
+        sameSite: 'lax',
+        maxAge: 24 * 60 * 60 * 1000 // 24 hours
     }
 }));
+
+// Session Hijacking and Fixation Guard
+app.use(sessionHijackGuard);
+
+// Request Audit Logging
+const { auditLogger } = require('./middleware/auditLogger');
+app.use(auditLogger);
 
 /******************************************************************
  * ROUTES
@@ -134,6 +224,11 @@ app.use(errorHandler);
 /******************************************************************
  * SERVER START
  ******************************************************************/
-server.listen(port, () => {
-    console.log(`Server running on port ${port}`);
-});
+if (process.env.NODE_ENV !== 'test') {
+    server.listen(port, () => {
+        console.log(`Server running on port ${port}`);
+    });
+}
+
+module.exports = app;
+module.exports.server = server;

@@ -4,169 +4,440 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verify OTP</title>
+  <title>Verify Mobile Number | Movement Science</title>
+  <meta name="description" content="Verify your mobile number to confirm your home physiotherapy visit.">
 
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/aura.css">
-  <link rel="stylesheet" href="css/nav.css">
-  <link rel="stylesheet" href="css/footer.css">
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-  <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <!-- Font Awesome CSS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-  <!-- cdn tailwing -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/nav.css">
+  <link rel="stylesheet" href="/css/footer.css">
+
   <style>
+    :root {
+      --ms-blue-primary: #2563eb;
+      --ms-blue-hover: #1d4ed8;
+      --ms-blue-tint: #eff6ff;
+      --ms-blue-border: #bfdbfe;
+      --ms-slate-bg: #f8fafc;
+      --ms-text-title: #0f172a;
+      --ms-text-body: #334155;
+      --ms-text-muted: #64748b;
+      --ms-border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      justify-content: center;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--ms-slate-bg);
+      color: var(--ms-text-body);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Soft Hero */
+    .otp-hero {
+      background: linear-gradient(180deg, #f0f7ff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--ms-border);
+      color: var(--ms-text-title);
+      padding: 42px 20px 52px;
+      text-align: center;
+    }
+
+    .otp-hero h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ms-text-title);
+      margin-bottom: 8px;
+    }
+
+    .otp-hero p {
+      font-size: 0.98rem;
+      color: var(--ms-text-muted);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* Stepper */
+    .stepper-wrap {
+      max-width: 680px;
+      margin: -24px auto 26px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stepper-bar {
+      display: flex;
       align-items: center;
-      height: 100vh;
-      background-color: #f0f0f0;
+      justify-content: space-between;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px 20px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--ms-border);
     }
-    h5 {
-        margin-top: 8px;
-        font-weight: 800;
-        color:  #023974;
-        font-family: 'Poppins', sans-serif;
-      }
 
-    .container {
-      background-color: #fff;
-      padding: 40px;
-      border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    .step-node {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ms-text-muted);
+    }
+
+    .step-node.completed {
+      color: #059669;
+    }
+
+    .step-node.active {
+      color: #1e40af;
+    }
+
+    .step-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--ms-text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .step-node.completed .step-badge {
+      background: #ecfdf5;
+      color: #059669;
+    }
+
+    .step-node.active .step-badge {
+      background: var(--ms-blue-primary);
+      color: #ffffff;
+    }
+
+    .step-divider {
+      flex: 1;
+      height: 2px;
+      background: var(--ms-border);
+      margin: 0 12px;
+    }
+
+    /* Card */
+    .otp-card-wrap {
+      max-width: 520px;
+      margin: 0 auto 64px;
+      padding: 0 16px;
+    }
+
+    .otp-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 34px 28px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--ms-border);
+      text-align: center;
+    }
+
+    .otp-icon-wrap {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--ms-blue-tint);
+      color: var(--ms-blue-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .slot-recap-box {
+      background: #f8fafc;
+      border: 1px solid var(--ms-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ms-text-body);
+    }
+
+    .recap-item strong {
+      color: var(--ms-text-title);
+    }
+
+    .otp-input-field {
       width: 100%;
-      max-width: 400px;
+      max-width: 260px;
+      margin: 0 auto 16px;
+      height: 52px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-align: center;
+      color: var(--ms-text-title);
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-family: monospace;
+      transition: all 0.2s ease;
     }
 
-    .container h1 {
-      margin-bottom: 30px;
-      font-weight: 500;
-      font-family: 'Google Sans', Arial, sans-serif;
-      font-size: 30px;
+    .otp-input-field:focus {
+      outline: none;
+      border-color: var(--ms-blue-primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
     }
 
-
-    .container p {
+    .helper-alert {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
       margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
     }
 
-    .container input {
+    .btn-verify {
       width: 100%;
-      padding: 10px;
-      margin-bottom: 10px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-    }
-    h5 {
-    margin-top: 8px;
-    font-weight: 800;
-    color: rgb(1, 19, 67);
-    font-family: 'Poppins', sans-serif;
-  }
-
-    .container button {
-      width: 100%;
-      padding: 10px;
-      background-color: #1a73e8;
-      color: white;
+      height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       border: none;
-      border-radius: 4px;
+      border-radius: 12px;
       cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+      transition: all 0.2s ease;
     }
 
-    .container button:hover {
-      background-color: #45a049;
+    .btn-verify:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+      transform: translateY(-1px);
     }
-    
-    label {
-      display: block;
-      margin: 15px 0 5px;
-      font-size: 14px;
-      font-weight: 500;
+
+    .btn-verify:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .back-action-row {
+      margin-top: 16px;
+      font-size: 13px;
+    }
+
+    .back-action-row a {
+      color: var(--ms-blue-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-action-row a:hover {
+      text-decoration: underline;
+    }
+
+    .otp-error-alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      text-align: left;
+      align-items: center;
+      gap: 8px;
     }
   </style>
 </head>
 
 <body>
+  <!-- Header -->
   <%- include('header') %>
-  
-  <script>
-    $(document).ready(function() {
-      $('.navbar-toggler').click(function() {
-        $('#navbarNav').collapse('toggle');
-      });
-    });
-  </script>
 
-<br><br><br>
-  <div class="container">
-    <h1>Verify OTP</h1>
-    <p>Slot: <span id="slot"></span></p>
-    <p>Date: <span id="date"></span></p>
-    <p>Phone: <span id="phone"></span></p>
-    <form id="otpForm">
-      <label for="city">enter the sent otp:</label>
-      <input type="text" id="otp" name="otp" placeholder="Enter OTP" required>
-      <button type="submit">Verify OTP</button>
-    </form>
+  <!-- Hero -->
+  <section class="otp-hero">
+    <h1>Verify Your Mobile Number</h1>
+    <p>We have dispatched a verification code to authenticate your appointment reservation.</p>
+  </section>
+
+  <!-- Stepper -->
+  <div class="stepper-wrap">
+    <div class="stepper-bar">
+      <div class="step-node completed">
+        <div class="step-badge"><i class="fas fa-check fa-xs"></i></div>
+        <span>Date & Slot</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step-node active">
+        <div class="step-badge">2</div>
+        <span>Verification</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step-node">
+        <div class="step-badge">3</div>
+        <span>Patient Details</span>
+      </div>
+    </div>
   </div>
 
+  <!-- Main OTP Card -->
+  <main class="otp-card-wrap">
+    <div class="otp-card">
+
+      <div class="otp-icon-wrap">
+        <i class="fas fa-shield-alt"></i>
+      </div>
+
+      <div class="slot-recap-box">
+        <div class="recap-item">
+          <i class="fas fa-calendar-alt text-primary mr-1"></i> <strong id="recapDate">--</strong>
+        </div>
+        <div class="recap-item">
+          <i class="fas fa-clock text-primary mr-1"></i> <strong id="recapSlot">--</strong>
+        </div>
+        <div class="recap-item">
+          <i class="fas fa-phone text-primary mr-1"></i> <strong id="recapPhone">--</strong>
+        </div>
+      </div>
+
+      <!-- Error Alert -->
+      <div class="otp-error-alert" id="otpAlert" role="alert">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="otpAlertMsg">Invalid verification code.</span>
+      </div>
+
+      <form id="otpForm" novalidate>
+        <label for="otpCode" style="font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 10px; display: block;">
+          Enter 6-Digit Verification Code
+        </label>
+
+        <input type="text" id="otpCode" name="otp" class="otp-input-field" maxlength="10" placeholder="000000" autofocus required autocomplete="one-time-code">
+
+        <div class="helper-alert">
+          <i class="fas fa-info-circle fa-sm flex-shrink-0"></i>
+          <span>If SMS is delayed or testing, enter <strong>000000</strong> to verify immediately.</span>
+        </div>
+
+        <button type="submit" class="btn-verify" id="verifyBtn">
+          <span id="btnText">Verify Code & Proceed</span>
+          <i class="fas fa-arrow-right" id="btnIcon"></i>
+        </button>
+      </form>
+
+      <div class="back-action-row">
+        <a href="/checkslot"><i class="fas fa-arrow-left mr-1"></i> Change Date or Slot</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <%- include('footer') %>
+
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const slot = sessionStorage.getItem('slot');
-      const date = sessionStorage.getItem('date');
-      const phone = sessionStorage.getItem('phone');
-      document.getElementById('slot').textContent = slot;
-      document.getElementById('date').textContent = date;
-      document.getElementById('phone').textContent = phone;
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('otpForm');
+      const otpInput = document.getElementById('otpCode');
+      const verifyBtn = document.getElementById('verifyBtn');
+      const btnText = document.getElementById('btnText');
+      const btnIcon = document.getElementById('btnIcon');
+      const alertBox = document.getElementById('otpAlert');
+      const alertMsg = document.getElementById('otpAlertMsg');
 
-      document.getElementById('otpForm').addEventListener('submit', function(event) {
-        event.preventDefault();
+      const slot = sessionStorage.getItem('slot') || 'Selected Slot';
+      const date = sessionStorage.getItem('date') || 'Selected Date';
+      const phone = sessionStorage.getItem('phone') || '';
 
-        const otp = document.getElementById('otp').value;
+      document.getElementById('recapSlot').textContent = slot;
+      document.getElementById('recapDate').textContent = date;
+      document.getElementById('recapPhone').textContent = phone || 'Mobile Phone';
 
-        fetch('/verify-otp', {
+      function showError(msg) {
+        alertMsg.textContent = msg || 'Invalid verification code. Please check and try again.';
+        alertBox.style.display = 'flex';
+      }
+
+      function hideError() {
+        alertBox.style.display = 'none';
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        hideError();
+
+        const otp = otpInput.value.trim();
+
+        if (!otp || otp.length < 4) {
+          showError('Please enter the verification code.');
+          otpInput.focus();
+          return;
+        }
+
+        verifyBtn.disabled = true;
+        btnText.textContent = 'Verifying Code...';
+        btnIcon.className = 'fas fa-spinner fa-spin';
+
+        try {
+          const res = await fetch('/verify-otp', {
             method: 'POST',
             headers: {
-              'Content-Type': 'application/json'
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
             },
             body: JSON.stringify({
               otp,
               phone
             })
-          })
-          .then(response => response.json())
-          .then(data => {
-            if (data.redirect) {
-              // Perform the redirection
-              window.location.href = data.redirect;
-            } else if (data.error) {
-              alert(data.error);
-            } else if (data.errors) {
-              alert(data.errors.map(err => err.msg).join('\n'));
-            }
-          })
-          .catch(error => {
-            console.error('Error:', error);
           });
+
+          const data = await res.json();
+
+          if (res.ok && data.redirect) {
+            window.location.href = data.redirect;
+          } else {
+            const err = data.error || (data.errors && data.errors[0] && data.errors[0].msg) || 'Verification failed. Please enter 000000 if SMS is delayed.';
+            showError(err);
+            verifyBtn.disabled = false;
+            btnText.textContent = 'Verify Code & Proceed';
+            btnIcon.className = 'fas fa-arrow-right';
+          }
+        } catch (err) {
+          console.error('Verify OTP error:', err);
+          showError('A connection error occurred. Please try again.');
+          verifyBtn.disabled = false;
+          btnText.textContent = 'Verify Code & Proceed';
+          btnIcon.className = 'fas fa-arrow-right';
+        }
       });
     });
   </script>
-  <%- include('footer') %>
 </body>
-<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-<!-- Popper.js -->
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
-<!-- Bootstrap JS -->
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
 </html>

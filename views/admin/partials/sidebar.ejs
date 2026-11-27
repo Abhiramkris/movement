@@ -1,0 +1,81 @@
+<%
+  const currentActive = typeof activePage !== 'undefined' ? activePage : 'approved';
+  const isDash = typeof isDashboard !== 'undefined' ? isDashboard : false;
+  
+  const navItems = [
+    { id: 'approved', label: 'Approved Appointments', icon: 'fa-calendar-check', href: '/admin/dashboard?tab=approved' },
+    { id: 'all', label: 'All Appointments', icon: 'fa-list', href: '/admin/dashboard?tab=all' },
+    { id: 'calendar', label: 'Calendar View', icon: 'fa-calendar-alt', href: '/admin/dashboard?tab=calendar' },
+    { id: 'slots', label: 'Slot Management (React)', icon: 'fa-clock', href: '/admin/dashboard?tab=slots', badge: 'React' },
+    { id: 'past-visits', label: 'Past Visits History', icon: 'fa-history', href: '/admin/dashboard?tab=past-visits' },
+    { id: 'reschedule', label: 'Reschedule Requests', icon: 'fa-clock-rotate-left', href: '/admin/dashboard?tab=reschedule' },
+    { id: 'call', label: 'Call Requests', icon: 'fa-phone-alt', href: '/admin/call' },
+    { id: 'patients', label: 'Patient Center', icon: 'fa-user-injured', href: '/admin/patients' },
+    { id: 'notifications', label: 'Notification Center', icon: 'fa-bell', href: '/admin/notifications' }
+  ];
+%>
+
+<aside id="sidebar"
+  class="bg-[#011d3b] text-white w-64 flex-shrink-0 fixed md:static inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition duration-200 ease-in-out z-50 flex flex-col shadow-2xl md:shadow-none">
+  <!-- Brand Header -->
+  <div class="p-6 flex items-center gap-3 hidden md:flex border-b border-white/10">
+    <img src="/images/logo.png" alt="Movement Science Logo" class="h-10 w-auto filter brightness-0 invert">
+    <div>
+      <span class="font-bold text-lg tracking-tight leading-tight block">Movement Science</span>
+      <span class="text-[11px] text-blue-300/80 font-medium tracking-wide">Admin Portal</span>
+    </div>
+  </div>
+
+  <!-- Mobile Close Button -->
+  <div class="md:hidden flex justify-between items-center p-4 border-b border-white/10">
+    <div class="flex items-center gap-2">
+      <img src="/images/logo.png" alt="Logo" class="h-7 w-auto filter brightness-0 invert">
+      <span class="font-bold text-sm tracking-tight">Movement Science</span>
+    </div>
+    <button id="close-sidebar-btn" class="p-2 text-gray-300 hover:text-white transition">
+      <i class="fas fa-times text-lg"></i>
+    </button>
+  </div>
+
+  <!-- Navigation Menu (Constant across all pages) -->
+  <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+    <% navItems.forEach(item => { 
+        const isActive = currentActive === item.id;
+        const activeClass = isActive 
+          ? 'bg-blue-600 text-white shadow-sm font-semibold' 
+          : 'text-gray-300 hover:bg-white/10 hover:text-white font-medium';
+    %>
+      <% if (isDash && ['approved', 'all', 'calendar', 'slots', 'past-visits', 'reschedule'].includes(item.id)) { %>
+        <button id="tab-<%= item.id %>" data-tab="<%= item.id %>"
+          class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm <%= activeClass %> transition duration-150">
+          <div class="flex items-center gap-3">
+            <i class="fas <%= item.icon %> w-5 text-center text-sm"></i>
+            <span><%= item.label %></span>
+          </div>
+          <% if (item.badge) { %>
+            <span class="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-blue-500/30 text-blue-200 border border-blue-400/30"><%= item.badge %></span>
+          <% } %>
+        </button>
+      <% } else { %>
+        <a href="<%= item.href %>"
+          class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm <%= activeClass %> transition duration-150">
+          <div class="flex items-center gap-3">
+            <i class="fas <%= item.icon %> w-5 text-center text-sm"></i>
+            <span><%= item.label %></span>
+          </div>
+          <% if (item.badge) { %>
+            <span class="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-blue-500/30 text-blue-200 border border-blue-400/30"><%= item.badge %></span>
+          <% } %>
+        </a>
+      <% } %>
+    <% }); %>
+  </nav>
+
+  <!-- Logout Footer -->
+  <div class="p-4 border-t border-white/10">
+    <a href="/admin/logout" id="logout-btn"
+      class="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white rounded-xl text-sm font-semibold transition duration-200">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+  </div>
+</aside>

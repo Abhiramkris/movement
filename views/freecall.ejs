@@ -4,155 +4,750 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Request a Free Call</title>
+  <title>Request a Free 15-Minute Consultation | Movement Science</title>
+  <meta name="description" content="Request a free 15-minute phone consultation with a Chartered Physiotherapist. Discuss your symptoms and home visit options across Maidenhead, Windsor & Reading.">
+
+  <!-- Core Stylesheets -->
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/imagetext.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/aura.css">
-  <link rel="stylesheet" href="css/nav.css">
-  <link rel="stylesheet" href="css/footer.css">
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-  <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <!-- Font Awesome CSS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-  <!-- cdn tailwing -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/nav.css">
+  <link rel="stylesheet" href="/css/footer.css">
+
   <style>
+    :root {
+      --ms-blue-primary: #2563eb;
+      --ms-blue-hover: #1d4ed8;
+      --ms-blue-tint: #eff6ff;
+      --ms-blue-border: #bfdbfe;
+      --ms-slate-bg: #f8fafc;
+      --ms-text-title: #0f172a;
+      --ms-text-body: #334155;
+      --ms-text-muted: #64748b;
+      --ms-border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      justify-content: center;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--ms-slate-bg);
+      color: var(--ms-text-body);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Soft Hero Banner (Low Contrast & Friendly) */
+    .consult-hero {
+      background: linear-gradient(180deg, #f0f7ff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--ms-border);
+      color: var(--ms-text-title);
+      padding: 44px 20px 52px;
+      position: relative;
+    }
+
+    .consult-hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .consult-breadcrumb {
+      display: flex;
       align-items: center;
-      height: 100vh;
-      background-color: #f0f0f0;
-    }
-
-    h5 {
-      margin-top: 8px;
-      font-weight: 800;
-      color: #023974;
-      font-family: 'Poppins', sans-serif;
-    }
-
-    .container {
-      background-color: #fff;
-      padding: 40px;
-      border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      max-width: 400px;
-      margin-top: 20px;
-    }
-
-    .container h1 {
-      margin-bottom: 30px;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ms-text-muted);
+      margin-bottom: 14px;
       font-weight: 500;
-      font-family: 'Google Sans', Arial, sans-serif;
-      font-size: 30px;
     }
 
-    .container p {
+    .consult-breadcrumb a {
+      color: var(--ms-blue-primary);
+      text-decoration: none;
+    }
+
+    .consult-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .consult-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .consult-hero h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: var(--ms-text-title);
+    }
+
+    .consult-hero p {
+      font-size: 1rem;
+      color: var(--ms-text-muted);
+      max-width: 680px;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    /* Main Content Wrapper */
+    .consult-main-section {
+      max-width: 1040px;
+      margin: 32px auto 64px;
+      padding: 0 16px;
+    }
+
+    .consult-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 992px) {
+      .consult-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    /* Form Card */
+    .consult-form-card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--ms-border);
+      padding: 34px 30px;
+    }
+
+    .form-header {
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--ms-border);
+    }
+
+    .form-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ms-text-title);
+      margin-bottom: 6px;
+    }
+
+    .form-header p {
+      font-size: 13.5px;
+      color: var(--ms-text-muted);
+      margin: 0;
+    }
+
+    .form-group-custom {
       margin-bottom: 20px;
     }
 
-    .container input {
-      width: 100%;
-      padding: 10px;
-      margin-bottom: 10px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
+    .form-label-custom {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ms-text-body);
+      margin-bottom: 7px;
     }
 
-    .container button {
+    .form-label-custom i {
+      color: var(--ms-blue-primary);
+      font-size: 13px;
+      width: 14px;
+    }
+
+    .required-star {
+      color: #ef4444;
+    }
+
+    .form-control-custom {
       width: 100%;
-      padding: 10px;
-      background-color: #1a73e8;
-      color: white;
+      height: 48px;
+      padding: 10px 14px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--ms-text-title);
+      background: #ffffff;
+      border: 1.5px solid var(--ms-border);
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .form-control-custom:focus {
+      outline: none;
+      border-color: var(--ms-blue-primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .privacy-notice {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ms-text-muted);
+      margin-bottom: 20px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid var(--ms-border);
+    }
+
+    .btn-submit-consult {
+      width: 100%;
+      height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       border: none;
-      border-radius: 4px;
+      border-radius: 12px;
       cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+      transition: all 0.2s ease;
     }
 
-    .container button:hover {
-      background-color: #45a049;
+    .btn-submit-consult:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
     }
 
-    label {
-      display: block;
-      margin: 15px 0 5px;
+    .btn-submit-consult:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* In-Card Status & Feedback */
+    .form-alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .form-alert-danger {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    .form-alert-success {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    /* Success Screen */
+    .success-panel {
+      display: none;
+      text-align: center;
+      padding: 24px 10px 10px;
+    }
+
+    .success-icon-badge {
+      width: 68px;
+      height: 68px;
+      background: #ecfdf5;
+      color: #059669;
+      border: 2px solid #a7f3d0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin-bottom: 18px;
+      animation: checkPulse 0.4s ease-out;
+    }
+
+    @keyframes checkPulse {
+      0% { transform: scale(0.6); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .success-panel h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ms-text-title);
+      margin-bottom: 10px;
+    }
+
+    .success-panel p {
       font-size: 14px;
-      font-weight: 500;
+      color: var(--ms-text-muted);
+      line-height: 1.6;
+      max-width: 440px;
+      margin: 0 auto 22px;
     }
 
-    h5 {
-      margin-top: 8px;
-      font-weight: 800;
-      color: rgb(1, 19, 67);
-      font-family: 'Poppins', sans-serif;
+    .success-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: center;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 480px) {
+      .success-actions {
+        flex-direction: row;
+      }
+    }
+
+    .btn-secondary-custom {
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--ms-border);
+      background: #ffffff;
+      color: var(--ms-text-body);
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary-custom:hover {
+      background: #f1f5f9;
+      color: var(--ms-text-title);
+      text-decoration: none;
+    }
+
+    /* Sidebar / Trust Content */
+    .consult-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .trust-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 24px;
+      border: 1px solid var(--ms-border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    }
+
+    .trust-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ms-text-title);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-number {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ms-blue-tint);
+      color: var(--ms-blue-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--ms-blue-border);
+    }
+
+    .step-content strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ms-text-title);
+      margin-bottom: 2px;
+    }
+
+    .step-content p {
+      font-size: 12.5px;
+      color: var(--ms-text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Soft Direct Phone Call Box */
+    .direct-call-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      color: #1e3a8a;
+      border-radius: 18px;
+      padding: 22px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .direct-call-card h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #1e3a8a;
+    }
+
+    .direct-call-card p {
+      font-size: 12.5px;
+      color: #1e40af;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .btn-phone-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ms-blue-primary);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+    }
+
+    .btn-phone-call:hover {
+      background: var(--ms-blue-hover);
+      color: #ffffff;
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    /* Pillar badges */
+    .pillar-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid var(--ms-border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ms-text-body);
+    }
+
+    .pillar-pill i {
+      color: var(--ms-blue-primary);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 767.98px) {
+      .consult-hero {
+        padding: 34px 16px 44px;
+      }
+
+      .consult-hero h1 {
+        font-size: 1.65rem;
+      }
+
+      .consult-hero p {
+        font-size: 0.95rem;
+      }
+
+      .consult-form-card {
+        padding: 22px 16px;
+        border-radius: 16px;
+      }
+
+      .form-header h2 {
+        font-size: 1.25rem;
+      }
     }
   </style>
 </head>
 
 <body>
+  <!-- Global Navigation Header -->
   <%- include('header') %>
 
-  <br><br><br>
+  <!-- Hero Intro Section -->
+  <section class="consult-hero">
+    <div class="consult-hero-inner">
+      <nav class="consult-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <i class="fas fa-chevron-right fa-xs"></i>
+        <span>Free Consultation</span>
+      </nav>
 
-  <div class="container">
-    <h1>Request a Free Call</h1>
-    <form id="freeCallForm">
-      <label for="name">Your Name:</label>
-      <input type="text" id="name" name="name" placeholder="Enter your name" required>
-      <label for="phone">Your Phone Number / Email Address</label>
-      <input type="text" id="phone" name="phone" placeholder="Enter your phone number/ Email" required>
-      <button type="submit">Submit</button>
-    </form>
-  </div>
+      <span class="consult-badge">
+        <i class="fas fa-phone-alt"></i> 100% Free Consultation
+      </span>
 
-  <script>
-    document.getElementById('freeCallForm').addEventListener('submit', function (event) {
-      event.preventDefault();
+      <h1>Request Your Free 15-Minute Consultation</h1>
+      <p>
+        Speak directly with a Chartered Physiotherapist. Discuss your symptoms, check if private home visits are right for your recovery, and receive clinical advice with zero obligation.
+      </p>
+    </div>
+  </section>
 
-      // Get the form values
-      const name = document.getElementById('name').value;
-      const phone = document.getElementById('phone').value;
+  <!-- Main Content Grid -->
+  <main class="consult-main-section">
+    <div class="consult-grid">
 
-      fetch('/freecall', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          name: name,
-          phone: phone
-        })
-      })
-        .then(response => response.json())
-        .then(data => {
-          if (data.redirect) {
-            // Redirect to the specified URL
-            window.location.href = data.redirect;
-          } else if (data.error) {
-            // Display a single error message
-            alert(data.error);
-          } else if (data.errors) {
-            // Display multiple error messages
-            alert(data.errors.map(err => err.msg).join('\n'));
-          }
-        })
-        .catch(error => {
-          console.error('Error:', error);
-        });
-    });
+      <!-- Consultation Request Form Card (Name & Phone ONLY) -->
+      <div class="consult-form-card">
 
-  </script>
+        <!-- Error Notification Banner -->
+        <div class="form-alert form-alert-danger" id="formErrorAlert" role="alert">
+          <i class="fas fa-exclamation-circle mt-1"></i>
+          <span id="formErrorMessage">Please check the required fields.</span>
+        </div>
+
+        <!-- Form Active View -->
+        <div id="formActiveView">
+          <div class="form-header">
+            <h2>Schedule Your Callback</h2>
+            <p>Enter your name and mobile number below for a fast specialist callback.</p>
+          </div>
+
+          <form id="freeCallForm" novalidate>
+            <!-- Full Name (Required) -->
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="patientName">
+                <i class="fas fa-user"></i> Full Name <span class="required-star">*</span>
+              </label>
+              <input type="text" id="patientName" name="name" class="form-control-custom" placeholder="e.g. Sarah Jenkins" required autocomplete="name">
+            </div>
+
+            <!-- Phone Number (Required) -->
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="patientPhone">
+                <i class="fas fa-phone-alt"></i> Mobile Phone <span class="required-star">*</span>
+              </label>
+              <input type="tel" id="patientPhone" name="phone" class="form-control-custom" placeholder="e.g. 07930 167674" required autocomplete="tel">
+            </div>
+
+            <div class="privacy-notice">
+              <i class="fas fa-shield-alt text-primary"></i>
+              <span>100% Confidential. No GP referral needed. No spam guarantee.</span>
+            </div>
+
+            <button type="submit" class="btn-submit-consult" id="submitConsultBtn">
+              <span id="btnText">Request Free Call</span>
+              <i class="fas fa-arrow-right" id="btnIcon"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Success Screen View -->
+        <div class="success-panel" id="formSuccessView">
+          <div class="success-icon-badge">
+            <i class="fas fa-check"></i>
+          </div>
+          <h3>Consultation Request Received!</h3>
+          <p id="successConfirmationMsg">
+            Thank you. Our Chartered Physiotherapist will review your details and call you shortly.
+          </p>
+
+          <div class="success-actions">
+            <a href="/" class="btn-submit-consult" style="text-decoration: none;">
+              <span>Return to Homepage</span>
+            </a>
+            <a href="/faq" class="btn-secondary-custom">
+              <span>View FAQs & Fees</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Sidebar & Value Proposition -->
+      <aside class="consult-sidebar">
+
+        <!-- What Happens on the Call Card -->
+        <div class="trust-card">
+          <h3><i class="fas fa-headset text-primary"></i> What to Expect on Your Call</h3>
+          <ul class="step-list">
+            <li class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <strong>15-Minute Symptom Assessment</strong>
+                <p>We listen carefully to your current pain, daily limitations, or surgery recovery timeline.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <strong>Specialist Clinical Insight</strong>
+                <p>Receive clear guidance on safe exercises, warning signs, and expected milestones.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <strong>Home Visit Feasibility</strong>
+                <p>An honest clinical recommendation on whether home physiotherapy is the right fit.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Key Clinical Pillars -->
+        <div class="trust-card" style="padding: 18px 20px;">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="pillar-pill">
+              <i class="fas fa-certificate"></i>
+              <span>HCPC & MCSP Certified Physiotherapy</span>
+            </div>
+            <div class="pillar-pill">
+              <i class="fas fa-calendar-check"></i>
+              <span>7 Days a Week Availability (7am - 9pm)</span>
+            </div>
+            <div class="pillar-pill">
+              <i class="fas fa-home"></i>
+              <span>We Travel Directly to Your Living Room</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Need Immediate Answer? -->
+        <div class="direct-call-card">
+          <h4>Prefer to Talk Right Now?</h4>
+          <p>If you have an urgent inquiry or wish to book a home visit over the phone, call us directly:</p>
+          <a href="tel:+4407930167674" class="btn-phone-call">
+            <i class="fas fa-phone-alt"></i> +44 07930 167674
+          </a>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Global Footer -->
   <%- include('footer') %>
+
+  <!-- Interactive Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('freeCallForm');
+      const submitBtn = document.getElementById('submitConsultBtn');
+      const btnText = document.getElementById('btnText');
+      const btnIcon = document.getElementById('btnIcon');
+      const errorAlert = document.getElementById('formErrorAlert');
+      const errorMessage = document.getElementById('formErrorMessage');
+      const activeView = document.getElementById('formActiveView');
+      const successView = document.getElementById('formSuccessView');
+      const successMsg = document.getElementById('successConfirmationMsg');
+
+      function showError(msg) {
+        errorMessage.textContent = msg || 'Please check your information and try again.';
+        errorAlert.style.display = 'flex';
+        errorAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function hideError() {
+        errorAlert.style.display = 'none';
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        hideError();
+
+        const nameInput = document.getElementById('patientName');
+        const phoneInput = document.getElementById('patientPhone');
+
+        const name = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+
+        if (!name) {
+          showError('Please enter your full name.');
+          nameInput.focus();
+          return;
+        }
+
+        if (!phone || phone.length < 7) {
+          showError('Please enter a valid phone number so our specialist can call you.');
+          phoneInput.focus();
+          return;
+        }
+
+        // Set Loading State
+        submitBtn.disabled = true;
+        btnText.textContent = 'Submitting Request...';
+        btnIcon.className = 'fas fa-spinner fa-spin';
+
+        try {
+          const response = await fetch('/freecall', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              name,
+              phone
+            })
+          });
+
+          const data = await response.json();
+
+          if (response.ok && data.success) {
+            activeView.style.display = 'none';
+            successView.style.display = 'block';
+            if (data.message) {
+              successMsg.textContent = data.message;
+            }
+            window.scrollTo({ top: successView.offsetTop - 80, behavior: 'smooth' });
+          } else {
+            const errText = data.error || (data.errors && data.errors[0] && data.errors[0].msg) || 'Failed to submit request. Please try again.';
+            showError(errText);
+            submitBtn.disabled = false;
+            btnText.textContent = 'Request Free Call';
+            btnIcon.className = 'fas fa-arrow-right';
+          }
+        } catch (err) {
+          console.error('Submission error:', err);
+          showError('A network error occurred. Please check your connection or call us at +44 07930167674.');
+          submitBtn.disabled = false;
+          btnText.textContent = 'Request Free Call';
+          btnIcon.className = 'fas fa-arrow-right';
+        }
+      });
+    });
+  </script>
 </body>
 
 </html>

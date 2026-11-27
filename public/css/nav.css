@@ -1,16 +1,23 @@
 /* nav.css */
 
-.navbar {
-  position: fixed !important;
-  width: 100%;
+.ms-site-header {
+  position: sticky;
   top: 0;
   left: 0;
-  z-index: 2000; /* High z-index to stay on top */
+  width: 100%;
+  z-index: 2000;
+  background: #ffffff;
+}
+
+.navbar {
+  position: relative !important;
+  width: 100%;
+  z-index: 2000;
   backdrop-filter: blur(15px);
-  background: rgba(255, 255, 255, 0.9) !important;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
-  padding: 12px 0;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
+  padding: 10px 0;
   transition: all 0.3s ease;
 }
 
